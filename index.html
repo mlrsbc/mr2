@@ -141,6 +141,8 @@ footer a{color:var(--ink)}
 .opt:hover,.opt.on{border-color:var(--signal)}
 .opt.on{background:var(--signal);color:#111111}
 .quiz-nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.email-preview{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;font:inherit;font-size:.97rem;color:var(--muted);margin:0}
+.email-preview b{color:var(--ink)}
 /* blog */
 .blog-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .blog-tools input[type="search"]{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;padding:11px 18px}
@@ -163,7 +165,7 @@ footer a{color:var(--ink)}
   <div class="head-in">
     <a class="logo" href="#/inicio" aria-label="MR Consultoria de Marketplaces — início">
       <span class="logo-box">MR<i>.</i></span>
-      <span>MR Consultoria<small>DE MARKETPLACES</small></span>
+      <span>Consultoria<small>DE MARKETPLACES</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
     <nav class="main" id="mainNav" aria-label="Navegação principal">
@@ -187,10 +189,6 @@ footer a{color:var(--ink)}
     <p class="eyebrow">Mercado Livre · Shopee · Amazon</p>
     <h1>Descubra <span class="hl">quanto sobra</span> em cada venda — e organize a operação para crescer com margem.</h1>
     <p class="lead">Calculadora gratuita com as tarifas vigentes, diagnóstico por produto e acompanhamento direto com quem analisa e executa. Você passa a saber quanto sobra em cada venda — e a vender só onde a conta fecha.</p>
-    <div class="cta-row">
-      <a class="btn" href="#/calculadora">Calcular minha margem (grátis)</a>
-      <a class="btn ghost" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20entender%20quanto%20sobra%20nas%20minhas%20vendas." target="_blank" rel="noopener">Falar no WhatsApp</a>
-    </div>
     <div class="trust">
       <span><b>✓</b> Preços públicos</span>
       <span><b>✓</b> Atendimento direto com Mauricio</span>
@@ -206,7 +204,10 @@ footer a{color:var(--ink)}
       <div class="card kpi"><b>R$ 52,80</b><span>repasse vendendo a R$ 80,00</span><small>Comissão de 14% + taxa fixa de R$ 16,00 — R$ 6,69 a menos</small></div>
       <div class="card kpi"><b>R$ 87,78</b><span>preço em que o repasse empata</span><small>Entre R$ 80,00 e esse valor, você recebe menos que a R$ 79,99</small></div>
     </div>
-    <div class="cta-row"><a class="btn ghost" href="#/calculadora">Testar o degrau na calculadora</a></div>
+    <div class="cta-row">
+      <a class="btn" href="#/calculadora">Calcular minha margem (grátis)</a>
+      <a class="btn ghost" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20entender%20quanto%20sobra%20nas%20minhas%20vendas." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
   </div></section>
 
   <section><div class="wrap">
@@ -550,7 +551,7 @@ footer a{color:var(--ink)}
     <h2>Obrigado por chegar até aqui</h2>
     <p class="lead">Fico aguardando seu contato. Resposta em até 1 dia útil — normalmente bem antes.</p>
     <div class="grid g3" style="margin-top:26px">
-      <div class="card"><h3>WhatsApp</h3><p class="price" style="font-size:1.25rem">11 96648-3718</p><p>O caminho mais rápido. Se já fez o diagnóstico, a mensagem vai preenchida.</p><div class="cta-row"><a class="btn" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o%20em%20marketplaces." target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div>
+      <div class="card"><h3>WhatsApp</h3><p class="price" style="font-size:1.25rem">11 96648-3718</p><p>O caminho mais rápido para conversar sobre a sua operação.</p><div class="cta-row"><a class="btn" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o%20em%20marketplaces." target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div>
       <div class="card"><h3>E-mail</h3><p class="price" style="font-size:1.25rem">mlr.sbc@gmail.com</p><p>Para propostas, documentos e o que precisar ficar registrado.</p><div class="cta-row"><a class="btn ghost" href="mailto:mlr.sbc@gmail.com">Enviar e-mail</a></div></div>
       <div class="card"><h3>LinkedIn</h3><p class="price" style="font-size:1.25rem">Mauricio Rodrigues</p><p>Trajetória, experiência e conteúdo de operação.</p><div class="cta-row"><a class="btn ghost" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Abrir LinkedIn</a></div></div>
     </div>
@@ -565,7 +566,7 @@ footer a{color:var(--ink)}
     <h2>Política de privacidade</h2>
     <p>Esta página explica, em linguagem simples, quais dados a MR Consultoria de Marketplaces coleta neste site e para quê.</p>
     <h2>O que é coletado</h2>
-    <p>A calculadora funciona no seu navegador: os valores que você digita não são enviados nem salvos por nós. O diagnóstico só compartilha suas respostas se você tocar no botão de enviar pelo WhatsApp — nada é enviado antes, e nada é enviado sem você ver.</p>
+    <p>A calculadora funciona no seu navegador: os valores que você digita não são enviados nem salvos por nós. O diagnóstico só compartilha suas respostas se você autorizar e tocar no botão de enviar por e-mail no final — o site não envia e-mail automaticamente: o botão abre o seu aplicativo de e-mail com a mensagem pronta, para você conferir e enviar. O e-mail informado é usado para responder com o diagnóstico introdutório e os primeiros passos.</p>
     <h2>Para que serve</h2>
     <p>Nome, contato e respostas do diagnóstico servem para responder ao seu pedido, montar a leitura da sua operação e apresentar o serviço recomendado. Não vendemos nem cedemos seus dados para terceiros.</p>
     <h2>Dados da sua operação</h2>
@@ -597,7 +598,7 @@ footer a{color:var(--ink)}
 <footer><div class="wrap">
   <div class="foot-grid">
     <div>
-      <a class="logo" href="#/inicio"><span class="logo-box">MR<i>.</i></span><span>MR Consultoria<small>DE MARKETPLACES</small></span></a>
+      <a class="logo" href="#/inicio"><span class="logo-box">MR<i>.</i></span><span>Consultoria<small>DE MARKETPLACES</small></span></a>
       <p style="margin-top:14px">Saiba quanto sobra em cada venda.<br>São Bernardo do Campo/SP · atendimento remoto.</p>
     </div>
     <div>
@@ -642,6 +643,7 @@ function route(){
   var links=nav.querySelectorAll("a");
   for(var i=0;i<links.length;i++)links[i].classList.toggle("on",links[i].getAttribute("data-route")===page);
   nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");
+  var waFloat=document.querySelector(".wa-float");if(waFloat)waFloat.style.display=page==="diagnostico"?"none":"";
   if(page==="blog"){if(parts[1])openArticle(parts[1]);else showBlogList()}
   window.scrollTo(0,0);
 }
@@ -889,12 +891,12 @@ function quizRender(){
   if(quizStep===0){
     body.innerHTML="<h3>Para começar, como te chamo?</h3>"+
       "<div class='fields'><div class='field'><label for='qNome'>Seu nome</label><div class='inp'><input id='qNome' style='text-align:left' autocomplete='name' placeholder='Nome'></div></div>"+
-      "<div class='field'><label for='qWhats'>Seu WhatsApp (opcional)</label><div class='inp'><input id='qWhats' style='text-align:left' inputmode='tel' autocomplete='tel' placeholder='11 90000-0000'></div></div></div>"+
-      "<p class='src'>Nada é enviado agora. Suas respostas só saem desta página se você tocar no botão de WhatsApp no final — e você vê a mensagem antes.</p>"+
+      "<div class='field'><label for='qEmail'>E-mail</label><div class='inp'><input id='qEmail' style='text-align:left' type='email' inputmode='email' autocomplete='email' placeholder='voce@empresa.com.br'></div></div></div>"+
+      "<p class='src'><b>Receba seu diagnóstico e primeiros passos</b> no e-mail informado. Você vê o resultado e a prévia do e-mail na tela, e só autoriza o envio no final.</p>"+
       "<div class='quiz-nav'><button class='btn' id='qStart'>Começar</button></div>";
-    $("qNome").value=quizAns.nome||"";$("qWhats").value=quizAns.whats||"";
+    $("qNome").value=quizAns.nome||"";$("qEmail").value=quizAns.email||"";
     $("qStart").addEventListener("click",function(){
-      quizAns.nome=$("qNome").value.trim();quizAns.whats=$("qWhats").value.trim();
+      quizAns.nome=$("qNome").value.trim();quizAns.email=$("qEmail").value.trim();
       quizStep=1;quizRender();
     });
     return;
@@ -938,19 +940,69 @@ function quizRender(){
   if(exec==="Ninguém — está parado ou nem começou")prioridades.push("Definir quem executa: sem responsável, nenhuma correção sai do papel.");
   else prioridades.push("Fechar a rotina mensal: indicadores, reunião e próximo passo com prazo.");
   var nome=quizAns.nome?quizAns.nome.split(" ")[0]:"";
-  var msg="Oi Mauricio, fiz o diagnóstico no site"+(nome?" ("+nome+")":"")+": canais "+(quizAns.canais||"-")+", faturamento "+(fat||"-")+", produtos "+(prod||"-")+", margem: "+(quizAns.margem||"-")+". Serviço recomendado: "+rec.nome+". Quero falar.";
+  var passos=prioridades.slice(0,3);
+  var emailAssunto="Seu diagnóstico inicial e primeiros passos — Consultoria de Marketplaces";
+  var emailPadrao="Olá"+(nome?", "+nome:"")+".\n\n"+
+    "Obrigado por responder ao diagnóstico. Esta é uma leitura inicial, feita só com as suas respostas, para você enxergar o momento da operação e os primeiros passos gerais.\n\n"+
+    "SUA SITUAÇÃO HOJE\n"+
+    "• Canal: "+(quizAns.canais||"-")+"\n"+
+    "• Faturamento mensal: "+(fat||"-")+"\n"+
+    "• Produtos ativos ou para subir: "+(prod||"-")+"\n"+
+    "• Margem por produto: "+(quizAns.margem||"-")+"\n"+
+    "• Maior dificuldade: "+(quizAns.dificuldade||"-")+"\n"+
+    "• Quem executa hoje: "+(exec||"-")+"\n"+
+    "• Regime da empresa: "+(quizAns.regime||"-")+"\n\n"+
+    "PRIMEIROS PASSOS GERAIS\n"+
+    passos.map(function(p,i){return (i+1)+". "+p}).join("\n")+"\n\n"+
+    "PRÓXIMO PASSO RECOMENDADO\n"+
+    rec.nome+" — "+rec.preco+". "+rec.motivo+"\n\n"+
+    "O QUE ESTE E-MAIL NÃO É\n"+
+    "É uma introdução, não o diagnóstico completo: não inclui margem produto a produto, plano detalhado de 30 dias nem execução. Esse aprofundamento é o trabalho da Sessão Estratégica, do Diagnóstico completo e dos serviços seguintes.\n\n"+
+    "Se quiser avançar, responda a este e-mail contando um pouco da operação. Respondo em até 1 dia útil.\n\n"+
+    "Mauricio Rodrigues\nConsultoria de Marketplaces\nmlr.sbc@gmail.com";
   body.innerHTML="<h3>"+(nome?esc(nome)+", seu":"Seu")+" diagnóstico</h3>"+
     "<div class='card'><p style='margin:0;color:var(--ink)'><b>Situação atual:</b> "+esc(quizAns.canais||"")+" · faturamento "+esc(fat||"").toLowerCase()+" · "+esc(prod||"").toLowerCase()+" produtos · margem: "+esc((quizAns.margem||"").toLowerCase())+".</p></div>"+
-    "<h3 style='margin-top:22px'>Suas 3 prioridades</h3><ul class='check'>"+prioridades.slice(0,3).map(function(p){return"<li>"+esc(p)+"</li>"}).join("")+"</ul>"+
+    "<h3 style='margin-top:22px'>Suas 3 prioridades</h3><ul class='check'>"+passos.map(function(p){return"<li>"+esc(p)+"</li>"}).join("")+"</ul>"+
     "<div class='card' style='border-color:var(--signal)'><h3>Serviço recomendado: "+esc(rec.nome)+"</h3><p class='price'>"+esc(rec.preco)+"</p><p>"+esc(rec.motivo)+"</p></div>"+
-    "<label class='check-line'><input type='checkbox' id='qConsent'><span>Autorizo o envio das minhas respostas pelo WhatsApp para a MR Consultoria responder ao diagnóstico, conforme a <a href='#/privacidade'>política de privacidade</a>.</span></label>"+
-    "<div class='quiz-nav'><a class='btn' id='qSend' href='#' aria-disabled='true' style='opacity:.45;pointer-events:none'>Enviar pelo WhatsApp</a>"+
+    "<h3 style='margin-top:26px'>Receba seu diagnóstico e primeiros passos</h3>"+
+    "<p class='lead' style='font-size:1rem'>Prévia do e-mail introdutório, montado com as suas respostas:</p>"+
+    "<p class='src' style='margin-bottom:8px'><b>Assunto:</b> "+esc(emailAssunto)+"</p>"+
+    "<pre class='email-preview'>"+esc(emailPadrao)+"</pre>"+
+    "<div class='field' style='margin-top:18px'><label for='qEmailFinal'>E-mail para receber</label><div class='inp'><input id='qEmailFinal' style='text-align:left' type='email' inputmode='email' autocomplete='email' placeholder='voce@empresa.com.br'></div><p class='hint' id='qEmailHint'>Confira o endereço: é para ele que a resposta vai.</p></div>"+
+    "<label class='check-line'><input type='checkbox' id='qConsent'><span>Autorizo o envio das minhas respostas por e-mail para a Consultoria de Marketplaces e o recebimento do diagnóstico introdutório no e-mail informado, conforme a <a href='#/privacidade'>política de privacidade</a>.</span></label>"+
+    "<div class='quiz-nav'><a class='btn' id='qSend' href='#' aria-disabled='true' style='opacity:.45;pointer-events:none'>Pedir envio por e-mail</a>"+
+    "<button class='btn ghost' id='qCopy' type='button'>Copiar e-mail padrão</button>"+
     "<button class='btn ghost' id='qRestart'>Refazer</button></div>"+
-    "<p class='src'>Nada foi enviado ainda. O botão abre o WhatsApp com a mensagem pronta — você confere e envia. Resposta em até 1 dia útil.</p>";
-  var send=$("qSend");
-  $("qConsent").addEventListener("change",function(){
-    if(this.checked){send.href="https://wa.me/5511966483718?text="+encodeURIComponent(msg);send.target="_blank";send.rel="noopener";send.style.opacity="1";send.style.pointerEvents="auto";send.removeAttribute("aria-disabled")}
-    else{send.href="#";send.style.opacity=".45";send.style.pointerEvents="none";send.setAttribute("aria-disabled","true")}
+    "<p class='src' id='qSendNote'>Como o envio funciona: este site não envia e-mail automaticamente. Ao tocar no botão, abre o seu aplicativo de e-mail com a mensagem pronta para mlr.sbc@gmail.com — você confere e envia, e a resposta com o e-mail acima vai para o endereço informado. Resposta em até 1 dia útil.</p>";
+  var send=$("qSend"),emailFinal=$("qEmailFinal");
+  emailFinal.value=quizAns.email||"";
+  function emailValido(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+  function syncSend(){
+    var email=emailFinal.value.trim();quizAns.email=email;
+    var ok=$("qConsent").checked&&emailValido(email);
+    if(ok){
+      var pedido="Oi Mauricio, fiz o diagnóstico no site"+(nome?" ("+nome+")":"")+".\n\n"+
+        "Quero receber meu diagnóstico e primeiros passos neste e-mail: "+email+"\n\n"+
+        "Minhas respostas:\n• Canal: "+(quizAns.canais||"-")+"\n• Faturamento mensal: "+(fat||"-")+
+        "\n• Produtos: "+(prod||"-")+"\n• Margem por produto: "+(quizAns.margem||"-")+
+        "\n• Maior dificuldade: "+(quizAns.dificuldade||"-")+"\n• Quem executa hoje: "+(exec||"-")+
+        "\n• Regime da empresa: "+(quizAns.regime||"-")+"\n• Serviço recomendado na tela: "+rec.nome;
+      send.href="mailto:mlr.sbc@gmail.com?subject="+encodeURIComponent("Diagnóstico do site"+(nome?" — "+nome:""))+"&body="+encodeURIComponent(pedido);
+      send.style.opacity="1";send.style.pointerEvents="auto";send.removeAttribute("aria-disabled");
+      $("qEmailHint").textContent="É para este e-mail que a resposta vai.";
+    }else{
+      send.href="#";send.style.opacity=".45";send.style.pointerEvents="none";send.setAttribute("aria-disabled","true");
+      $("qEmailHint").textContent=email&&!emailValido(email)?"Confira o e-mail: parece incompleto.":"Informe um e-mail válido e autorize o envio para liberar o botão.";
+    }
+  }
+  $("qConsent").addEventListener("change",syncSend);
+  emailFinal.addEventListener("input",syncSend);
+  syncSend();
+  $("qCopy").addEventListener("click",function(){
+    var btn=this,txt="Assunto: "+emailAssunto+"\n\n"+emailPadrao;
+    function done(){btn.textContent="E-mail copiado";setTimeout(function(){btn.textContent="Copiar e-mail padrão"},2200)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){btn.textContent="Não consegui copiar"})}
+    else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="Não consegui copiar"}document.body.removeChild(ta)}
   });
   $("qRestart").addEventListener("click",function(){quizStep=0;quizAns={};quizRender()});
 }
