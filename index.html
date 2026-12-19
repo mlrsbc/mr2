@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="MR Consultoria de Marketplaces — descubra quanto sobra em cada venda no Mercado Livre, na Shopee e na Amazon. Calculadora gratuita, diagnóstico e acompanhamento direto com Mauricio Rodrigues.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111111'/%3E%3Ctext x='29' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EMR%3C/text%3E%3Ccircle cx='52' cy='38' r='4' fill='%23F5C400'/%3E%3C/svg%3E">
+<title>MR Consultoria de Marketplaces — Saiba quanto sobra em cada venda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--signal:#F5C400;--radius:14px;--max:1120px}
+html[data-theme="dark"]{--bg:#111111;--surface:#1a1a1a;--surface2:#222220;--ink:#ffffff;--muted:#c6c6c0;--line:#333331;--head:#111111;--btn-ink:#111111}
+html[data-theme="light"]{--bg:#ffffff;--surface:#f2f2f0;--surface2:#e9e9e4;--ink:#111111;--muted:#444440;--line:#d8d8d2;--head:#ffffff;--btn-ink:#111111}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .25s,color .25s}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:var(--head);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:14px;max-width:var(--max);margin:0 auto;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logo-box{background:#111111;color:#fff;border:1px solid #333331;border-radius:8px;padding:5px 8px;font-size:.95rem}
+.logo-box i{color:var(--signal);font-style:normal}
+.logo small{display:block;font-weight:500;color:var(--muted);font-size:.68rem;letter-spacing:.04em}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{text-decoration:none;padding:7px 10px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted)}
+nav.main a:hover{color:var(--ink)}
+nav.main a.on{background:var(--signal);color:#111111}
+.theme-btn,.menu-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;font-size:.85rem}
+.menu-btn{display:none}
+@media(max-width:900px){
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--head);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;align-items:stretch}
+  nav.main.open{display:flex}
+  nav.main a{padding:11px 12px;font-size:1rem}
+  .menu-btn{display:block;margin-left:auto}
+  .theme-btn{margin-left:0}
+  .logo small{display:none}
+}
+.view{display:none}
+.view.on{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}html{scroll-behavior:auto}}
+section{padding:52px 0}
+.hero{padding:64px 0 44px}
+.eyebrow{color:var(--muted);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.12;letter-spacing:-.03em;margin:.35em 0 .4em;max-width:20ch}
+h1 .hl{background:var(--signal);color:#111111;padding:0 .18em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h2{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.18;margin:.2em 0 .5em}
+h3{letter-spacing:-.015em}
+.lead{font-size:1.12rem;color:var(--muted);max-width:62ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--signal);color:#111111;border:1px solid var(--signal);border-radius:999px;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.92rem}
+.trust span{border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.trust b{color:var(--signal)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{margin:.1em 0 .4em;font-size:1.12rem}
+.card p{color:var(--muted);margin:.3em 0}
+.card .price{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.card .price small{font-size:.85rem;color:var(--muted);font-weight:600}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--signal);color:#111111;font-weight:800;margin-bottom:10px}
+.kpi b{display:block;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.03em}
+.kpi span{color:var(--muted);font-size:.92rem}
+.kpi small{display:block;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.tbl-wrap table{min-width:560px}
+@media(max-width:620px){.tbl-wrap table{min-width:0}th,td{padding:9px 8px;font-size:.9rem}}
+.note{border:1px solid var(--signal);border-radius:var(--radius);padding:18px 20px;background:var(--surface)}
+.note b{color:var(--signal)}
+html[data-theme="light"] .note b{color:#111111;background:var(--signal);padding:0 5px;border-radius:4px}
+details{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:13px 0}
+details p{color:var(--muted);margin:0 0 16px}
+ul.check{list-style:none;padding:0;margin:10px 0}
+ul.check li{padding:5px 0 5px 28px;position:relative;color:var(--muted)}
+ul.check li::before{content:"✓";position:absolute;left:2px;color:var(--signal);font-weight:800}
+html[data-theme="light"] ul.check li::before{color:#8a6d00}
+ul.plain{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:.92rem}
+footer a{color:var(--ink)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid a.logo{display:flex}.foot-grid a{display:block;padding:4px 0;text-decoration:none;color:var(--muted)}
+.foot-grid a:hover{color:var(--ink)}
+/* calculadora */
+.calc-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+@media(max-width:900px){.calc-layout{grid-template-columns:1fr}}
+.chan-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chan{flex:1;min-width:118px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 8px;font:inherit;font-weight:700;cursor:pointer}
+.chan.on{background:var(--signal);color:#111111;border-color:var(--signal)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.fields{grid-template-columns:1fr}}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+.field .hint{color:var(--muted);font-size:.8rem;margin-top:4px}
+.inp{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.inp span{color:var(--muted);font-weight:600;font-size:.9rem}
+.inp input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:1.05rem;padding:11px 8px;outline:none;text-align:right}
+.inp:focus-within{border-color:var(--signal)}
+.mode-row{display:flex;gap:8px;margin:18px 0 4px}
+.mode{flex:1;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.mode.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.check-line{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.94rem}
+.check-line input{width:20px;height:20px;accent-color:var(--signal);flex:none;margin-top:1px}
+.dims{display:none;margin-top:12px}
+.dims.open{display:block}
+.result{background:#111111;color:#fff;border:1px solid #333331;border-radius:var(--radius);padding:24px;position:sticky;top:84px}
+@media(max-width:900px){.result{position:static}}
+.result .r-label{color:#c6c6c0;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.result .r-big{font-size:clamp(2rem,5vw,2.7rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--signal)}
+.result .r-sub{color:#c6c6c0}
+.memoria{margin-top:18px;border-top:1px solid #333331;padding-top:14px;font-size:.95rem}
+.memoria div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;color:#e8e8e2}
+.memoria div span:first-child{color:#c6c6c0}
+.memoria .total{border-top:1px solid #333331;margin-top:8px;padding-top:10px;font-weight:800;color:#fff}
+.alert{margin-top:16px;border:1px solid var(--signal);border-radius:10px;padding:14px 16px;font-size:.94rem;color:#fff}
+.alert b{color:var(--signal)}
+.err{margin-top:16px;border:1px solid #f2b8b5;color:#f2b8b5;border-radius:10px;padding:14px 16px;font-size:.94rem;display:none}
+.src{color:var(--muted);font-size:.85rem;margin-top:14px}
+.compare{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:620px){.compare{grid-template-columns:repeat(2,1fr)}}
+.compare div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.compare span{display:block;color:var(--muted);font-size:.8rem;font-weight:700}
+.compare b{font-size:1.05rem}
+/* diagnóstico */
+.quiz-card{max-width:680px;margin:0 auto}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;background:var(--signal);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:15px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:10px}
+.opt:hover,.opt.on{border-color:var(--signal)}
+.opt.on{background:var(--signal);color:#111111}
+.quiz-nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* blog */
+.blog-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.blog-tools input[type="search"]{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;padding:11px 18px}
+.chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font:inherit;font-weight:600;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--signal);color:#111111;border-color:var(--signal)}
+.post-card{display:block;text-decoration:none}
+.post-card:hover{border-color:var(--signal)}
+.post-meta{color:var(--muted);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.featured{border-color:var(--signal)}
+.article{max-width:760px;margin:0 auto}
+.article h2{font-size:1.35rem;margin-top:34px}
+.article p,.article li{color:var(--muted);font-size:1.03rem}
+.article .ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink)}
+.wa-float{position:fixed;z-index:60;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--signal);color:#111111;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media(max-width:700px){.wa-float{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <a class="logo" href="#/inicio" aria-label="MR Consultoria de Marketplaces — início">
+      <span class="logo-box">MR<i>.</i></span>
+      <span>MR Consultoria<small>DE MARKETPLACES</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Navegação principal">
+      <a href="#/inicio" data-route="inicio">Início</a>
+      <a href="#/calculadora" data-route="calculadora">Calculadora</a>
+      <a href="#/diagnostico" data-route="diagnostico">Diagnóstico</a>
+      <a href="#/servicos" data-route="servicos">Serviços</a>
+      <a href="#/precos" data-route="precos">Preços</a>
+      <a href="#/resultados" data-route="resultados">Resultados</a>
+      <a href="#/blog" data-route="blog">Blog</a>
+      <a href="#/sobre" data-route="sobre">Sobre</a>
+      <a href="#/contato" data-route="contato">Contato</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro e escuro">Tema claro</button>
+  </div>
+</header>
+<main>
+<!-- ============ INÍCIO ============ -->
+<div class="view" id="view-inicio">
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">Mercado Livre · Shopee · Amazon</p>
+    <h1>Descubra <span class="hl">quanto sobra</span> em cada venda — e organize a operação para crescer com margem.</h1>
+    <p class="lead">Calculadora gratuita com as tarifas vigentes, diagnóstico por produto e acompanhamento direto com quem analisa e executa. Você passa a saber quanto sobra em cada venda — e a vender só onde a conta fecha.</p>
+    <div class="cta-row">
+      <a class="btn" href="#/calculadora">Calcular minha margem (grátis)</a>
+      <a class="btn ghost" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20entender%20quanto%20sobra%20nas%20minhas%20vendas." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+    <div class="trust">
+      <span><b>✓</b> Preços públicos</span>
+      <span><b>✓</b> Atendimento direto com Mauricio</span>
+      <span><b>✓</b> Sem fidelidade no diagnóstico</span>
+    </div>
+  </div></section>
+
+  <section style="padding-top:10px"><div class="wrap">
+    <h2>O preço virou escada — e o degrau come a margem</h2>
+    <p class="lead">Na Shopee, passar de R$ 79,99 para R$ 80,00 muda a faixa de comissão e taxa fixa. O repasse <b>cai</b> mesmo vendendo mais caro — e só volta a render o mesmo por volta de R$ 87,78. Quem precifica sem enxergar o degrau vende mais e sobra menos.</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card kpi"><b>R$ 59,49</b><span>repasse vendendo a R$ 79,99</span><small>Comissão de 20% + taxa fixa de R$ 4,50</small></div>
+      <div class="card kpi"><b>R$ 52,80</b><span>repasse vendendo a R$ 80,00</span><small>Comissão de 14% + taxa fixa de R$ 16,00 — R$ 6,69 a menos</small></div>
+      <div class="card kpi"><b>R$ 87,78</b><span>preço em que o repasse empata</span><small>Entre R$ 80,00 e esse valor, você recebe menos que a R$ 79,99</small></div>
+    </div>
+    <div class="cta-row"><a class="btn ghost" href="#/calculadora">Testar o degrau na calculadora</a></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <p class="eyebrow">Método MR — Margem primeiro</p>
+    <h2>Quatro passos, nesta ordem</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card"><span class="step-num">1</span><h3>Margem</h3><p>Custo, tarifa, frete, imposto, preço mínimo e preço ideal por canal, produto a produto.</p></div>
+      <div class="card"><span class="step-num">2</span><h3>Catálogo</h3><p>Padrão de anúncio e prioridade pela curva de receita: esforço onde o dinheiro está.</p></div>
+      <div class="card"><span class="step-num">3</span><h3>Ads</h3><p>ACOS e ROAS lidos contra a margem, não contra a receita. Anúncio que come a sobra, sai.</p></div>
+      <div class="card"><span class="step-num">4</span><h3>Rotina</h3><p>Indicadores, responsável e prazo, com relatório mensal do que mudou e do que vem.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <p class="eyebrow">Prova</p>
+    <h2>Menos volume, mais valor</h2>
+    <p class="lead">Case real, nome fictício: receita +16,2%, ticket +62,3% e líquido depois das tarifas +29,7% — vendendo menos pedidos, com ticket maior.</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card kpi"><b>+16,2%</b><span>Receita no período</span><small>R$ 327.856,33 → R$ 380.939,58</small></div>
+      <div class="card kpi"><b>R$ 124,65</b><span>Ticket por pedido</span><small>Era R$ 76,82 · alta de 62,3%</small></div>
+      <div class="card kpi"><b>+29,7%</b><span>Líquido depois das tarifas</span><small>R$ 215.218,52 → R$ 279.062,55</small></div>
+    </div>
+    <div class="cta-row"><a class="btn ghost" href="#/resultados">Ver resultados e histórico de operação</a></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <p class="eyebrow">Serviços</p>
+    <h2>Quatro formas de começar</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card"><h3>Sessão Estratégica</h3><p class="price">R$ 290</p><p>Até 2 h, revisão de até 5 anúncios ou 1 tema, lista de correções priorizada. Crédito integral no diagnóstico em até 14 dias.</p></div>
+      <div class="card"><h3>Diagnóstico completo</h3><p class="price">R$ 890</p><p>Margem por produto, anúncio, Ads, reputação e plano de 30 dias. 40% abatido do serviço seguinte.</p></div>
+      <div class="card"><h3>Acompanhamento</h3><p class="price">a partir de R$ 590<small>/mês</small></p><p>Você opera, eu oriento: reuniões, indicadores e prioridades da quinzena.</p></div>
+      <div class="card"><h3>Gestão de canal</h3><p class="price">a partir de R$ 1.490<small>/mês</small></p><p>Eu opero o canal por você: catálogo, preço, Ads e rotina, com relatório mensal.</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="#/diagnostico">Responder 8 perguntas e ver meu diagnóstico</a>
+      <a class="btn ghost" href="#/precos">Ver todos os preços</a>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Posso contratar sem mensalidade?</summary><p>Sim. A Sessão Estratégica (R$ 290), o Diagnóstico completo (R$ 890) e a Implantação são serviços fechados, sem mensalidade. Mensalidade só existe no Acompanhamento e na Gestão de canal.</p></details>
+    <details><summary>Vocês acessam minha conta? Preciso passar a senha?</summary><p>Nunca passe sua senha. O trabalho usa os acessos delegados e permissões nativas de cada canal, que você concede e pode revogar a qualquer momento.</p></details>
+    <details><summary>Quais canais você opera?</summary><p>Mercado Livre, Shopee e Amazon em operação completa, com o mesmo valor e o mesmo nível de cuidado nos três. Outros canais entram como análise, estratégia e direção.</p></details>
+    <details><summary>E se eu ainda não sei o custo dos meus produtos?</summary><p>Comece pela calculadora gratuita. Sem custo levantado, qualquer preço é chute — a primeira entrega do diagnóstico é justamente levantar essa conta produto a produto.</p></details>
+    <details><summary>Como é o cancelamento?</summary><p>Gestão de canal tem período inicial de 90 dias, com revisão de faixa ao final. Nos demais serviços mensais, o aviso é de 30 dias. Diagnóstico e Sessão não têm fidelidade.</p></details>
+    <details><summary>Posso parcelar?</summary><p>Sim. A implantação pode ser parcelada em até 3×, e a trilha de entrada para quem está começando foi desenhada para caber no caixa de quem fatura pouco.</p></details>
+  </div></section>
+</div>
+
+<!-- ============ CALCULADORA ============ -->
+<div class="view" id="view-calculadora">
+  <section><div class="wrap">
+    <p class="eyebrow">Calculadora gratuita</p>
+    <h2>Quanto sobra em cada venda?</h2>
+    <p class="lead">Direta, sem formulário e sem etapas: troque os valores e o resultado muda na hora. Trocar de marketplace muda só as taxas. A sobra é a <b>margem de contribuição</b>, antes das despesas fixas da empresa.</p>
+
+    <div class="chan-row" role="tablist" aria-label="Marketplace">
+      <button class="chan on" data-chan="ml">Mercado Livre</button>
+      <button class="chan" data-chan="shopee">Shopee</button>
+      <button class="chan" data-chan="amazon">Amazon</button>
+      <button class="chan" data-chan="outro">Outro canal</button>
+    </div>
+    <p class="src" id="chanNote"></p>
+
+    <div class="calc-layout">
+      <div>
+        <div class="mode-row" role="tablist" aria-label="Modo de cálculo">
+          <button class="mode on" data-mode="margem">Descobrir o preço pela margem</button>
+          <button class="mode" data-mode="preco">Testar um preço</button>
+        </div>
+        <div class="fields" style="margin-top:16px">
+          <div class="field"><label for="fCusto">Custo do produto</label><div class="inp"><span>R$</span><input id="fCusto" inputmode="decimal" value="40,00"></div></div>
+          <div class="field"><label for="fEmb">Embalagem</label><div class="inp"><span>R$</span><input id="fEmb" inputmode="decimal" value="2,00"></div></div>
+          <div class="field"><label for="fImposto">Imposto sobre a venda</label><div class="inp"><input id="fImposto" inputmode="decimal" value="6"><span>%</span></div><p class="hint">Sua alíquota efetiva. MEI, Simples ou manual — quem define é o seu regime.</p></div>
+          <div class="field" id="boxMargem"><label for="fMargem">Margem desejada (sobra)</label><div class="inp"><input id="fMargem" inputmode="decimal" value="20"><span>%</span></div></div>
+          <div class="field" id="boxPreco" style="display:none"><label for="fPreco">Preço testado</label><div class="inp"><span>R$</span><input id="fPreco" inputmode="decimal" value="79,99"></div></div>
+          <div class="field" id="boxFrete"><label for="fFrete" id="freteLabel">Frete que fica com você</label><div class="inp"><span>R$</span><input id="fFrete" inputmode="decimal" value="12,95"></div><p class="hint" id="freteHint"></p></div>
+        </div>
+
+        <div id="outroFields" style="display:none">
+          <div class="fields" style="margin-top:14px">
+            <div class="field"><label for="fOutroPct">Comissão do canal</label><div class="inp"><input id="fOutroPct" inputmode="decimal" value="15"><span>%</span></div></div>
+            <div class="field"><label for="fOutroFixa">Taxa fixa por item</label><div class="inp"><span>R$</span><input id="fOutroFixa" inputmode="decimal" value="5,00"></div></div>
+          </div>
+          <p class="hint" style="color:var(--muted);font-size:.85rem">Canal manual: você informa comissão, taxa fixa e frete. O frete entra no campo acima.</p>
+        </div>
+
+        <div id="mlFields">
+          <div class="mode-row">
+            <button class="mode on" data-mltipo="classico">Anúncio Clássico</button>
+            <button class="mode" data-mltipo="premium">Anúncio Premium</button>
+          </div>
+          <p class="hint" style="color:var(--muted);font-size:.85rem">Tarifa de exemplo da categoria (Clássico 12% · Premium 17%). A tarifa real muda por categoria — confira na sua conta; o detalhe está no Blog.</p>
+        </div>
+
+        <label class="check-line" id="naoSeiLine"><input type="checkbox" id="fNaoSei"><span><b>Não sei o frete.</b> <span id="naoSeiText">Informe as medidas e o peso do produto embalado que a estimativa entra na conta.</span></span></label>
+        <div class="dims" id="dimsBox">
+          <div class="fields">
+            <div class="field"><label for="fComp">Comprimento embalado</label><div class="inp"><input id="fComp" inputmode="decimal" value="15"><span>cm</span></div></div>
+            <div class="field"><label for="fLarg">Largura embalada</label><div class="inp"><input id="fLarg" inputmode="decimal" value="10"><span>cm</span></div></div>
+            <div class="field"><label for="fAlt">Altura embalada</label><div class="inp"><input id="fAlt" inputmode="decimal" value="10"><span>cm</span></div></div>
+            <div class="field"><label for="fPeso">Peso embalado</label><div class="inp"><input id="fPeso" inputmode="decimal" value="0,25"><span>kg</span></div></div>
+          </div>
+          <p class="hint" style="color:var(--muted);font-size:.85rem" id="dimsHint"></p>
+        </div>
+        <p class="src">Tarifas conferidas em 19/12/2026 nas centrais oficiais de cada canal. Estimativa: confirme na central do vendedor antes de decidir o preço. Regras completas, exceções e casos específicos estão no <a href="#/blog">Blog</a>.</p>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="r-label" id="rLabel">Preço ideal</div>
+        <div class="r-big" id="rBig">—</div>
+        <div class="r-sub" id="rSub"></div>
+        <div class="err" id="rErr"></div>
+        <div class="memoria" id="rMemoria"></div>
+        <div class="alert" id="rAlert" style="display:none"></div>
+        <div class="cta-row" style="margin-top:20px">
+          <a class="btn" href="#/diagnostico">Quer essa conta para o catálogo todo?</a>
+        </div>
+        <p class="r-sub" style="font-size:.88rem;margin-top:10px">O diagnóstico faz essa conta produto a produto e entrega o plano de 30 dias.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px">O mesmo produto nos quatro canais</h3>
+    <p class="lead" style="font-size:1rem">Mesmo custo, embalagem, imposto e margem — só as taxas mudam.</p>
+    <div class="compare" id="compareBox"></div>
+  </div></section>
+</div>
+<!-- ============ DIAGNÓSTICO ============ -->
+<div class="view" id="view-diagnostico">
+  <section><div class="wrap">
+    <div class="quiz-card">
+      <p class="eyebrow">Diagnóstico</p>
+      <h2>8 perguntas, cerca de 3 minutos</h2>
+      <p class="lead">Você vê seu diagnóstico na tela, com o serviço recomendado e o preço — sem proposta escondida e sem compromisso.</p>
+      <div class="progress" aria-hidden="true"><i id="quizBar" style="width:0%"></i></div>
+      <div id="quizBody"></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ SERVIÇOS ============ -->
+<div class="view" id="view-servicos">
+  <section><div class="wrap">
+    <p class="eyebrow">Serviços</p>
+    <h2>Quatro serviços. O diagnóstico recomenda o seu.</h2>
+    <p class="lead">Mercado Livre, Shopee e Amazon em operação completa, com o mesmo valor e o mesmo nível de cuidado nos três canais. Outros canais: análise, estratégia e direção.</p>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card">
+        <h3>1 · Sessão Estratégica — R$ 290</h3>
+        <p><b>Para quem:</b> quer uma leitura rápida antes de decidir, ou está começando e ainda não tem custo levantado.</p>
+        <ul class="check"><li>Até 2 h de conversa direta com Mauricio</li><li>Revisão de até 5 anúncios ou 1 tema</li><li>Lista de correções priorizada, na ordem de impacto</li><li>Crédito integral de R$ 290 no Diagnóstico, se contratado em até 14 dias</li></ul>
+        <p><b>Não inclui:</b> execução das correções nem plano completo do catálogo.</p>
+      </div>
+      <div class="card">
+        <h3>2 · Diagnóstico completo — R$ 890</h3>
+        <p><b>Para quem:</b> já vende e não sabe quanto sobra por produto, ou vende sem estrutura.</p>
+        <ul class="check"><li>Margem por produto e por canal, com preço mínimo e ideal</li><li>Leitura de anúncio, Ads e reputação</li><li>Plano de ação de 30 dias, com prioridades</li><li>40% (R$ 356) abatido do primeiro pagamento do serviço seguinte</li></ul>
+        <p><b>Garantia de achados:</b> se o diagnóstico não encontrar ao menos 1 produto vendido abaixo do custo ou da margem-alvo, devolvo o valor. Condição: você fornece o custo de pelo menos 20 produtos.</p>
+      </div>
+      <div class="card">
+        <h3>3 · Implantação — a partir de R$ 590</h3>
+        <p><b>Para quem:</b> vai começar a vender ou precisa subir catálogo com padrão, sem retrabalho.</p>
+        <ul class="check"><li>Enxuta: até 10 produtos prioritários — R$ 790, parcelável em 3×</li><li>Nível 1: até 50 anúncios — R$ 1.490</li><li>Lote de 20 anúncios — R$ 590 (3 ou mais lotes: 10% de desconto)</li><li>Acima de 250 anúncios: projeto por etapas, sob proposta</li></ul>
+        <p>Anúncio é 1 listagem publicada em 1 canal. Um produto pode gerar 2–3 anúncios (Clássico e Premium, ou Mercado Livre e Shopee).</p>
+      </div>
+      <div class="card">
+        <h3>4 · Acompanhamento e Gestão — a partir de R$ 590/mês</h3>
+        <p><b>Acompanhamento</b> (você opera, eu oriento): Start até 50 produtos, R$ 590/mês · Pro até 250, R$ 1.190/mês · Scale 250+, a partir de R$ 2.490/mês.</p>
+        <p><b>Gestão de canal</b> (eu opero): Start até 50 produtos em 1 canal, R$ 1.490/mês · Growth até 250, R$ 2.490/mês ou 4% das vendas do canal, o que for maior · Scale, a partir de R$ 4.900/mês sob proposta.</p>
+        <p><b>Fora do escopo:</b> verba de Ads, estoque, expedição, fiscal e SAC. Gestão de Ads opcional: R$ 690/mês.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:24px">
+      <p style="margin:0"><b>Capacidade limitada, de propósito.</b> Atendo poucos clientes por vez, para falar direto com você: até 3 gestões de canal, 6 acompanhamentos, 2 implantações ativas e 4 diagnósticos ou sessões por semana.</p>
+    </div>
+
+    <h2 style="margin-top:44px">Programa Cliente-Case — 3 vagas</h2>
+    <p class="lead">Três vagas com preço de lançamento por 6 meses. Em troca: depoimento, dados de antes e depois autorizados e direito de publicar o case (nome real ou anônimo), com confidencialidade em contrato.</p>
+    <div class="cta-row">
+      <a class="btn" href="#/diagnostico">Ver qual serviço é o meu</a>
+      <a class="btn ghost" href="#/precos">Tabela completa de preços</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ PREÇOS ============ -->
+<div class="view" id="view-precos">
+  <section><div class="wrap">
+    <p class="eyebrow">Preços</p>
+    <h2>Preço público, limite claro, próximo passo visível</h2>
+
+    <h3 style="margin-top:30px">Entrada</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Etapa</th><th>Preço</th><th>O que é</th><th>Regra</th></tr>
+      <tr><td>Calculadora</td><td>Grátis</td><td>Margem por produto, com o degrau de preço detectado</td><td>Sem cadastro</td></tr>
+      <tr><td>Sessão Estratégica</td><td>R$ 290</td><td>Até 2 h, até 5 anúncios ou 1 tema, correções priorizadas</td><td>Crédito integral no Diagnóstico em até 14 dias</td></tr>
+      <tr><td>Diagnóstico completo</td><td>R$ 890</td><td>Margem, anúncio, Ads, reputação e plano de 30 dias</td><td>40% (R$ 356) abatido do serviço seguinte</td></tr>
+    </table></div>
+    <p class="src">Quem faz Sessão + Diagnóstico paga R$ 890 no total — não R$ 1.180.</p>
+
+    <h3 style="margin-top:30px">Implantação (projeto fechado)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Pacote</th><th>Escopo</th><th>Preço</th></tr>
+      <tr><td>Enxuta</td><td>Até 10 produtos prioritários</td><td>R$ 790 (parcelável em 3×)</td></tr>
+      <tr><td>Nível 1</td><td>Até 50 anúncios, com versões para teste nos prioritários</td><td>R$ 1.490</td></tr>
+      <tr><td>Lote</td><td>20 anúncios</td><td>R$ 590 · 3 ou mais lotes: 10% de desconto</td></tr>
+      <tr><td>Projeto grande</td><td>Acima de 250 anúncios, por etapas</td><td>Sob proposta</td></tr>
+    </table></div>
+
+    <h3 style="margin-top:30px">Acompanhamento (você opera, eu oriento)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tamanho</th><th>Produtos ativos</th><th>Inclui</th><th>Preço/mês</th></tr>
+      <tr><td>Start</td><td>Até 50</td><td>2 reuniões, indicadores, prioridades da quinzena</td><td>R$ 590</td></tr>
+      <tr><td>Pro</td><td>51 a 250</td><td>4 reuniões, margem por curva, direção semanal da equipe</td><td>R$ 1.190</td></tr>
+      <tr><td>Scale</td><td>251 em diante</td><td>Desenhado pelo catálogo, equipe e canais</td><td>A partir de R$ 2.490, sob proposta</td></tr>
+    </table></div>
+
+    <h3 style="margin-top:30px">Gestão de canal (eu opero)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tamanho</th><th>Piso mensal</th><th>Variável</th></tr>
+      <tr><td>Start — até 50 produtos, 1 canal</td><td>R$ 1.490</td><td>—</td></tr>
+      <tr><td>Growth — até 250 produtos</td><td>R$ 2.490</td><td>Ou 4% das vendas do canal, o que for maior</td></tr>
+      <tr><td>Scale — 250+, multicanal ou acima de R$ 100 mil/mês</td><td>A partir de R$ 4.900</td><td>Percentual decrescente com o volume, em proposta</td></tr>
+    </table></div>
+    <p class="src">Período inicial de 90 dias na Gestão, com revisão de faixa ao final. Gestão de Ads opcional: R$ 690/mês. Fora do escopo: verba de Ads, estoque, expedição, fiscal e SAC.</p>
+
+    <div class="note" style="margin-top:26px">
+      <p style="margin:0 0 8px"><b>Como contar o volume:</b> produtos ativos são os que estão à venda hoje; produtos novos são os que ainda vão subir. Anúncio é 1 listagem em 1 canal — o mesmo produto em Mercado Livre e Shopee conta como 2 anúncios.</p>
+      <p style="margin:0"><b>Está começando e fatura até R$ 3 mil/mês?</b> Comece pela Sessão de R$ 290 e pela Implantação enxuta parcelável. Se você ainda não sabe o custo dos seus produtos, comece pela <a href="#/calculadora">calculadora gratuita</a>.</p>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>A conta do acompanhamento</h3>
+      <p>R$ 590/mês, com margem de 15%, se paga com R$ 3.933 a mais de vendas por mês — ou recuperando R$ 590 em tarifa e preço errado. No diagnóstico, eu estimo esse valor recuperável na sua operação antes de você decidir.</p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="#/diagnostico">Responder 8 perguntas</a>
+      <a class="btn ghost" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20vi%20os%20pre%C3%A7os%20e%20quero%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ RESULTADOS ============ -->
+<div class="view" id="view-resultados">
+  <section><div class="wrap">
+    <p class="eyebrow">Resultados</p>
+    <h2>Prova com número, contexto e limite</h2>
+    <p class="lead">Cases com nomes fictícios. O que cada um mostra — e o que não promete — está dito em cada bloco.</p>
+
+    <h3 style="margin-top:36px;font-size:1.4rem">EletroPrime Materiais — menos volume, mais valor</h3>
+    <p class="lead" style="font-size:1rem">Janeiro a julho de 2026 contra o mesmo período de 2025. A operação saiu de itens de ticket baixo, com tarifa pesada, e concentrou a receita no produto principal (quadros de distribuição montados), que passou de 10,1% para 49,0% da receita. Pedidos e unidades caíram — foi a troca: menos pedidos, ticket muito maior.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card kpi"><b>+16,2%</b><span>Receita no período</span><small>R$ 327.856,33 → R$ 380.939,58</small></div>
+      <div class="card kpi"><b>R$ 124,65</b><span>Ticket por pedido</span><small>Era R$ 76,82 · alta de 62,3%</small></div>
+      <div class="card kpi"><b>+29,7%</b><span>Líquido depois das tarifas</span><small>R$ 215.218,52 → R$ 279.062,55</small></div>
+      <div class="card kpi"><b>49,0%</b><span>Da receita no produto principal</span><small>Era 10,1% em 2025</small></div>
+    </div>
+    <p class="src">Valores nominais do período, sem ajuste de inflação. O líquido é depois das tarifas registradas; a margem após custo do produto depende do custo de cada operação e é levantada no diagnóstico.</p>
+
+    <h3 style="margin-top:44px;font-size:1.4rem">Histórico de operação — escala e nível de conta</h3>
+    <p class="lead" style="font-size:1rem">Experiência anterior em operação multicanal de grande volume, em equipe. É histórico de operação, não resultado de consultoria — e o papel de Mauricio está separado do papel da equipe.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card kpi"><b>5 contas</b><span>Na Shopee, gerenciadas por Mauricio</span><small>Todas com selo de vendedor indicado</small></div>
+      <div class="card kpi"><b>1 oficial</b><span>Loja oficial entre as 5 contas</span><small>As outras 4 também tinham o selo indicado</small></div>
+      <div class="card kpi"><b>3 Platinum</b><span>Lojas no Mercado Livre em nível Platinum</span><small>Atuação em equipe, não individual</small></div>
+      <div class="card kpi"><b>Multicanal</b><span>Mercado Livre, Shopee, Amazon e Magalu</span><small>Operação completa nos três primeiros canais</small></div>
+    </div>
+
+    <div class="note" style="margin-top:28px">
+      <p style="margin:0"><b>Programa Cliente-Case — 3 vagas.</b> Preço de lançamento por 6 meses em troca de depoimento e dados de antes e depois autorizados para publicação. É assim que os próximos cases nascem: com margem real e autorização por escrito.</p>
+    </div>
+    <div class="cta-row"><a class="btn" href="#/diagnostico">Começar pelo diagnóstico</a></div>
+  </div></section>
+</div>
+
+<!-- ============ BLOG ============ -->
+<div class="view" id="view-blog">
+  <section><div class="wrap">
+    <div id="blogList">
+      <p class="eyebrow">Blog</p>
+      <h2>Guias de marketplace, sem enrolação</h2>
+      <p class="lead">As regras completas de cada canal — tarifas, frete, reputação, Ads e operação — conferidas nas centrais oficiais. O avançado mora aqui; a calculadora fica básica.</p>
+      <div class="blog-tools">
+        <input type="search" id="blogSearch" placeholder="Buscar: frete grátis, comissão, reputação, FBA…" autocomplete="off" aria-label="Buscar no blog">
+      </div>
+      <div class="blog-tools" id="blogPlatforms"></div>
+      <div class="blog-tools" id="blogThemes"></div>
+      <div class="grid g3" id="blogGrid" style="margin-top:20px"></div>
+      <p class="src" id="blogEmpty" style="display:none">Nenhum guia encontrado para essa busca. Tente outra palavra ou limpe os filtros.</p>
+    </div>
+    <div id="blogArticle" style="display:none"></div>
+  </div></section>
+</div>
+
+<!-- ============ SOBRE ============ -->
+<div class="view" id="view-sobre">
+  <section><div class="wrap">
+    <p class="eyebrow">Sobre</p>
+    <h2>Mauricio Rodrigues</h2>
+    <p class="lead">Analista de e-commerce e marketplaces, baseado em São Bernardo do Campo/SP. Quem analisa é quem executa: sem intermediário entre você e quem opera a sua conta.</p>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card">
+        <h3>O que eu faço</h3>
+        <ul class="check">
+          <li>Mercado Livre, Shopee e Amazon em operação completa</li>
+          <li>Margem por produto e por canal, preço mínimo e ideal</li>
+          <li>Catálogo, padrão de anúncio e curva de receita</li>
+          <li>Ads com orçamento, ACOS e ROAS contra a margem</li>
+          <li>Estoque, reputação, rotina e indicadores</li>
+          <li>ERP Tiny/Bling, planilhas e relatórios de operação</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>O que eu não faço</h3>
+        <ul class="check">
+          <li>Não peço sua senha — só acessos delegados do canal</li>
+          <li>Não prometo selo, posição ou venda que depende do canal</li>
+          <li>Não opero estoque, expedição, fiscal nem SAC</li>
+          <li>Não vendo volume sem margem conhecida</li>
+          <li>Outros canais: análise, estratégia e direção</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:26px;font-size:1rem">Trajetória em operações multicanal de grande volume e em estruturação de operação do zero — o histórico está em <a href="#/resultados">Resultados</a>. Atendimento remoto, com resposta em até 1 dia útil.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ CONTATO ============ -->
+<div class="view" id="view-contato">
+  <section><div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2>Obrigado por chegar até aqui</h2>
+    <p class="lead">Fico aguardando seu contato. Resposta em até 1 dia útil — normalmente bem antes.</p>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><h3>WhatsApp</h3><p class="price" style="font-size:1.25rem">11 96648-3718</p><p>O caminho mais rápido. Se já fez o diagnóstico, a mensagem vai preenchida.</p><div class="cta-row"><a class="btn" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o%20em%20marketplaces." target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div>
+      <div class="card"><h3>E-mail</h3><p class="price" style="font-size:1.25rem">mlr.sbc@gmail.com</p><p>Para propostas, documentos e o que precisar ficar registrado.</p><div class="cta-row"><a class="btn ghost" href="mailto:mlr.sbc@gmail.com">Enviar e-mail</a></div></div>
+      <div class="card"><h3>LinkedIn</h3><p class="price" style="font-size:1.25rem">Mauricio Rodrigues</p><p>Trajetória, experiência e conteúdo de operação.</p><div class="cta-row"><a class="btn ghost" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Abrir LinkedIn</a></div></div>
+    </div>
+    <p class="src" style="margin-top:22px">São Bernardo do Campo/SP · Atendimento remoto para todo o Brasil.</p>
+  </div></section>
+</div>
+
+<!-- ============ PRIVACIDADE ============ -->
+<div class="view" id="view-privacidade">
+  <section><div class="wrap"><div class="article">
+    <p class="eyebrow">Privacidade</p>
+    <h2>Política de privacidade</h2>
+    <p>Esta página explica, em linguagem simples, quais dados a MR Consultoria de Marketplaces coleta neste site e para quê.</p>
+    <h2>O que é coletado</h2>
+    <p>A calculadora funciona no seu navegador: os valores que você digita não são enviados nem salvos por nós. O diagnóstico só compartilha suas respostas se você tocar no botão de enviar pelo WhatsApp — nada é enviado antes, e nada é enviado sem você ver.</p>
+    <h2>Para que serve</h2>
+    <p>Nome, contato e respostas do diagnóstico servem para responder ao seu pedido, montar a leitura da sua operação e apresentar o serviço recomendado. Não vendemos nem cedemos seus dados para terceiros.</p>
+    <h2>Dados da sua operação</h2>
+    <p>Custos, vendas e acessos da sua loja são tratados sob contrato, com cláusula de confidencialidade. Nunca pedimos sua senha: o acesso é feito pelas permissões delegadas de cada canal, revogáveis por você.</p>
+    <h2>Seus direitos</h2>
+    <p>Você pode pedir a qualquer momento a confirmação, a correção ou a exclusão dos seus dados pelo e-mail mlr.sbc@gmail.com ou pelo WhatsApp 11 96648-3718.</p>
+  </div></div></section>
+</div>
+
+<!-- ============ TERMOS ============ -->
+<div class="view" id="view-termos">
+  <section><div class="wrap"><div class="article">
+    <p class="eyebrow">Termos</p>
+    <h2>Termos de uso e condições comerciais</h2>
+    <h2>Calculadora e conteúdo</h2>
+    <p>A calculadora e os guias do Blog são estimativas com tarifas conferidas nas centrais oficiais na data indicada. Tarifas mudam: confirme sempre na central do vendedor antes de decidir preço. Nenhum resultado aqui é promessa de venda, selo ou posição.</p>
+    <h2>Pagamento</h2>
+    <p>Pix ou cartão. Implantação parcelável em até 3×. Sessão e Diagnóstico são pagos antes da entrega; os abatimentos (crédito da Sessão e 40% do Diagnóstico) valem nos prazos indicados em Preços.</p>
+    <h2>Prazos e cancelamento</h2>
+    <p>Gestão de canal: período inicial de 90 dias, com revisão de faixa ao final. Acompanhamento: aviso de cancelamento de 30 dias. Sessão e Diagnóstico não têm fidelidade.</p>
+    <h2>Garantia de achados</h2>
+    <p>Se o Diagnóstico completo não encontrar ao menos 1 produto vendido abaixo do custo ou da margem-alvo, o valor é devolvido. Condição: fornecimento do custo de pelo menos 20 produtos.</p>
+    <h2>Escopo</h2>
+    <p>Verba de Ads, estoque, expedição, fiscal e SAC ficam fora do escopo, salvo contrato específico. Acessos sempre por permissão delegada do canal, nunca por senha.</p>
+  </div></div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#/inicio"><span class="logo-box">MR<i>.</i></span><span>MR Consultoria<small>DE MARKETPLACES</small></span></a>
+      <p style="margin-top:14px">Saiba quanto sobra em cada venda.<br>São Bernardo do Campo/SP · atendimento remoto.</p>
+    </div>
+    <div>
+      <b style="color:var(--ink)">Navegação</b>
+      <a href="#/calculadora">Calculadora</a><a href="#/diagnostico">Diagnóstico</a><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/resultados">Resultados</a><a href="#/blog">Blog</a>
+    </div>
+    <div>
+      <b style="color:var(--ink)">Contato</b>
+      <a href="https://wa.me/5511966483718" target="_blank" rel="noopener">WhatsApp 11 96648-3718</a>
+      <a href="mailto:mlr.sbc@gmail.com">mlr.sbc@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#/privacidade">Privacidade</a>
+      <a href="#/termos">Termos</a>
+    </div>
+  </div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20entender%20quanto%20sobra%20nas%20minhas%20vendas." target="_blank" rel="noopener">WhatsApp</a>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function parseBR(v){if(v==null)return NaN;v=String(v).trim().replace(/\s/g,"");if(!v)return NaN;if(v.indexOf(",")>-1)v=v.replace(/\./g,"").replace(",",".");var n=parseFloat(v);return isFinite(n)?n:NaN}
+function brl(n){if(!isFinite(n))return"—";return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function pct(n){return n.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%"}
+
+/* ---------- tema ---------- */
+var themeBtn=$("themeBtn");
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);themeBtn.textContent=t==="dark"?"Tema claro":"Tema escuro"}
+setTheme(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+themeBtn.addEventListener("click",function(){setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});
+
+/* ---------- menu / rotas ---------- */
+var nav=$("mainNav"),menuBtn=$("menuBtn");
+menuBtn.addEventListener("click",function(){var open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open))});
+var ROUTES=["inicio","calculadora","diagnostico","servicos","precos","resultados","blog","sobre","contato","privacidade","termos"];
+function route(){
+  var h=(location.hash||"#/inicio").replace(/^#\/?/,"");
+  var parts=h.split("/");var page=parts[0]||"inicio";
+  if(ROUTES.indexOf(page)===-1)page="inicio";
+  ROUTES.forEach(function(r){$("view-"+r).classList.toggle("on",r===page)});
+  var links=nav.querySelectorAll("a");
+  for(var i=0;i<links.length;i++)links[i].classList.toggle("on",links[i].getAttribute("data-route")===page);
+  nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");
+  if(page==="blog"){if(parts[1])openArticle(parts[1]);else showBlogList()}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- calculadora ---------- */
+var chan="ml",mode="margem",mlTipo="classico";
+var fretePorCanal={ml:"12,95",shopee:"7,50",amazon:"10,95",outro:"10,00"};
+var CHAN_NOTE={
+  ml:"Mercado Livre: tarifa de exemplo por tipo de anúncio + custo de envio. Sem reputação ou reputação verde, envio padrão da plataforma.",
+  shopee:"Shopee sem a logística deles: comissão e taxa fixa por faixa de preço. No frete, você arca com a transportadora e coparticipa do cupom — marcando “Não sei”, entra a estimativa da coparticipação.",
+  amazon:"Amazon: comissão de exemplo de 12% (categoria Casa; muda por categoria) + tarifa de logística FBA por peso e preço.",
+  outro:"Outro canal: comissão, taxa fixa e frete informados por você."
+};
+var FRETE_HINT={
+  ml:"Custo de envio que fica com você, por unidade.",
+  shopee:"Frete da transportadora que fica com você, por pedido. A coparticipação do cupom entra pelo “Não sei”.",
+  amazon:"Tarifa de logística que fica com você, por unidade.",
+  outro:"Frete que fica com você, por unidade."
+};
+/* ML: custo de envio, reputação verde/sem reputação; linhas=peso, colunas=faixa de preço */
+var ML_PESO_LIM=[0.3,0.5,1,1.5,2,3,4,5,6,7,8,9,10,11,13,15,17,20,25,30,40,50,60,70,80,90,100,125,150,Infinity];
+var ML_ENVIO=[
+[5.65,6.85,8.15,12.95,14.95,16.95,19.05,21.65],[5.95,6.95,8.25,13.85,16.15,18.15,20.45,23.25],
+[6.05,7.15,8.45,14.45,16.85,19.05,21.35,24.45],[6.15,7.35,8.65,14.75,17.15,19.45,21.75,25.45],
+[6.25,7.45,8.75,15.05,17.65,19.85,22.25,25.55],[6.35,8.65,9.15,16.45,19.15,21.65,24.35,27.05],
+[6.45,8.75,9.75,17.85,20.75,23.35,26.35,29.25],[6.55,8.85,10.25,19.75,22.85,26.05,29.25,32.45],
+[6.65,8.95,10.35,25.95,29.15,33.35,36.45,40.85],[6.75,9.05,10.45,27.55,31.65,36.75,40.85,45.25],
+[6.85,9.25,10.55,29.45,34.35,39.25,44.15,49.35],[6.95,9.35,10.65,30.25,35.25,40.35,45.35,50.75],
+[7.05,9.45,10.85,38.25,45.05,51.95,58.75,65.85],[7.05,9.65,11.05,41.65,48.55,55.45,62.35,69.35],
+[7.15,10.05,11.45,42.55,49.75,56.85,63.85,70.95],[7.25,10.25,11.65,45.55,52.95,60.55,68.15,75.65],
+[7.35,10.45,11.85,48.95,56.55,64.05,71.35,79.35],[7.45,10.65,12.05,55.15,64.35,73.55,82.75,91.95],
+[7.65,11.05,12.25,64.55,75.75,85.45,96.25,106.85],[7.75,11.25,12.45,66.45,76.05,86.25,97.15,107.85],
+[7.85,11.45,12.65,68.35,79.65,89.75,100.05,107.95],[7.95,11.65,12.85,70.95,81.85,92.85,103.45,111.65],
+[8.05,11.85,13.05,75.55,87.25,99.05,110.25,119.05],[8.15,12.05,13.25,80.95,93.75,105.95,118.05,127.45],
+[8.25,12.25,13.45,84.65,97.95,110.75,123.35,133.15],[8.35,12.45,13.65,94.05,108.35,122.95,136.95,147.85],
+[8.45,12.65,13.85,107.45,124.85,140.45,156.45,168.85],[8.55,12.85,14.05,120.15,138.95,156.95,174.85,188.85],
+[8.65,12.85,14.25,127.45,147.05,166.55,185.55,200.35],[8.75,12.85,14.45,167.05,193.35,218.45,243.45,262.85]];
+var FBA_PESO_LIM=[0.1,0.2,0.3,0.4,0.5,0.75,1,1.5,2,3,4,5,6,7,8,9,10];
+var FBA_TARIFA=[
+[10.05,12.05,14.05,15.05,15.55],[10.45,12.45,14.45,15.45,16.05],[10.95,12.95,14.95,15.95,16.55],
+[11.45,13.45,15.45,16.95,17.15],[11.95,13.95,15.95,17.05,17.85],[12.05,14.05,16.05,18.45,18.55],
+[12.45,14.45,16.45,19.05,19.25],[12.95,14.95,16.95,19.45,20.35],[13.05,15.05,17.05,19.95,21.35],
+[14.05,16.05,18.05,20.05,22.35],[15.05,17.05,19.05,21.95,23.35],[16.05,18.05,20.05,22.95,24.35],
+[24.05,27.05,29.05,30.05,30.35],[25.05,28.05,30.05,31.05,33.35],[26.05,29.05,31.05,32.05,35.35],
+[27.05,30.05,32.05,33.05,37.35],[35.05,40.05,46.05,51.05,51.35]];
+function faixaIdx(peso,lim){for(var i=0;i<lim.length;i++)if(peso<=lim[i])return i;return lim.length-1}
+function mlCol(p){return p<19?0:p<49?1:p<79?2:p<100?3:p<120?4:p<150?5:p<200?6:7}
+function amzCol(p){return p<100?0:p<120?1:p<150?2:p<200?3:4}
+function shopeeBand(p){
+  if(p<9)return{pct:20,fixa:p/2,label:"até R$ 8,99"};
+  if(p<80)return{pct:20,fixa:4.5,label:"R$ 9,00 a R$ 79,99"};
+  if(p<100)return{pct:14,fixa:16,label:"R$ 80,00 a R$ 99,99"};
+  if(p<200)return{pct:14,fixa:20,label:"R$ 100,00 a R$ 199,99"};
+  return{pct:14,fixa:26,label:"R$ 200,00 ou mais"};
+}
+function shopeeCopart(p){var teto=p<80?20:p<200?30:40;return Math.min(teto*0.25,10)}
+function inputs(){
+  var g=function(id){var n=parseBR($(id).value);return isFinite(n)&&n>0?n:0};
+  var c=parseBR($("fComp").value),l=parseBR($("fLarg").value),a=parseBR($("fAlt").value),pr=parseBR($("fPeso").value);
+  var vol=(c>0&&l>0&&a>0)?c*l*a/6000:0;
+  return{custo:g("fCusto"),emb:g("fEmb"),imposto:Math.min(g("fImposto"),100),
+    margem:Math.min(g("fMargem"),100),preco:g("fPreco"),frete:g("fFrete"),
+    outroPct:Math.min(g("fOutroPct"),100),outroFixa:g("fOutroFixa"),
+    naoSei:$("fNaoSei").checked,peso:Math.max(isFinite(pr)&&pr>0?pr:0,vol),vol:vol};
+}
+/* taxas do canal para um preço: parte % e parte em R$ */
+function fees(ch,p,v){
+  if(ch==="ml"){
+    var pctv=mlTipo==="premium"?17:12;
+    var envio=v.naoSei?ML_ENVIO[faixaIdx(v.peso,ML_PESO_LIM)][mlCol(p)]:v.frete;
+    if(v.naoSei&&p<19&&envio>p/2)envio=p/2;
+    return{pct:pctv,comissao:p*pctv/100,fixa:0,envio:envio,
+      envioLabel:v.naoSei?"Custo de envio estimado (tabela por peso e preço)":"Custo de envio",
+      band:"faixa de preço do envio: "+["até R$ 18,99","R$ 19,00 a R$ 48,99","R$ 49,00 a R$ 78,99","R$ 79,00 a R$ 99,99","R$ 100,00 a R$ 119,99","R$ 120,00 a R$ 149,99","R$ 150,00 a R$ 199,99","R$ 200,00 ou mais"][mlCol(p)]};
+  }
+  if(ch==="shopee"){
+    var b=shopeeBand(p);
+    var env=v.naoSei?shopeeCopart(p):v.frete;
+    return{pct:b.pct,comissao:p*b.pct/100,fixa:b.fixa,envio:env,
+      envioLabel:v.naoSei?"Coparticipação estimada no cupom de frete":"Frete que fica com você",
+      band:"faixa Shopee: "+b.label};
+  }
+  if(ch==="amazon"){
+    var com=Math.max(p*12/100,1);
+    var log;
+    if(v.naoSei){log=p<79?(p<30?5.65:p<50?5.85:6.05):FBA_TARIFA[faixaIdx(v.peso+0.02,FBA_PESO_LIM)][amzCol(p)]}
+    else log=v.frete;
+    return{pct:12,comissao:com,fixa:0,envio:log,
+      envioLabel:v.naoSei?"Tarifa de logística FBA estimada (peso e preço)":"Tarifa de logística",
+      band:p<79?"abaixo de R$ 79,00":"a partir de R$ 79,00"};
+  }
+  return{pct:v.outroPct,comissao:p*v.outroPct/100,fixa:v.outroFixa,envio:v.frete,
+    envioLabel:"Frete que fica com você",band:"canal manual"};
+}
+function sobra(ch,p,v){var f=fees(ch,p,v);return p-v.custo-v.emb-f.comissao-f.fixa-f.envio-p*v.imposto/100}
+var CUTS={ml:[19,49,79,100,120,150,200],shopee:[9,80,100,200],amazon:[30,50,79,100,120,150,200],outro:[]};
+/* menor preço com a margem alvo, faixa a faixa */
+function solve(ch,v,margemAlvo){
+  var bounds=[0.01].concat(CUTS[ch]).concat([100000]);
+  var best=null;
+  for(var i=0;i<bounds.length-1;i++){
+    var a=bounds[i],b=bounds[i+1];
+    var mid=a<1000?(a+Math.min(b,a+50))/2:a+10;
+    var f=fees(ch,mid,v);
+    var pctPart=(f.comissao>0&&mid>0)?f.comissao/mid*100:f.pct;
+    if(ch==="shopee"&&mid<9)pctPart=70;
+    var fixed=f.fixa+f.envio;
+    if(ch==="shopee"&&mid<9)fixed=f.envio;
+    var denom=1-(pctPart+v.imposto+margemAlvo)/100;
+    if(denom<=0)continue;
+    var p=(v.custo+v.emb+fixed)/denom;
+    if(p>=a&&p<b){p=Math.ceil(p*100)/100;if(best===null||p<best)best=p}
+    else if(p<a&&sobra(ch,a,v)>=a*margemAlvo/100-0.005){if(best===null||a<best)best=a}
+  }
+  return best;
+}
+function stepAlert(p,v){
+  if(chan!=="shopee")return"";
+  var bounds=[80,100,200];
+  for(var i=0;i<bounds.length;i++){
+    var b=bounds[i];
+    if(p>=b-12&&p<b+12){
+      var antes=b-0.01,fa=fees("shopee",antes,v),fb=fees("shopee",b,v);
+      var repA=antes-fa.comissao-fa.fixa,repB=b-fb.comissao-fb.fixa;
+      if(repB<repA){
+        var lo=b,hi=b*2;
+        for(var k=0;k<60;k++){var m=(lo+hi)/2,fm=fees("shopee",m,v);if(m-fm.comissao-fm.fixa<repA)lo=m;else hi=m}
+        return"<b>Degrau de preço:</b> a "+brl(antes)+" o repasse é "+brl(repA)+"; a "+brl(b)+" cai para "+brl(repB)+". Só a partir de "+brl(Math.ceil(hi*100)/100)+" volta a render o mesmo. Preço entre "+brl(b)+" e esse valor é preço-armadilha.";
+      }
+    }
+  }
+  return"";
+}
+function calc(){
+  var v=inputs();
+  var err=$("rErr");err.style.display="none";
+  var alertBox=$("rAlert");alertBox.style.display="none";
+  var comPct=chan==="ml"?(mlTipo==="premium"?17:12):chan==="shopee"?20:chan==="amazon"?12:v.outroPct;
+  if(mode==="margem"&&comPct+v.imposto+v.margem>=100){
+    err.textContent="A soma de comissão, imposto e margem passa de 100%: não existe preço que feche essa conta. Reduza a margem ou revise o imposto.";
+    err.style.display="block";$("rBig").textContent="—";$("rSub").textContent="";$("rMemoria").innerHTML="";renderCompare(v);return;
+  }
+  var preco,sob;
+  if(mode==="margem"){
+    preco=solve(chan,v,v.margem);
+    if(preco===null){err.textContent="Não encontrei preço que feche essa margem com esses valores. Revise custo, frete e margem.";err.style.display="block";$("rBig").textContent="—";$("rSub").textContent="";$("rMemoria").innerHTML="";renderCompare(v);return}
+    sob=sobra(chan,preco,v);
+    $("rLabel").textContent="Preço ideal · margem de "+pct(v.margem);
+    $("rBig").textContent=brl(preco);
+    var minimo=solve(chan,v,0);
+    $("rSub").textContent="Sobra "+brl(sob)+" por venda"+(minimo?" · preço mínimo (sobra zero): "+brl(minimo):"");
+  }else{
+    preco=v.preco;sob=sobra(chan,preco,v);
+    $("rLabel").textContent="Sobra no preço testado";
+    $("rBig").textContent=brl(sob);
+    $("rSub").textContent=preco>0?("Margem de contribuição de "+pct(sob/preco*100)+" sobre "+brl(preco)+(sob<0?" — esse preço dá prejuízo antes das despesas fixas.":"")):"Informe um preço para testar.";
+  }
+  var f=fees(chan,preco,v);
+  var rows=[
+    ["Preço de venda",brl(preco)],
+    ["Custo + embalagem","− "+brl(v.custo+v.emb)],
+    ["Comissão ("+pct(f.pct)+")","− "+brl(f.comissao)]
+  ];
+  if(f.fixa>0)rows.push(["Taxa fixa por item","− "+brl(f.fixa)]);
+  rows.push([f.envioLabel,"− "+brl(f.envio)]);
+  rows.push(["Imposto ("+pct(v.imposto)+")","− "+brl(preco*v.imposto/100)]);
+  $("rMemoria").innerHTML=rows.map(function(r){return"<div><span>"+esc(r[0])+"</span><span>"+esc(r[1])+"</span></div>"}).join("")+
+    "<div class='total'><span>Sobra (margem de contribuição)</span><span>"+brl(sob)+"</span></div>"+
+    "<div><span>Faixa aplicada</span><span>"+esc(f.band)+"</span></div>";
+  var sa=stepAlert(preco,v);
+  if(sa){alertBox.innerHTML=sa;alertBox.style.display="block"}
+  renderCompare(v);
+}
+function renderCompare(v){
+  var names={ml:"Mercado Livre",shopee:"Shopee",amazon:"Amazon",outro:"Outro canal"};
+  $("compareBox").innerHTML=Object.keys(names).map(function(ch){
+    var p=mode==="margem"?solve(ch,v,v.margem):null;
+    var val=mode==="margem"?(p?brl(p):"—"):brl(sobra(ch,v.preco,v));
+    var lab=mode==="margem"?"preço ideal":"sobra no preço testado";
+    return"<div><span>"+names[ch]+"</span><b>"+val+"</b><span>"+lab+"</span></div>";
+  }).join("");
+}
+function syncCalcUI(){
+  $("chanNote").textContent=CHAN_NOTE[chan];
+  $("freteHint").textContent=FRETE_HINT[chan];
+  $("mlFields").style.display=chan==="ml"?"block":"none";
+  $("outroFields").style.display=chan==="outro"?"block":"none";
+  $("naoSeiLine").style.display=chan==="outro"?"none":"flex";
+  var naoSei=$("fNaoSei").checked&&chan!=="outro";
+  $("dimsBox").classList.toggle("open",naoSei);
+  $("fFrete").disabled=naoSei;
+  $("naoSeiText").textContent=chan==="shopee"
+    ?"Sem a logística da Shopee, entra a estimativa da sua coparticipação no cupom de frete (25% do desconto, teto de R$ 10,00 por pedido). O frete da transportadora você digita quando souber."
+    :"Informe as medidas e o peso do produto embalado que a estimativa da tabela entra na conta.";
+  $("dimsHint").textContent=chan==="shopee"
+    ?"Medidas e peso servem para conferir o cadastro do pacote: peso ou medida errados podem gerar cobrança adicional."
+    :"Vale o maior entre peso real e peso volumétrico (comprimento × largura × altura ÷ 6.000).";
+  $("boxMargem").style.display=mode==="margem"?"block":"none";
+  $("boxPreco").style.display=mode==="preco"?"block":"none";
+}
+document.querySelectorAll(".chan").forEach(function(b){
+  b.addEventListener("click",function(){
+    fretePorCanal[chan]=$("fFrete").value;
+    chan=b.getAttribute("data-chan");
+    document.querySelectorAll(".chan").forEach(function(x){x.classList.toggle("on",x===b)});
+    $("fFrete").value=fretePorCanal[chan];
+    syncCalcUI();calc();
+  });
+});
+document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.addEventListener("click",function(){
+    mode=b.getAttribute("data-mode");
+    document.querySelectorAll("[data-mode]").forEach(function(x){x.classList.toggle("on",x===b)});
+    syncCalcUI();calc();
+  });
+});
+document.querySelectorAll("[data-mltipo]").forEach(function(b){
+  b.addEventListener("click",function(){
+    mlTipo=b.getAttribute("data-mltipo");
+    document.querySelectorAll("[data-mltipo]").forEach(function(x){x.classList.toggle("on",x===b)});
+    calc();
+  });
+});
+["fCusto","fEmb","fImposto","fMargem","fPreco","fFrete","fOutroPct","fOutroFixa","fComp","fLarg","fAlt","fPeso"].forEach(function(id){
+  $(id).addEventListener("input",calc);
+});
+$("fNaoSei").addEventListener("change",function(){syncCalcUI();calc()});
+syncCalcUI();calc();
+
+/* ---------- diagnóstico ---------- */
+var QUIZ=[
+ {id:"canais",q:"Em quais canais você vende — ou quer vender?",opts:["Mercado Livre","Shopee","Amazon","Mais de um canal","Outro canal","Ainda não vendo"]},
+ {id:"faturamento",q:"Quanto a operação fatura por mês, somando os canais?",opts:["Ainda não vendo","Até R$ 3.000","R$ 3.001 a R$ 15.000","R$ 15.001 a R$ 100.000","Acima de R$ 100.000"]},
+ {id:"produtos",q:"Quantos produtos ativos você tem (ou quer subir)?",opts:["Até 10","11 a 50","51 a 250","251 a 1.000","Mais de 1.000"]},
+ {id:"margem",q:"Você sabe quanto sobra em cada produto vendido?",opts:["Sei, produto a produto","Sei só a média","Não sei"]},
+ {id:"dificuldade",q:"Qual é a maior dificuldade hoje?",opts:["Preço e margem","Anúncio e catálogo","Ads","Reputação","Rotina e organização","Começar a vender"]},
+ {id:"executa",q:"Quem executa a operação hoje?",opts:["Eu mesmo","Tenho equipe","Ninguém — está parado ou nem começou"]},
+ {id:"regime",q:"Qual é o regime da empresa?",opts:["MEI","Simples Nacional","Outro regime","Não sei"]}
+];
+var quizStep=0,quizAns={};
+function quizRender(){
+  var body=$("quizBody");
+  $("quizBar").style.width=(quizStep/(QUIZ.length+1)*100)+"%";
+  if(quizStep===0){
+    body.innerHTML="<h3>Para começar, como te chamo?</h3>"+
+      "<div class='fields'><div class='field'><label for='qNome'>Seu nome</label><div class='inp'><input id='qNome' style='text-align:left' autocomplete='name' placeholder='Nome'></div></div>"+
+      "<div class='field'><label for='qWhats'>Seu WhatsApp (opcional)</label><div class='inp'><input id='qWhats' style='text-align:left' inputmode='tel' autocomplete='tel' placeholder='11 90000-0000'></div></div></div>"+
+      "<p class='src'>Nada é enviado agora. Suas respostas só saem desta página se você tocar no botão de WhatsApp no final — e você vê a mensagem antes.</p>"+
+      "<div class='quiz-nav'><button class='btn' id='qStart'>Começar</button></div>";
+    $("qNome").value=quizAns.nome||"";$("qWhats").value=quizAns.whats||"";
+    $("qStart").addEventListener("click",function(){
+      quizAns.nome=$("qNome").value.trim();quizAns.whats=$("qWhats").value.trim();
+      quizStep=1;quizRender();
+    });
+    return;
+  }
+  if(quizStep<=QUIZ.length){
+    var item=QUIZ[quizStep-1];
+    body.innerHTML="<p class='src'>Pergunta "+quizStep+" de "+QUIZ.length+"</p><h3>"+esc(item.q)+"</h3>"+
+      item.opts.map(function(o){return"<button class='opt"+(quizAns[item.id]===o?" on":"")+"' data-opt='"+esc(o)+"'>"+esc(o)+"</button>"}).join("")+
+      "<div class='quiz-nav'><button class='btn ghost' id='qBack'>Voltar</button></div>";
+    body.querySelectorAll("[data-opt]").forEach(function(b){
+      b.addEventListener("click",function(){quizAns[item.id]=b.getAttribute("data-opt");quizStep++;quizRender()});
+    });
+    $("qBack").addEventListener("click",function(){quizStep--;quizRender()});
+    return;
+  }
+  /* resultado */
+  $("quizBar").style.width="100%";
+  var fat=quizAns.faturamento,prod=quizAns.produtos,exec=quizAns.executa;
+  var rec,prioridades=[];
+  if(fat==="Ainda não vendo"||fat==="Até R$ 3.000"){
+    rec={nome:"Sessão Estratégica + Implantação enxuta",preco:"R$ 290 + R$ 790 (parcelável em 3×)",motivo:"Para o seu momento, o diagnóstico completo pesaria no caixa. A sessão define o caminho e a implantação enxuta sobe os produtos prioritários."};
+  }else if(exec==="Ninguém — está parado ou nem começou"){
+    var grande=prod==="251 a 1.000"||prod==="Mais de 1.000"||fat==="Acima de R$ 100.000";
+    rec=grande?{nome:"Diagnóstico completo → Gestão de canal Scale",preco:"R$ 890, depois a partir de R$ 4.900/mês sob proposta",motivo:"Catálogo grande sem quem execute pede diagnóstico primeiro e gestão desenhada por etapas."}
+      :{nome:"Diagnóstico completo → Gestão de canal",preco:"R$ 890, depois a partir de R$ 1.490/mês",motivo:"Sem quem execute, o caminho é eu operar o canal — depois do diagnóstico mostrar onde a conta fecha."};
+  }else if(quizAns.margem!=="Sei, produto a produto"){
+    rec={nome:"Diagnóstico completo",preco:"R$ 890 (40% abatido do serviço seguinte)",motivo:"Você vende sem saber a sobra por produto. O diagnóstico levanta margem, preço mínimo e ideal de cada item e entrega o plano de 30 dias."};
+  }else{
+    var pro=prod==="51 a 250"||prod==="251 a 1.000";
+    rec={nome:"Acompanhamento "+(pro?"Pro":"Start"),preco:pro?"R$ 1.190/mês":"R$ 590/mês",motivo:"Você já conhece a margem e tem quem execute. O acompanhamento mantém indicadores, prioridades e direção com cadência."};
+  }
+  if(quizAns.margem==="Não sei")prioridades.push("Levantar custo e margem produto a produto — hoje o preço é chute.");
+  else if(quizAns.margem==="Sei só a média")prioridades.push("Sair da média: a média esconde o produto que dá prejuízo.");
+  var difMap={"Preço e margem":"Reprecificar com tarifa, frete e degrau de faixa dentro da conta.",
+    "Anúncio e catálogo":"Padronizar anúncio e priorizar o catálogo pela curva de receita.",
+    "Ads":"Ler ACOS e ROAS contra a margem e cortar o que come a sobra.",
+    "Reputação":"Atacar a causa da queda de reputação antes que ela trave a venda.",
+    "Rotina e organização":"Definir indicadores, responsável e prazo para a operação andar sozinha.",
+    "Começar a vender":"Subir os produtos prioritários com preço certo desde o primeiro anúncio."};
+  if(difMap[quizAns.dificuldade])prioridades.push(difMap[quizAns.dificuldade]);
+  if(exec==="Ninguém — está parado ou nem começou")prioridades.push("Definir quem executa: sem responsável, nenhuma correção sai do papel.");
+  else prioridades.push("Fechar a rotina mensal: indicadores, reunião e próximo passo com prazo.");
+  var nome=quizAns.nome?quizAns.nome.split(" ")[0]:"";
+  var msg="Oi Mauricio, fiz o diagnóstico no site"+(nome?" ("+nome+")":"")+": canais "+(quizAns.canais||"-")+", faturamento "+(fat||"-")+", produtos "+(prod||"-")+", margem: "+(quizAns.margem||"-")+". Serviço recomendado: "+rec.nome+". Quero falar.";
+  body.innerHTML="<h3>"+(nome?esc(nome)+", seu":"Seu")+" diagnóstico</h3>"+
+    "<div class='card'><p style='margin:0;color:var(--ink)'><b>Situação atual:</b> "+esc(quizAns.canais||"")+" · faturamento "+esc(fat||"").toLowerCase()+" · "+esc(prod||"").toLowerCase()+" produtos · margem: "+esc((quizAns.margem||"").toLowerCase())+".</p></div>"+
+    "<h3 style='margin-top:22px'>Suas 3 prioridades</h3><ul class='check'>"+prioridades.slice(0,3).map(function(p){return"<li>"+esc(p)+"</li>"}).join("")+"</ul>"+
+    "<div class='card' style='border-color:var(--signal)'><h3>Serviço recomendado: "+esc(rec.nome)+"</h3><p class='price'>"+esc(rec.preco)+"</p><p>"+esc(rec.motivo)+"</p></div>"+
+    "<label class='check-line'><input type='checkbox' id='qConsent'><span>Autorizo o envio das minhas respostas pelo WhatsApp para a MR Consultoria responder ao diagnóstico, conforme a <a href='#/privacidade'>política de privacidade</a>.</span></label>"+
+    "<div class='quiz-nav'><a class='btn' id='qSend' href='#' aria-disabled='true' style='opacity:.45;pointer-events:none'>Enviar pelo WhatsApp</a>"+
+    "<button class='btn ghost' id='qRestart'>Refazer</button></div>"+
+    "<p class='src'>Nada foi enviado ainda. O botão abre o WhatsApp com a mensagem pronta — você confere e envia. Resposta em até 1 dia útil.</p>";
+  var send=$("qSend");
+  $("qConsent").addEventListener("change",function(){
+    if(this.checked){send.href="https://wa.me/5511966483718?text="+encodeURIComponent(msg);send.target="_blank";send.rel="noopener";send.style.opacity="1";send.style.pointerEvents="auto";send.removeAttribute("aria-disabled")}
+    else{send.href="#";send.style.opacity=".45";send.style.pointerEvents="none";send.setAttribute("aria-disabled","true")}
+  });
+  $("qRestart").addEventListener("click",function(){quizStep=0;quizAns={};quizRender()});
+}
+quizRender();
+
+/* ---------- blog ---------- */
+var BLOG_CHECKED="19/12/2026";
+var BLOG_GUIDES = [
+  {
+    id: 'preco-completo', platform: 'Operação e margem', theme: 'Preço e margem', featured: true,
+    title: 'Guia completo de preço em marketplace: custo, taxas, frete e margem',
+    summary: 'A conta inteira, do custo à margem: percentuais separados dos valores em reais, os dois caminhos da calculadora e o mesmo produto precificado no Mercado Livre, na Shopee e na Amazon.',
+    minutes: 16, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [
+      { label: 'Mercado Livre — custos de envio por reputação (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' },
+      { label: 'Shopee — política de comissão (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' },
+      { label: 'Amazon — preços, comissões e tarifas de logística', url: 'https://venda.amazon.com.br/precos' }
+    ],
+    sections: [
+      { h: 'O que é preço certo', p: [
+        'Preço certo é o preço que cobre o custo do produto, a embalagem, as taxas da plataforma, o envio ou a logística que fica com você, o imposto sobre a venda — e ainda deixa a margem que você definiu. Se alguma dessas partes fica fora da conta, a venda acontece e o prejuízo aparece depois, no fechamento do mês.',
+        'O preço do concorrente entra depois, como teste: você calcula o seu preço, compara com o mercado e decide se ajusta margem, custo ou posicionamento. Copiar o preço de outro vendedor sem fazer a sua conta é chute, porque o custo, a categoria, a reputação e a logística dele não são os seus.'] },
+      { h: 'Margem não é markup', p: [
+        'Markup é somar um percentual sobre o custo. Margem é o percentual que sobra sobre o preço final de venda. São contas diferentes e dão preços diferentes.',
+        'Exemplo simples, ainda sem taxas: produto com custo de R$ 50,00. Com markup de 20%, o preço vai a R$ 60,00 — e a sobra de R$ 10,00 representa 16,7% do preço, não 20%. Para ter margem de 20% sobre o preço final, a conta é R$ 50,00 ÷ (1 − 0,20) = R$ 62,50. Quem confunde os dois anuncia mais barato do que pretendia em todos os produtos.'] },
+      { h: 'Separe percentuais de valores em reais', p: [
+        'A conta de preço mistura duas naturezas de custo, e separá-las é o que faz a fórmula funcionar. Percentuais incidem sobre o preço final, que é justamente o número que você ainda não conhece. Valores em reais são por unidade e não mudam quando o preço muda.'],
+        l: [
+        'Percentuais sobre o preço: comissão ou tarifa de venda da plataforma, imposto sobre a venda e margem desejada. Numa camada posterior, para quem já vende, entram também desconto financiado pelo vendedor, custo de antecipação e Ads, quando existirem.',
+        'Valores em reais por unidade: custo do produto, embalagem, taxa fixa por item, custo de envio ou logística do vendedor e outros custos por unidade, quando existirem.'] },
+      { h: 'A fórmula central e o preço mínimo', p: [
+        'Com os dois grupos separados, o preço sai de uma divisão só: preço = (custo + embalagem + taxa fixa + envio/logística + outros valores em reais) ÷ (1 − comissão − imposto − margem desejada − outros percentuais aplicáveis).',
+        'O preço mínimo é a mesma conta com margem zero: abaixo dele, cada venda perde dinheiro antes de qualquer outro custo da empresa. Ao arredondar o preço final, arredonde para cima — e confira se o arredondamento não empurra o anúncio para outra faixa de taxa ou de frete, porque aí a conta muda.'],
+        ex: 'Custo de R$ 40,00, embalagem de R$ 2,00, custo de envio de R$ 12,95, tarifa de venda de 12%, imposto de 6% e margem de 20%: preço = (40 + 2 + 12,95) ÷ (1 − 0,12 − 0,06 − 0,20) = R$ 54,95 ÷ 0,62 = R$ 88,63. O preço mínimo não usa o mesmo envio: resolvendo faixa a faixa, ele cai na faixa de R$ 49,00 a R$ 78,99, onde o custo de envio (até 300 g, sem reputação) é R$ 8,15 — preço mínimo = (40 + 2 + 8,15) ÷ (1 − 0,12 − 0,06) = R$ 50,15 ÷ 0,82 = R$ 61,16, já arredondado para cima.' },
+      { h: 'Os dois caminhos inversos', p: [
+        'Preço se trabalha em dois sentidos, e a aba Calculadora deste site faz os dois com a mesma base inicial, sem Ads: custo, embalagem, imposto se você já sabe, peso quando o canal precisa e a regra do canal escolhido.'],
+        l: [
+        'Descobrir o preço: custo + essencial + canal + margem desejada → preço a cobrar, quanto sobra nesse preço e o preço mínimo.',
+        'Testar um preço: custo + essencial + canal + preço escolhido → quanto sobra em reais e qual margem esse preço entrega. É o caminho para avaliar preço de concorrente, desconto e campanha antes de anunciar.',
+        'Ads, antecipação, devolução, desconto ou cupom do vendedor, frete de entrada detalhado e volume de pedidos por mês são camada de quem já vende: entram na revisão da conta, não como campo obrigatório de quem está começando.'] },
+      { h: 'Custo completo do produto e imposto', p: [
+        'O custo que entra na fórmula é o custo completo por unidade: preço de compra, frete de entrada rateado entre as unidades, perdas e quebras quando existirem, e a embalagem de cada envio. Produto comprado a R$ 40,00 com frete de entrada de R$ 200,00 para 100 unidades custa R$ 42,00 por unidade, não R$ 40,00.',
+        'Imposto entra com a alíquota real da sua empresa, conforme o regime tributário. Não existe alíquota universal de marketplace: se você ainda não sabe a sua, confirme com o contador antes de fechar preço. Nos exemplos deste guia usamos 6% apenas como premissa ilustrativa.'] },
+      { h: 'A regra de cada plataforma, separada', p: [
+        'Cada plataforma cobra de um jeito, com nomenclatura própria. Regra de um canal não vale para outro.'],
+        l: [
+        'Mercado Livre: tarifa de venda por tipo de anúncio e categoria — Clássico de 10% a 14% e Premium de 15% a 19%, com parcelamento sem juros no Premium. Na calculadora deste site, 12% e 17% aparecem como exemplos dentro da faixa; a tarifa real é a da sua categoria, conferida no simulador da conta. Além da tarifa, há o custo de envio, que depende do preço do anúncio, do peso considerado do pacote e da reputação: ele salta a partir de R$ 79,00, quando o frete grátis passa a ser oferecido pelo vendedor, e abaixo de R$ 19,00 nunca passa da metade do preço. Clássico ou Premium muda a tarifa de venda, não o custo de envio.',
+        'Shopee: comissão por faixa de preço com taxa fixa por item — abaixo de R$ 9,00, 20% mais metade do preço por item; de R$ 9,00 a R$ 79,99, 20% + R$ 4,50; 14% + R$ 16,00 de R$ 80,00 a R$ 99,99; 14% + R$ 20,00 de R$ 100,00 a R$ 199,99; 14% + R$ 26,00 a partir de R$ 200,00. A comissão incide só sobre o produto e já inclui a taxa de transação. No frete há dois modelos: com a logística da Shopee, o frete do vendedor é R$ 0 e o cupom é subsidiado pela plataforma; sem a logística deles — o modelo da calculadora básica deste site — o vendedor arca com o frete da transportadora e coparticipa com 25% do desconto do cupom de frete, com teto de R$ 10,00 por pedido. Na calculadora, marcando “Não sei”, entra a estimativa dessa coparticipação pelo teto do cupom da faixa: até R$ 5,00 (cupom até R$ 20,00, item até R$ 79,99), até R$ 7,50 (cupom até R$ 30,00, de R$ 80,00 a R$ 199,99) e até R$ 10,00 (cupom até R$ 40,00, a partir de R$ 200,00). É estimativa da coparticipação, não o frete total cotado, que depende de origem, destino e contrato. Peso ou medida cadastrados errados podem gerar cobrança adicional de frete, e vendedor CPF com mais de 450 pedidos em 90 dias paga adicional por item.',
+        'Amazon: comissão por categoria, de 10% a 15%, com comissão mínima por item. A mensalidade do plano Profissional é custo fixo do mês e fica fora da margem por unidade; o plano Individual cobra R$ 2,00 por item vendido, que entra como valor em reais. A logística tem três caminhos: eu envio (você define e paga o seu frete), Delivery by Amazon (DBA) e Logística da Amazon (FBA), com tarifas por preço, peso e dimensão — e, no DBA, também pela origem. Amazon Vantagens e Mais Vantagens são camada adicional quando ativos no produto, com tarifa própria; não são obrigatórios para todo anúncio.'] },
+      { h: 'Faixa de preço muda a conta', p: [
+        'Como comissão, taxa fixa e envio mudam por faixa de preço, a conta se resolve faixa a faixa: calcule com a regra de uma faixa e confira se o preço final caiu mesmo dentro dela. Se caiu fora, refaça com a regra da faixa certa.',
+        'Os saltos que mais pegam quem está começando: no Mercado Livre, o custo de envio a partir de R$ 79,00; na Shopee, as viradas de comissão e taxa fixa em R$ 80,00, R$ 100,00 e R$ 200,00; na Amazon, as tarifas de DBA e FBA abaixo e acima de R$ 79,00 e, no DBA, a variação por estado de origem nas faixas mais altas, a partir de R$ 200,00. Um desconto de poucos reais pode mudar a faixa e melhorar ou piorar a margem mais do que o próprio desconto.'] },
+      { h: 'O mesmo produto nos três canais', p: [
+        'Premissas iguais nos três: custo de R$ 40,00, embalagem de R$ 2,00, imposto de 6% e margem desejada de 20%. Pacote de 250 g já embalado, com 15 × 10 × 10 cm (peso volumétrico de 0,25 kg) — no Mercado Livre, faixa de até 0,3 kg; na Amazon FBA, os 20 g de embalagem que a Amazon soma levam a 270 g, ainda na faixa de 200 a 300 g (um pacote de 300 g exatos já cairia na faixa seguinte). No Mercado Livre, anúncio Clássico com tarifa de exemplo de 12%, reputação verde ou sem reputação e envio padrão da plataforma, sem Full nem Flex. Na Shopee, sem a logística deles, com coparticipação estimada no cupom de frete de R$ 7,50 (teto da faixa de R$ 80,00 a R$ 199,99) e sem o frete da transportadora, que cada vendedor cota no seu contrato. Na Amazon, categoria Casa com comissão de 12%, Logística da Amazon (FBA), sem Amazon Vantagens nem Mais Vantagens ativos e com a mensalidade do plano fora da conta por unidade. É o mesmo exemplo que abre preenchido na calculadora. É um exemplo com premissas declaradas, não uma tarifa universal: categoria, peso, reputação e logística diferentes mudam o resultado.'],
+        l: [
+        'Mercado Livre: preço de R$ 88,63. Memória: custo e embalagem R$ 42,00 + custo de envio R$ 12,95 (faixa de R$ 79,00 a R$ 99,99, até 300 g) + tarifa de venda de 12% (R$ 10,64) + imposto de 6% (R$ 5,32) + sobra de 20% (R$ 17,73).',
+        'Shopee: preço de R$ 115,84, arredondado para cima no centavo. Memória: custo e embalagem R$ 42,00 + taxa fixa R$ 20,00 (faixa de R$ 100,00 a R$ 199,99) + coparticipação estimada no cupom de frete R$ 7,50 + comissão de 14% (R$ 16,22) + imposto de 6% (R$ 6,95) + sobra de 20% (R$ 23,17). Sem a logística da Shopee, o frete da transportadora ainda entra por cima, conforme origem, destino e contrato.',
+        'Amazon: preço de R$ 85,41, arredondado para cima no centavo. Memória: custo e embalagem R$ 42,00 + tarifa de logística FBA R$ 10,95 (faixa de R$ 79,00 a R$ 99,99, faixa de peso de 200 a 300 g já com os 20 g de embalagem) + comissão de 12% (R$ 10,25) + imposto de 6% (R$ 5,12) + sobra de 20% (R$ 17,09). Parcelas exibidas arredondadas no centavo podem somar 1 centavo a mais ou a menos que o preço.',
+        'O preço muda entre canais porque a estrutura de cobrança muda: a Shopee concentra a cobrança na comissão mais taxa fixa, o Mercado Livre divide entre tarifa e custo de envio, e a Amazon entre comissão e tarifa de logística. Comparar canal só pelo percentual de comissão esconde metade da conta.'] },
+      { h: 'Desconto, campanha e cupom: quem paga', p: [
+        'Antes de entrar em campanha, identifique quem paga cada desconto. Desconto do vendedor sai da sua margem. Cupom subsidiado pela plataforma não é custo seu — com uma exceção: sem a logística da Shopee, você coparticipa com 25% do desconto do cupom de frete, e essa parte entra na conta. Campanha pode misturar as duas partes no mesmo pedido.',
+        'Preço promocional se testa no caminho inverso antes de aceitar: coloque o preço com desconto na conta e veja quanto sobra. Desconto percentual sobre preço já calculado reduz a margem mais do que parece: num preço de R$ 100,00 com sobra de R$ 20,00, um desconto de 10% leva o preço a R$ 90,00. Se nada mais mudasse, a sobra cairia para R$ 10,00 (margem de cerca de 11%); na conta real, comissão e imposto percentuais também incidem sobre os R$ 90,00 e caem junto, o que amortece parte da queda — por isso o desconto se testa refazendo a conta no preço novo, faixa a faixa, e não subtraindo o desconto da sobra.'] },
+      { h: 'Ajustes de quem já vende: a camada avançada', p: [
+        'A calculadora deste site é básica de propósito: canal, custo, embalagem, imposto se você já sabe, peso quando o canal precisa e os dois caminhos inversos. Tudo o que depende da sua conta, da sua categoria ou da sua operação fica nesta camada avançada do guia — entra na revisão da conta de quem já vende, não como campo obrigatório de quem está começando.'], 
+        l: [
+        'Tarifa de venda real da categoria e custo exato do simulador (Mercado Livre): os 12% do Clássico e 17% do Premium da calculadora são exemplos dentro das faixas da categoria (Clássico de 10% a 14%, Premium de 15% a 19%). Na conta real, vale a tarifa da sua categoria, e o custo de envio exato é o do simulador da sua conta, porque ele já enxerga o seu anúncio, o peso considerado e a sua reputação.',
+        'Reputação no Mercado Livre: a base inicial da calculadora usa a tabela de quem está começando, sem reputação ou verde. Conta amarela e conta laranja ou vermelha pagam custo de envio maior, em tabelas próprias da plataforma — quanto pior a reputação, mais caro o envio por unidade, principalmente a partir de R$ 79,00.',
+        'Peso considerado: comprimento × largura × altura do pacote já embalado, em centímetros, dividido por 6.000 — no Mercado Livre é o peso volumétrico, na Shopee o peso cubado e na Amazon o peso dimensional. Vale o maior entre esse peso e o peso real do pacote. Cadastrar peso ou medida menores que os do pacote gera diferença cobrada depois e derruba a margem que você calculou.',
+        'Shopee além da base: vendedor CPF com mais de 450 pedidos em 90 dias paga adicional de R$ 3,00 por item na taxa fixa. Com a logística da Shopee, o frete do vendedor é R$ 0 e o cupom é subsidiado pela plataforma; sem a logística deles, como na calculadora básica, você arca com o frete da transportadora e coparticipa com 25% do desconto do cupom, teto de R$ 10,00 por pedido — a calculadora estima essa coparticipação pelo teto do cupom da faixa de preço, e o frete real você digita no campo de frete. Cobrança por peso ou medidas divergentes do cadastro e devolução por erro seu também podem virar custo seu.',
+        'Amazon além da base: a comissão muda por grupo de categoria — 10% em alimentos/bebidas, pneus/rodas e TV/áudio; 11% em linha branca, celulares, câmera, games e ferramentas; 12% em casa, cozinha, pet, bebês, brinquedos, PC e automotivo; 13% em beleza, eletrônicos portáteis, papelaria e relógios; 14% em roupas, calçados/bolsas, joias e bagagem; 15% em livros/mídia e demais categorias — sempre com comissão mínima de R$ 1,00 por item. A calculadora usa 12% como base resumida. Plano Individual soma R$ 2,00 por item vendido; a mensalidade do Profissional é custo fixo do mês. Amazon Mais Vantagens, quando ativo na oferta, soma 2,5%. No DBA a partir de R$ 200,00, a tarifa também varia pela origem do envio; no FBA, a Amazon soma 20 g de embalagem ao peso, e armazenagem, coleta e remoção são custos à parte, fora da tarifa por unidade.',
+        'Antecipação, devolução e desconto do vendedor: são percentuais sobre o preço, como a comissão e o imposto. Antecipação é o custo de receber antes do prazo; provisão de devolução é o percentual que você reserva para devoluções e reembolsos do seu histórico; desconto ou cupom financiado por você sai da sua margem e entra na fórmula como percentual. Só entram se existirem na sua operação.',
+        'Nota de entrada e outros custos por unidade: são valores em reais por unidade, como custo e embalagem. O custo da nota de entrada é o frete e os encargos da compra rateados entre as unidades; outros custos por unidade agrupam o que só a sua operação tem. Quem já embutiu tudo isso no custo do produto não soma de novo.',
+        'Pedidos por mês e impacto mensal: a sobra por venda multiplicada pelos pedidos do mês mostra o impacto mensal daquele produto naquele preço — útil para decidir prioridade, mas não substitui a margem por venda: volume alto com margem negativa só multiplica o prejuízo.',
+        'Comparação entre canais: o mesmo produto, com as mesmas premissas de custo, embalagem, imposto e margem, precificado em cada canal — como no exemplo deste guia. Comparar só o percentual de comissão esconde taxa fixa, envio e logística, que são metade da conta.'] },
+      { h: 'Quando revisar o preço', p: [
+        'Preço não é cadastro único. Revise a conta quando mudar custo de compra, frete de entrada, imposto, categoria do anúncio, peso ou medida do pacote, reputação, modalidade de logística ou tabela da plataforma. Uma revisão curta por produto, com a memória da conta guardada, evita vender um mês inteiro com a regra antiga.'] }
+    ],
+    checklist: [
+      'Custo completo por unidade somado: compra, frete de entrada rateado, perdas e embalagem.',
+      'Imposto com a alíquota real da empresa, confirmada no regime tributário.',
+      'Percentuais separados dos valores em reais antes de aplicar a fórmula.',
+      'Comissão ou tarifa conferida na categoria real do produto, não em exemplo.',
+      'Taxa fixa e custo de envio/logística da faixa em que o preço final caiu.',
+      'Preço mínimo calculado e preço de anúncio acima dele.',
+      'Arredondamento para cima, sem mudar a faixa de taxa ou de frete.',
+      'Desconto e campanha testados no caminho inverso antes de aceitar.',
+      'Memória da conta guardada para revisar quando algo mudar.'
+    ],
+    errors: [
+      'Usar markup no lugar de margem e anunciar abaixo do pretendido.',
+      'Esquecer a taxa fixa por item ou o custo de envio na fórmula.',
+      'Usar a comissão de outra categoria ou de outro canal.',
+      'Copiar o preço do concorrente sem fazer a própria conta.',
+      'Somar o cupom inteiro como custo seu, ou esquecer a coparticipação de 25% sem a logística da Shopee.',
+      'Tratar anúncio Premium como se fosse custo de frete: Premium muda a tarifa, não o envio.',
+      'Ignorar o peso volumétrico e cadastrar peso ou medida menores que os do pacote.',
+      'Arredondar o preço para baixo e cair abaixo do preço mínimo.',
+      'Anunciar abaixo do preço mínimo para ganhar volume: volume com prejuízo só aumenta o prejuízo.'
+    ]
+  },
+  {
+    id: 'ml-tipos-anuncio-tarifa', platform: 'Mercado Livre', theme: 'Preço e margem',
+    title: 'Tipos de anúncio e tarifa de venda no Mercado Livre',
+    summary: 'Grátis, Clássico e Premium: faixa de tarifa por categoria, parcelamento, exposição e como conferir a tarifa real do seu anúncio.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [{ label: 'Mercado Livre — custos de envio (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['A tarifa de venda é o percentual que o Mercado Livre desconta de cada venda concluída. Criar o anúncio não custa nada; a cobrança acontece quando a venda acontece. Escolher o tipo de anúncio sem conhecer a tarifa da categoria é precificar no escuro.'] },
+      { h: 'Os tipos de anúncio', p: ['O Mercado Livre trabalha com anúncio Grátis, Clássico e Premium, e a disponibilidade de cada tipo depende da conta e da categoria.'], l: [
+        'Grátis: sem tarifa de venda, com exposição baixa e limites de duração, quantidade de anúncios e vendas. Serve para testar, não para operar. MercadoLíder e conta profissional do Mercado Pago anunciam só no Clássico ou no Premium.',
+        'Clássico: tarifa de venda de 10% a 14%, conforme a categoria, exposição alta e sem parcelamento sem juros para o comprador.',
+        'Premium: tarifa de venda de 15% a 19%, conforme a categoria, exposição máxima e parcelamento de até 12 vezes sem juros para o comprador, conforme o valor e o meio de pagamento. A tarifa maior paga, em boa parte, esse parcelamento.'] },
+      { h: 'A faixa não é a sua tarifa', p: [
+        'A faixa publicada é referência. A tarifa real do seu produto depende da categoria em que o anúncio está classificado e aparece no simulador de custos dentro da sua conta, antes de publicar. Categorias selecionadas e seções específicas, como Supermercado, podem ter regras próprias.',
+        'Na calculadora deste site, Clássico 12% e Premium 17% são exemplos dentro das faixas oficiais, para a conta inicial. Antes de anunciar, troque pelo percentual da sua categoria.'],
+        ex: 'Produto de R$ 100,00 numa categoria com tarifa Clássico de 12%: a tarifa de venda é R$ 12,00. No Premium, se a tarifa da mesma categoria for 17%, são R$ 17,00 — diferença de R$ 5,00 por venda, que precisa caber na margem ou ser compensada pelo parcelamento que ajuda a converter.' },
+      { h: 'Como escolher', p: ['Produto de ticket maior, em que o comprador parcela, tende a precisar do Premium para competir. Produto de giro rápido e preço baixo pode funcionar no Clássico, desde que a margem feche. A decisão se faz testando os dois preços no caminho inverso, não pela exposição prometida.'] }
+    ],
+    checklist: [
+      'Categoria do anúncio conferida: é ela que define a tarifa.',
+      'Tarifa real vista no simulador de custos da conta.',
+      'Preço calculado nos dois tipos, Clássico e Premium, antes de escolher.',
+      'Parcelamento considerado em produto de ticket maior.',
+      'Custo de envio somado à parte: tipo de anúncio não muda o envio.'
+    ],
+    errors: [
+      'Usar o meio da faixa como se fosse a tarifa da categoria.',
+      'Escolher Premium só pela exposição, sem testar a margem.',
+      'Anunciar no Grátis esperando o mesmo alcance do Clássico.',
+      'Esquecer que a tarifa incide sobre o preço final, incluindo desconto que você financiar.'
+    ]
+  },
+  {
+    id: 'ml-custo-envio-frete-gratis', platform: 'Mercado Livre', theme: 'Frete e logística',
+    title: 'Custo de envio e frete grátis no Mercado Livre',
+    summary: 'Como o custo de envio é calculado por preço do anúncio, peso considerado e reputação — e o salto a partir de R$ 79,00.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [
+      { label: 'Mercado Livre — custos de envio: MercadoLíder, reputação verde ou sem reputação (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' },
+      { label: 'Mercado Livre — custos de envio: reputação amarela (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40545' },
+      { label: 'Mercado Livre — custos de envio: reputação laranja ou vermelha (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40547' }
+    ],
+    sections: [
+      { h: 'Quando isso importa', p: ['Além da tarifa de venda, cada venda no Mercado Livre tem custo de envio. Ele entra na conta de preço como valor em reais por unidade e muda conforme o anúncio, o preço, o peso do pacote já embalado e a reputação da conta. Ignorar esse custo é o erro mais comum de quem precifica só olhando a tarifa percentual.'] },
+      { h: 'Como o custo é calculado', p: [
+        'O custo de envio sai de tabelas oficiais por faixa de preço do anúncio e peso considerado do pacote, com uma tabela para cada situação de reputação: MercadoLíder, reputação verde ou sem reputação; reputação amarela; e reputação laranja ou vermelha, que paga mais caro pelo mesmo envio. A reputação, portanto, é também custo de frete.',
+        'Abaixo de R$ 19,00, o custo de envio nunca passa da metade do preço do produto. A partir de R$ 79,00, o frete grátis para o comprador passa a ser oferecido pelo vendedor e o custo de envio salta para a faixa correspondente — é o salto que mais altera a margem de produto barato.'] ,
+        ex: 'Pacote de até 300 g, reputação verde ou sem reputação: anúncio de R$ 78,99 tem custo de envio de R$ 8,15; o mesmo pacote anunciado a R$ 79,00 cai na faixa seguinte e o custo vai a R$ 12,95. Subir o preço em um centavo aumentou o custo em R$ 4,80. Por isso a conta de preço se confere na faixa em que o preço final caiu.' },
+      { h: 'Peso considerado', p: ['O peso que vale é o do pacote já embalado, considerando também as medidas: pacote leve e volumoso pode ser cobrado pelo peso que as dimensões representam. Cadastrar peso ou medida menores que os reais gera diferença de cobrança depois e distorce a conta de preço. Pese e meça o pacote pronto, com a embalagem que vai usar de verdade.'] },
+      { h: 'Frete grátis não é frete sem custo', p: ['Frete grátis é a condição mostrada ao comprador. Quem paga é dividido entre plataforma e vendedor conforme a faixa de preço e a reputação, e a parte do vendedor é o custo de envio da tabela. Na conta de preço, esse valor entra sempre, mesmo quando o comprador também paga parte do frete.'] }
+    ],
+    checklist: [
+      'Pacote pesado e medido já embalado, com a embalagem real.',
+      'Tabela conferida na reputação atual da conta.',
+      'Faixa de preço do anúncio conferida depois de calcular o preço.',
+      'Salto de R$ 79,00 testado: preço um pouco abaixo e um pouco acima.',
+      'Custo de envio somado como valor em reais na fórmula de preço.'
+    ],
+    errors: [
+      'Precificar só com a tarifa percentual e esquecer o custo de envio.',
+      'Usar a tabela da reputação verde tendo reputação amarela ou laranja.',
+      'Cadastrar peso do produto sem a embalagem.',
+      'Achar que Clássico ou Premium muda o custo de envio: muda a tarifa de venda.'
+    ]
+  },
+  {
+    id: 'ml-reputacao-mercadolider', platform: 'Mercado Livre', theme: 'Reputação e operação',
+    title: 'Reputação e MercadoLíder no Mercado Livre',
+    summary: 'O termômetro de cores, o que derruba a reputação, a relação com custo de envio e exposição, e a rotina de controle.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [
+      { label: 'Mercado Livre — custos de envio por reputação (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' },
+      { label: 'Mercado Livre — custos de envio: reputação amarela (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40545' }
+    ],
+    sections: [
+      { h: 'Quando isso importa', p: ['A reputação é a nota operacional da sua conta, mostrada ao comprador como um termômetro de cores, do vermelho ao verde. Ela influencia a exposição dos anúncios, o acesso a programas da plataforma e o custo de envio de cada venda. Conta nova começa sem reputação, em cinza, até acumular vendas concluídas.'] },
+      { h: 'O que define a cor', p: ['A cor é definida pelo pior desempenho entre os indicadores acompanhados, não pela média. Os principais são:'], l: [
+        'Reclamações abertas pelos compradores, em percentual das vendas.',
+        'Vendas canceladas por você, em percentual das vendas — falta de estoque é a causa mais comum.',
+        'Envios com atraso ou incorretos, em percentual das vendas enviadas.',
+        'O período de medição depende do volume: contas com mais vendas são medidas numa janela mais curta, de 60 dias; contas com poucas vendas, numa janela de até 365 dias. Quem vende pouco demora mais para recuperar a cor, porque cada problema pesa mais no percentual.'] },
+      { h: 'Reputação e custo de envio', p: ['Cada situação de reputação tem sua tabela de custo de envio. MercadoLíder, reputação verde ou conta sem reputação pagam a tabela mais barata; reputação amarela paga mais; laranja e vermelha, mais ainda. Cair de cor encarece cada venda, além de reduzir a exposição — é prejuízo nos dois lados.'] },
+      { h: 'MercadoLíder', p: ['MercadoLíder é o selo de quem mantém reputação verde com volume de vendas e faturamento nos mínimos publicados pela plataforma, em níveis crescentes. Não é meta de quem está começando: a meta inicial é manter a conta no verde, despachando no prazo, sem cancelar por falta de estoque e com anúncio fiel ao produto.'] },
+      { h: 'Rotina de controle', p: ['Confira a tela de reputação da conta toda semana e identifique qual indicador está mais perto do limite: é ele que define a cor. Ataque a causa — estoque, prazo de despacho ou descrição do anúncio — em vez de esperar o período de medição passar.'] }
+    ],
+    checklist: [
+      'Estoque do anúncio igual ao estoque real, conferido toda semana.',
+      'Horário fixo de separação e despacho, dentro do prazo prometido.',
+      'Anúncio fiel: foto, medida, voltagem e conteúdo da embalagem corretos.',
+      'Perguntas e reclamações respondidas no mesmo dia.',
+      'Tela de reputação conferida semanalmente, com o indicador crítico anotado.'
+    ],
+    errors: [
+      'Vender sem estoque e cancelar: cancelamento por você derruba a cor.',
+      'Prometer prazo de envio que a rotina não cumpre.',
+      'Tratar reclamação como problema do comprador e demorar a responder.',
+      'Ignorar a cor até cair para o amarelo e o custo de envio subir.'
+    ]
+  },
+  {
+    id: 'ml-anuncio-catalogo', platform: 'Mercado Livre', theme: 'Anúncios e catálogo',
+    title: 'Anúncio e catálogo no Mercado Livre',
+    summary: 'Título, ficha técnica, fotos, variações, descrição e perguntas: o que faz o anúncio ser encontrado e converter sem gerar reclamação.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [{ label: 'Mercado Livre — custos de envio e regras de venda (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['O anúncio é a sua página de venda e também o seu cadastro de custos: categoria define tarifa, peso e medidas definem custo de envio, e a ficha técnica define se o comprador encontra o produto nos filtros da busca. Anúncio mal cadastrado vende menos e custa mais.'] },
+      { h: 'Título e categoria', p: ['O título deve dizer o que o produto é, com marca, modelo e a característica que o comprador procura, sem repetir palavras nem prometer o que o produto não é. A categoria precisa ser a do produto de verdade: categoria errada muda a tarifa, tira o anúncio dos filtros certos e pode gerar penalidade.'] },
+      { h: 'Ficha técnica e variações', p: ['Preencha os atributos da ficha técnica que a categoria pede — medidas, material, compatibilidade, voltagem. É com eles que a busca filtra e compara. Variações como cor e tamanho ficam dentro do mesmo anúncio, cada uma com seu estoque, para não dividir o histórico de vendas em vários anúncios iguais.'] },
+      { h: 'Fotos e descrição', p: ['Foto principal limpa, mostrando o produto inteiro, e fotos seguintes com detalhes, escala e conteúdo da embalagem. A descrição responde o que o comprador perguntaria: o que acompanha, o que não acompanha, medidas, garantia e condições de uso. Anúncio fiel reduz pergunta repetida, devolução e reclamação — que também pesam na reputação.'] },
+      { h: 'Perguntas', p: ['Pergunta respondida rápido e com informação completa ajuda a venda e mostra a loja ativa. Pergunta repetida sobre o mesmo ponto é sinal de que falta informação no anúncio: corrija o anúncio, não só a resposta.'] }
+    ],
+    checklist: [
+      'Categoria correta e tarifa da categoria conferida.',
+      'Título com produto, marca, modelo e característica principal.',
+      'Ficha técnica completa nos atributos da categoria.',
+      'Variações dentro do mesmo anúncio, com estoque por variação.',
+      'Fotos reais, com detalhe, escala e conteúdo da embalagem.',
+      'Peso e medidas do pacote já embalado cadastrados.',
+      'Perguntas respondidas e pontos repetidos corrigidos no anúncio.'
+    ],
+    errors: [
+      'Copiar título e foto de outro vendedor, inclusive de produto diferente.',
+      'Cadastrar em categoria mais barata para pagar menos tarifa.',
+      'Deixar ficha técnica vazia e sumir dos filtros da busca.',
+      'Criar um anúncio para cada cor e dividir o histórico de vendas.',
+      'Prometer na descrição o que não vai na caixa.'
+    ]
+  },
+  {
+    id: 'ml-logistica-full-coleta-flex', platform: 'Mercado Livre', theme: 'Frete e logística',
+    title: 'Logística no Mercado Livre: Full, Coleta, Agências e Flex',
+    summary: 'O que cada modalidade de envio exige de você, quando cada uma faz sentido e quais custos entram na conta.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [{ label: 'Mercado Livre — custos de envio por modalidade e reputação (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['A modalidade de envio define quem guarda o estoque, quem embala, quem leva o pacote e qual prazo aparece para o comprador. A disponibilidade de cada modalidade depende da região, da conta e do produto. O custo de envio de cada venda sai das tabelas oficiais por preço, peso e reputação.'] },
+      { h: 'As modalidades', p: ['No Mercado Envios, os serviços para o vendedor são:'], l: [
+        'Agências Mercado Livre: você embala, cola a etiqueta e leva os pacotes a uma agência ou ponto parceiro dentro do horário indicado em cada venda. É o caminho de quem está começando e vende poucas unidades.',
+        'Coleta: o Mercado Livre busca os pacotes prontos e etiquetados no endereço do seu negócio, se ele estiver na área de cobertura. Faz sentido quando há despacho todos os dias.',
+        'Envios Flex: a entrega no mesmo dia ou no dia seguinte é feita por você ou por entregador contratado por você, com etiqueta e rastreamento da plataforma. Exige operação local organizada e área de entrega definida.',
+        'Envios Full: você envia o estoque para o centro de distribuição do Mercado Livre, que armazena, embala, entrega e cuida do pós-venda. Dá prazo curto para o comprador, mas exige estoque parado no centro de distribuição e custos próprios de armazenagem, além do custo de envio por venda.'] },
+      { h: 'Custos que entram na conta', p: ['Em todas as modalidades, o custo de envio por venda entra na conta de preço como valor em reais. No Full, some também a armazenagem do estoque e o custo de enviar o estoque até o centro de distribuição, rateado por unidade. No Flex, some o custo da sua entrega local. Modalidade mais rápida só compensa se a margem continuar fechando depois desses custos.'] },
+      { h: 'Como decidir começando', p: ['Quem vende poucas unidades começa bem por Agências ou Coleta, sem imobilizar estoque. Full faz sentido para produto de giro previsível, com margem que suporte armazenagem. Flex faz sentido onde há demanda local e estrutura de entrega no mesmo dia. A troca de modalidade se avalia com a conta de preço refeita, não só pelo prazo exibido.'] }
+    ],
+    checklist: [
+      'Modalidades disponíveis para a sua conta e região conferidas.',
+      'Custo de envio da modalidade somado na conta de preço.',
+      'No Full: armazenagem e envio do estoque rateados por unidade.',
+      'No Flex: custo da entrega local por pedido calculado.',
+      'Prazo prometido no anúncio igual ao que a rotina cumpre.'
+    ],
+    errors: [
+      'Enviar estoque para o Full sem giro previsível e pagar armazenagem parado.',
+      'Ativar Flex sem entregador definido para os dias de venda.',
+      'Comparar modalidade só pelo prazo, sem refazer a conta de margem.',
+      'Deixar pacote pronto depois do horário da coleta ou da agência.'
+    ]
+  }
+,
+  {
+    id: 'shopee-comissao-taxa-fixa', platform: 'Shopee', theme: 'Preço e margem',
+    title: 'Comissão e taxa fixa na Shopee, por faixa de preço',
+    summary: 'A tabela vigente: comissão só sobre o produto, taxa de transação incluída, item de baixo valor e o adicional para vendedor CPF.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [
+      { label: 'Shopee — política de comissão para vendedores (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' },
+      { label: 'Shopee — adicional de comissão para vendedores CPF (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18484/como-funciona-o-adicional-de-comissao-para-vendedores-CPF' }
+    ],
+    sections: [
+      { h: 'Quando isso importa', p: ['A Shopee não cobra mensalidade nem taxa para anunciar. A cobrança é por venda: uma comissão percentual mais uma taxa fixa por item, conforme a faixa de preço do produto. É essa combinação que precisa entrar na conta de preço — olhar só o percentual subestima o custo, principalmente em produto barato.'] },
+      { h: 'A tabela por faixa de preço', p: ['A comissão incide só sobre o valor do produto, não sobre o frete, e já inclui a taxa de transação. O Programa de Frete Grátis vale para todos os vendedores, sem comissão adicional.'], l: [
+        'Até R$ 79,99: comissão de 20% + taxa fixa de R$ 4,50 por item.',
+        'De R$ 80,00 a R$ 99,99: comissão de 14% + taxa fixa de R$ 16,00 por item.',
+        'De R$ 100,00 a R$ 199,99: comissão de 14% + taxa fixa de R$ 20,00 por item.',
+        'A partir de R$ 200,00: comissão de 14% + taxa fixa de R$ 26,00 por item.',
+        'Em item de baixo valor, a parte fixa tem regra própria de redução, conforme a política oficial: confira o valor exato para o seu preço antes de anunciar produto muito barato.'] ,
+        ex: 'Produto de R$ 59,90: comissão de 20% = R$ 11,98, mais taxa fixa de R$ 4,50, total de R$ 16,48 descontados da venda. Sobram R$ 43,42 antes de custo, embalagem e imposto. O mesmo produto a R$ 89,90 cai em outra faixa: 14% = R$ 12,59, mais R$ 16,00, total de R$ 28,59.' },
+      { h: 'Adicional para vendedor CPF', p: ['Quem vende como CPF e passa de 450 pedidos em 90 dias paga um adicional por item vendido, além da comissão e da taxa fixa. É um custo que aparece com o volume: se a loja está crescendo no CPF, coloque o adicional na conta e avalie a migração para CNPJ com o contador.'] },
+      { h: 'Faixa de preço na prática', p: ['Como a regra muda em R$ 80,00, R$ 100,00 e R$ 200,00, calcule o preço e confira em qual faixa ele caiu. Preço calculado com a regra de uma faixa, mas anunciado em outra, fecha a margem errada. Desconto que empurra o produto para a faixa de baixo também muda a conta.'] }
+    ],
+    checklist: [
+      'Faixa de preço do produto identificada antes de calcular.',
+      'Comissão percentual e taxa fixa somadas na conta.',
+      'Comissão calculada só sobre o produto, sem o frete.',
+      'Item de baixo valor conferido na regra de redução da taxa fixa.',
+      'Adicional CPF considerado se a loja passa de 450 pedidos em 90 dias.'
+    ],
+    errors: [
+      'Olhar só o percentual e esquecer a taxa fixa por item.',
+      'Somar uma taxa de transação separada: ela já está incluída na comissão.',
+      'Usar a tabela antiga, de antes da última atualização da política.',
+      'Calcular numa faixa e anunciar o preço em outra.'
+    ]
+  },
+  {
+    id: 'shopee-frete-logistica', platform: 'Shopee', theme: 'Frete e logística',
+    title: 'Frete e logística na Shopee',
+    summary: 'Os dois modelos de frete: com a logística da Shopee (frete do vendedor R$ 0) e sem ela (coparticipação no cupom), peso cubado e cobrança adicional.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [
+      { label: 'Shopee — frete e logística padrão (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/23431' },
+      { label: 'Shopee — pesos e dimensões (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/3305' },
+      { label: 'Shopee — cobrança adicional de frete (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/4478' }
+    ],
+    sections: [
+      { h: 'Quando isso importa', p: ['Na Shopee há dois modelos de frete, e a conta de preço muda conforme o modelo. Com a logística da Shopee, o frete é calculado pelo peso e pelas medidas do pacote e pelo destino, pago pelo comprador e subsidiado por cupom da plataforma: o frete do vendedor é R$ 0. Sem a logística deles, na logística do vendedor, você arca com o frete da transportadora e ainda coparticipa do cupom. A calculadora básica deste site usa o segundo modelo, sem a logística da Shopee.'] },
+      { h: 'Cupom de frete e coparticipação', p: ['O cupom de frete tem teto conforme o preço do item: até R$ 20,00 para itens até R$ 79,99, até R$ 30,00 de R$ 80,00 a R$ 199,99 e até R$ 40,00 a partir de R$ 200,00. Com a logística da Shopee, o cupom é pago pela plataforma e não é custo do vendedor; se o frete passar do teto, a diferença aparece para o comprador. Sem a logística deles, o vendedor coparticipa com 25% do desconto do cupom, com teto de R$ 10,00 por pedido: pela estimativa do teto, até R$ 5,00, R$ 7,50 ou R$ 10,00 conforme a faixa de preço acima. Essa coparticipação é custo seu e entra na conta de preço, junto com o frete da transportadora, que depende de origem, destino e contrato — por isso a calculadora a rotula como estimativa, não como frete total cotado.'] },
+      { h: 'Peso bruto, peso cubado e dimensões', p: ['O frete considera o peso do pacote e o espaço que ele ocupa. Pacote leve e volumoso pode ser calculado pelo peso cubado, que vem das dimensões. Cadastre peso e medidas do pacote já embalado, com a embalagem real: cadastro menor que o real gera cobrança adicional de frete descontada depois, e cadastro maior encarece o frete mostrado ao comprador e derruba a conversão.'] },
+      { h: 'Cobrança adicional', p: ['Quando o peso ou a medida conferidos no transporte são maiores que os cadastrados, a diferença de frete pode ser cobrada do vendedor. É um custo que não aparece na conta inicial e corrói a margem de produto volumoso. A prevenção é simples: pesar e medir o pacote pronto e revisar o cadastro quando a embalagem mudar.'] },
+      { h: 'Logística do vendedor e Full', p: ['Na logística do vendedor, sem a logística da Shopee, o custo de envio é seu: frete da transportadora mais a coparticipação no cupom, os dois como valor em reais na conta de preço. É esse o modelo da calculadora básica: campo de frete editável para o custo que fica com você e, marcando “Não sei”, dimensões e peso liberam a estimativa da coparticipação. O Full Shopee, com estoque na plataforma, é outra modalidade, conforme elegibilidade: só migre depois de refazer a conta com os custos dele.'] }
+    ],
+    checklist: [
+      'Peso e dimensões do pacote já embalado cadastrados.',
+      'Modelo de frete definido: com a logística da Shopee, R$ 0; sem ela, frete da transportadora mais coparticipação no cupom.',
+      'Coparticipação no cupom dentro da conta quando você está sem a logística da Shopee.',
+      'Produto volumoso conferido pelo peso cubado.',
+      'Cadastro revisado quando a embalagem muda.'
+    ],
+    errors: [
+      'Somar o cupom de frete inteiro como custo seu, ou esquecer a coparticipação sem a logística da Shopee.',
+      'Cadastrar peso do produto sem a embalagem.',
+      'Ignorar o peso cubado em produto leve e grande.',
+      'Assumir logística própria sem colocar o frete na conta de preço.'
+    ]
+  },
+  {
+    id: 'shopee-anuncio-catalogo', platform: 'Shopee', theme: 'Anúncios e catálogo',
+    title: 'Anúncio e catálogo na Shopee',
+    summary: 'Título, categoria, atributos, variações, imagens, descrição e preço promocional: cadastro completo para ser encontrado.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [{ label: 'Shopee — política de comissão e regras do vendedor (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['Na Shopee, o anúncio compete em busca, recomendação e campanha. Cadastro incompleto perde exposição e gera pergunta, devolução e avaliação baixa. Categoria e atributos corretos também evitam penalidade por anúncio fora das regras.'] },
+      { h: 'Título, categoria e atributos', p: ['Título com o nome do produto e as características que o comprador busca, sem repetir palavras nem usar termo de outro produto. Categoria é a do produto de verdade, e os atributos da categoria — marca, material, tamanho, compatibilidade — devem ser preenchidos: são eles que alimentam filtro e recomendação.'] },
+      { h: 'Variações, imagens e descrição', p: ['Variações de cor, tamanho ou modelo dentro do mesmo anúncio, cada uma com preço e estoque próprios. Imagens reais do produto, com detalhe e escala, na ordem em que o comprador decide. Descrição com o que acompanha, medidas, modo de uso e o que não acompanha. Anúncio fiel reduz devolução por produto diferente do anunciado, que pesa na operação.'] },
+      { h: 'Preço e preço promocional', p: ['O preço do anúncio define a faixa de comissão e taxa fixa. Preço promocional precisa ser testado antes: desconto que muda a faixa muda também a cobrança, e desconto financiado por você sai da margem. Calcule o preço cheio com margem e só depois defina quanto de desconto a conta suporta.'] }
+    ],
+    checklist: [
+      'Categoria correta e atributos preenchidos.',
+      'Título claro, sem repetição nem termo enganoso.',
+      'Variações no mesmo anúncio, com estoque por variação.',
+      'Imagens reais, com detalhe, escala e conteúdo da embalagem.',
+      'Peso e dimensões do pacote cadastrados no anúncio.',
+      'Preço promocional testado na conta antes de ativar.'
+    ],
+    errors: [
+      'Cadastrar em categoria errada para aparecer em outra busca.',
+      'Usar foto de outro produto ou de outro vendedor.',
+      'Deixar atributo vazio e perder filtro e recomendação.',
+      'Ativar desconto sem testar a margem no preço promocional.'
+    ]
+  },
+  {
+    id: 'shopee-campanhas-cupons-preco', platform: 'Shopee', theme: 'Campanhas e Ads',
+    title: 'Campanhas, cupons e preço na Shopee',
+    summary: 'Quem paga cada desconto: cupom da loja, campanha oficial, cupom da plataforma e subsídio de frete, sem confundir as partes.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [
+      { label: 'Shopee — política de comissão (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' },
+      { label: 'Shopee — frete e cupom subsidiado (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/23431' }
+    ],
+    sections: [
+      { h: 'Quando isso importa', p: ['Campanha e cupom aumentam a exposição, mas desconto mal calculado transforma venda em prejuízo. Antes de participar, separe quem paga cada parte: o que é desconto seu sai da margem; o que é subsídio da plataforma, não.'] },
+      { h: 'Quem paga cada desconto', p: ['As ferramentas se misturam no mesmo pedido, então vale separar:'], l: [
+        'Desconto direto no preço e promoção da loja: financiado por você. Entra na conta como preço menor, testado no caminho inverso.',
+        'Cupom da loja, criado por você na Central de Marketing: financiado por você, com valor, prazo e limite de uso definidos por você.',
+        'Campanha oficial da Shopee: você indica produtos com desconto e estoque reservado; a plataforma dá exposição e pode distribuir cupons próprios. O desconto do produto indicado é seu, salvo condição expressa da campanha.',
+        'Cupom de frete do Programa de Frete Grátis: subsidiado pela Shopee, com teto por faixa de preço. Não é custo seu e não entra na conta.'] },
+      { h: 'Como decidir participar', p: ['Teste o preço final com todos os descontos seus somados e veja quanto sobra. Confira se o desconto muda a faixa de comissão, se o estoque reservado existe de verdade e se a operação aguenta o volume no prazo de envio. Campanha com produto sem estoque vira cancelamento e penalidade.'],
+        ex: 'Produto de R$ 100,00 com sobra de R$ 20,00. Desconto de campanha de 10% leva o preço a R$ 90,00 e a sobra a cerca de R$ 10,00, antes de cupom da loja. Se ainda houver cupom seu de R$ 5,00, a sobra cai para perto de R$ 5,00. Do cupom de frete da Shopee, sem a logística deles, sai do seu bolso só a coparticipação de 25% do desconto, com teto de R$ 10,00 por pedido.' }
+    ],
+    checklist: [
+      'Cada desconto identificado: seu ou da plataforma.',
+      'Preço final com descontos testado no caminho inverso.',
+      'Faixa de comissão conferida no preço promocional.',
+      'Estoque reservado conferido antes de indicar o produto.',
+      'Prazo de envio avaliado para o volume da campanha.'
+    ],
+    errors: [
+      'Somar desconto de campanha, cupom da loja e promoção sem testar o total.',
+      'Contar o cupom de frete como custo seu e precificar mais caro à toa.',
+      'Indicar produto sem estoque para a campanha.',
+      'Entrar em campanha com preço já abaixo do mínimo.'
+    ]
+  },
+  {
+    id: 'shopee-operacao-penalidades', platform: 'Shopee', theme: 'Reputação e operação',
+    title: 'Operação e penalidades na Shopee',
+    summary: 'Prazo de envio, cancelamento, devolução por responsabilidade do vendedor, avaliações e a rotina para não acumular ponto.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [{ label: 'Shopee — regras do vendedor e política de comissão (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['A Shopee acompanha o desempenho da loja por indicadores e aplica pontos de penalidade quando as regras são descumpridas. Ponto acumulado reduz exposição, restringe campanhas e, em faixas mais altas, pode gerar cobrança e até congelamento da conta. A contagem é por trimestre e o acompanhamento fica em Desempenho da Conta, na Central do Vendedor.'] },
+      { h: 'O que gera penalidade', p: ['As frentes acompanhadas são envio, anúncio, qualidade e atendimento:'], l: [
+        'Envio: pedido não enviado, enviado depois do prazo ou cancelado por falha sua. A taxa de não envio e a taxa de envio atrasado são medidas em janela curta, de dias — semana ruim já pesa.',
+        'Anúncio: produto proibido, informação enganosa, spam ou reenvio de item excluído.',
+        'Qualidade: produto diferente do anunciado, defeito e devolução atribuída ao vendedor.',
+        'Atendimento: resposta lenta no chat e conduta inadequada com o comprador.'] },
+      { h: 'Prazo de envio', p: ['Pedido pago tem prazo de postagem definido pela plataforma, com horário de corte para envio no mesmo dia em dias úteis. Pedido que passa do prazo final é cancelado automaticamente e entra na taxa de não envio. A rotina precisa de horário fixo de separação e conferência dos pedidos do dia, incluindo os que chegam no fim de semana.'] },
+      { h: 'Devolução e avaliação', p: ['Devolução por responsabilidade do vendedor — produto errado, danificado ou diferente do anúncio — pesa no desempenho e pode gerar custo de retorno conforme a regra vigente. Avaliação baixa recorrente costuma apontar a mesma causa: embalagem, prazo ou descrição. Corrija a causa, não só responda a avaliação.'] },
+      { h: 'Rotina de controle', p: ['Confira Desempenho da Conta toda semana: pontos, indicadores de envio e infrações com prazo de recurso. Quase todo ponto de loja iniciante vem de duas causas: vender sem estoque e postar atrasado. Estoque sincronizado e expedição diária resolvem a maior parte.'] }
+    ],
+    checklist: [
+      'Estoque do anúncio igual ao estoque real.',
+      'Pedidos do dia conferidos e postados dentro do prazo.',
+      'Embalagem que protege o produto no transporte.',
+      'Chat respondido no mesmo dia, com informação completa.',
+      'Desempenho da Conta conferido toda semana.',
+      'Infração com recurso aberto dentro do prazo, quando couber.'
+    ],
+    errors: [
+      'Vender sem estoque e deixar o pedido cancelar sozinho.',
+      'Acumular pedido do fim de semana sem rotina de segunda-feira.',
+      'Ignorar ponto de penalidade até virar restrição de campanha.',
+      'Responder avaliação sem corrigir a causa do problema.'
+    ]
+  },
+  {
+    id: 'amazon-planos-comissao', platform: 'Amazon', theme: 'Começar',
+    title: 'Planos e comissão na Amazon',
+    summary: 'Plano Individual e Profissional, comissão por categoria de 10% a 15%, comissão mínima e como conferir a categoria real.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [{ label: 'Amazon — preços, planos e comissões por categoria', url: 'https://venda.amazon.com.br/precos' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['Na Amazon, o custo de vender tem três partes: o plano de venda, a comissão por categoria e a logística escolhida. Separar as três evita dois erros comuns: colocar mensalidade dentro da margem por unidade e usar comissão de outra categoria.'] },
+      { h: 'Os planos de venda', p: ['São dois planos, e a escolha pode ser alterada:'], l: [
+        'Plano Individual: sem mensalidade, com tarifa de R$ 2,00 por produto vendido, além da comissão. Esse valor entra na conta de preço como valor em reais por unidade.',
+        'Plano Profissional: mensalidade de R$ 19,00, com o primeiro ano grátis para novos vendedores nas condições vigentes. A mensalidade é custo fixo do mês e fica fora da margem por unidade. O plano libera ferramentas de gestão, categorias adicionais, publicidade e elegibilidade à Oferta em Destaque conforme o desempenho.'] },
+      { h: 'Comissão por categoria', p: [
+        'A comissão varia de 10% a 15% conforme a categoria do produto e é calculada sobre o preço total de venda. Há comissão mínima por item, de R$ 1,00 ou R$ 2,00 conforme a categoria. Algumas categorias têm regra em duas faixas, como acessórios de eletrônicos e móveis, com percentual menor sobre o que passar de determinado valor.',
+        'Exemplos da tabela oficial: comidas e bebidas 10%; celulares, câmera e videogames 11%; casa, cozinha, brinquedos e pet 12%; beleza 13%; roupas e calçados 14%; livros e demais categorias 15%. A categoria que vale é a do cadastro do produto no Seller Central: confira nela antes de precificar.'],
+        ex: 'Produto de R$ 100,00 na categoria Casa, comissão de 12%: são R$ 12,00 de comissão. No plano Individual, somam-se R$ 2,00 por item, total de R$ 14,00 antes da logística. No Profissional, a mensalidade não entra nessa conta por unidade.' }
+    ],
+    checklist: [
+      'Plano de venda escolhido e custo dele identificado.',
+      'Categoria do produto conferida no Seller Central.',
+      'Comissão e comissão mínima da categoria anotadas.',
+      'Tarifa de R$ 2,00 do Individual somada, se for o seu plano.',
+      'Logística somada à parte: eu envio, DBA ou FBA.'
+    ],
+    errors: [
+      'Colocar a mensalidade do Profissional dentro da margem por unidade.',
+      'Usar comissão de outra categoria ou percentual de outro canal.',
+      'Esquecer a comissão mínima em produto muito barato.',
+      'Precificar sem somar a tarifa de logística.'
+    ]
+  },
+  {
+    id: 'amazon-logistica-dba-fba', platform: 'Amazon', theme: 'Frete e logística',
+    title: 'Logística na Amazon: eu envio, DBA e FBA',
+    summary: 'Delivery by Amazon e Logística da Amazon: tarifas por preço, peso e dimensão, origem no DBA e custos fora da base inicial.',
+    minutes: 8, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [
+      { label: 'Amazon — preços e tarifas dos programas logísticos', url: 'https://venda.amazon.com.br/precos' },
+      { label: 'Amazon — Delivery by Amazon (DBA)', url: 'https://venda.amazon.com.br/cresca/dba' }
+    ],
+    sections: [
+      { h: 'Quando isso importa', p: ['A logística define prazo, custo por unidade e quem atende o cliente depois da venda. Na Amazon são três caminhos, com nomenclatura própria, e a tarifa de cada um entra na conta de preço de forma diferente.'] },
+      { h: 'Os três caminhos', p: ['Em linguagem simples:'], l: [
+        'Eu envio (logística do vendedor): você guarda, embala e envia por conta própria, definindo frete e prazo. Não há tarifa de logística da Amazon, mas o seu frete real entra na conta e a comissão incide sobre produto mais frete cobrado.',
+        'Delivery by Amazon (DBA): o estoque fica com você, você embala e a Amazon coleta no seu endereço ou recebe nos Pontos de Envio e entrega. Tarifa por unidade conforme preço, peso e estado de origem.',
+        'Logística da Amazon (FBA): você envia o estoque para o centro de distribuição e a Amazon armazena, embala, entrega e cuida do atendimento. Tarifa de logística por unidade conforme peso, preço e dimensão, mais armazenagem mensal e outras tarifas do programa.'] },
+      { h: 'Tarifas abaixo e acima de R$ 79,00', p: [
+        'Abaixo de R$ 79,00, as tarifas são valores fixos por faixa de preço. No DBA: R$ 4,50 abaixo de R$ 30,00, R$ 6,50 de R$ 30,00 a R$ 49,99 e R$ 6,75 de R$ 50,00 a R$ 78,99. No FBA: R$ 5,65, R$ 5,85 e R$ 6,05 nas mesmas faixas.',
+        'A partir de R$ 79,00, o FBA cobra por peso e faixa de preço — por exemplo, pacote de até 300 g na faixa de R$ 79,00 a R$ 99,99 paga R$ 10,95 por unidade — considerando o maior entre peso real e peso dimensional, com acréscimo de embalagem. No DBA, a partir dessa faixa a tarifa varia por peso e estado de origem, com variação adicional nas faixas mais altas. Confira a tabela vigente para o seu peso e a sua origem antes de precificar.'],
+        ex: 'Produto de R$ 60,00: no DBA, a tarifa de logística é R$ 6,75; no FBA, R$ 6,05. O mesmo produto a R$ 85,00, com pacote de até 300 g no FBA, paga R$ 10,95. O salto de faixa muda a margem e precisa ser testado na conta.' },
+      { h: 'Custos fora da base inicial', p: ['Na base inicial de quem está começando, entra a tarifa de logística por unidade. Ficam para a camada seguinte, quando já vende: armazenagem mensal do FBA por volume ocupado, armazenagem de longo prazo para estoque parado, tarifa de coleta e de remoção de inventário. Quem entra no FBA sem giro previsível paga armazenagem de estoque parado.'] }
+    ],
+    checklist: [
+      'Modalidade escolhida: eu envio, DBA ou FBA.',
+      'Peso e dimensões do pacote já embalado medidos.',
+      'Tarifa conferida na faixa de preço em que o anúncio caiu.',
+      'No DBA, estado de origem considerado na tarifa.',
+      'No FBA, giro do estoque avaliado antes de enviar volume.',
+      'Tarifa de logística somada como valor em reais na conta.'
+    ],
+    errors: [
+      'Comparar DBA e FBA só pela tarifa abaixo de R$ 79,00.',
+      'Ignorar o peso dimensional em produto volumoso.',
+      'Enviar estoque ao FBA sem giro e pagar armazenagem parado.',
+      'No eu envio, esquecer que a comissão incide também sobre o frete cobrado.'
+    ]
+  },
+  {
+    id: 'amazon-vantagens', platform: 'Amazon', theme: 'Campanhas e Ads',
+    title: 'Amazon Vantagens e Mais Vantagens',
+    summary: 'Parcelamento sem juros e desconto no Pix com tarifa própria: nomenclatura oficial, valores e elegibilidade por faixa de preço.',
+    minutes: 5, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [{ label: 'Amazon — preços e programa Amazon Vantagens', url: 'https://venda.amazon.com.br/precos' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['Amazon Vantagens é o programa de condições de pagamento da Amazon: parcelamento sem juros e desconto para pagamento via Pix, em troca de uma tarifa percentual sobre o preço. Não é obrigatório para todo anúncio, mas produtos elegíveis podem ser inscritos automaticamente — quem não conhece o programa precifica sem essa tarifa e perde margem sem perceber.'] },
+      { h: 'Os planos do programa', p: ['A nomenclatura oficial é:'], l: [
+        'Amazon Mais Vantagens: parcelamento em até 12 vezes sem juros e desconto de 5% no Pix, com tarifa de 2,5% sobre o preço, tributos inclusos.',
+        'Amazon Vantagens, apenas parcelamento sem juros: tarifa de 1,5%.',
+        'Amazon Vantagens, apenas Pix: desconto de 5% no Pix, com tarifa de 1,5%.',
+        'Produtos de R$ 40,00 a R$ 10.000,00 são inscritos automaticamente no Mais Vantagens; acima disso, são elegíveis apenas ao parcelamento. Você pode trocar de plano ou remover produtos a qualquer momento no Seller Central, em Gerenciar Preços.'] },
+      { h: 'Como entra na conta', p: ['A tarifa do programa é percentual sobre o preço, então entra no grupo dos percentuais da fórmula, junto com comissão, imposto e margem. Antes de manter o produto no programa, teste o preço com e sem a tarifa e compare a sobra: condição de pagamento ajuda a converter, mas precisa caber na margem.'],
+        ex: 'Produto de R$ 100,00 no Mais Vantagens: tarifa de 2,5% = R$ 2,50 por venda, além da comissão da categoria e da logística. Se a sobra calculada era R$ 20,00 sem o programa, ela cai para R$ 17,50 com ele, mantido o mesmo preço.' }
+    ],
+    checklist: [
+      'Produtos inscritos no programa conferidos no Seller Central.',
+      'Plano do programa identificado: Mais Vantagens ou Vantagens.',
+      'Tarifa percentual somada no grupo dos percentuais da fórmula.',
+      'Preço testado com e sem o programa antes de decidir.',
+      'Faixa de elegibilidade do preço conferida.'
+    ],
+    errors: [
+      'Descobrir a tarifa só no repasse, sem ter colocado na conta.',
+      'Tratar o programa como obrigatório para todo anúncio.',
+      'Confundir a tarifa do programa com a comissão da categoria.',
+      'Manter produto de margem apertada no plano completo sem testar.'
+    ]
+  },
+  {
+    id: 'amazon-catalogo-asin-oferta-destaque', platform: 'Amazon', theme: 'Anúncios e catálogo',
+    title: 'Catálogo, ASIN e Oferta em Destaque na Amazon',
+    summary: 'Página do produto compartilhada, variações e atributos, e os fatores que afetam a Oferta em Destaque, sem promessa de posição.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [
+      { label: 'Amazon — preços, planos e elegibilidade à Oferta em Destaque', url: 'https://venda.amazon.com.br/precos' },
+      { label: 'Amazon — central de ajuda para vendedores', url: 'https://venda.amazon.com.br/ajuda' }
+    ],
+    sections: [
+      { h: 'Quando isso importa', p: ['Na Amazon, o catálogo funciona diferente dos outros canais: vários vendedores podem vender o mesmo produto na mesma página, identificada por um ASIN. Você não cria uma página só sua para produto que já existe no catálogo; você entra com a sua oferta — preço, estoque, condição e envio — na página existente.'] },
+      { h: 'ASIN, variações e atributos', p: ['O ASIN é o código do produto no catálogo da Amazon. Antes de cadastrar, busque o produto: se ele já existe, associe a sua oferta ao ASIN correto; se não existe, crie a página com título, atributos, imagens e variações completos. Variações como tamanho e cor ficam ligadas à mesma página principal. Cadastro duplicado ou em ASIN errado gera oferta fora da página que o comprador vê e pode gerar problema de política.'] },
+      { h: 'Oferta em Destaque', p: [
+        'A Oferta em Destaque é a oferta exibida em evidência na página do produto, com os botões de compra. As demais ofertas aparecem em outros vendedores. A Amazon não publica a fórmula de escolha e nenhum trabalho sério promete essa posição.',
+        'Os fatores que a plataforma considera incluem preço total com frete, disponibilidade em estoque, prazo e confiabilidade da entrega, desempenho do vendedor e elegibilidade a benefícios como entrega Prime e condições de pagamento. O plano Profissional é requisito de elegibilidade, junto com métricas de desempenho dentro das metas.'] },
+      { h: 'O que está sob seu controle', p: ['Preço total competitivo com margem calculada, estoque disponível, envio rápido e confiável — DBA e FBA tendem a entregar prazo melhor que o envio próprio — e conta saudável, sem cancelamento e atraso. Baixar preço abaixo do mínimo para disputar a posição destrói a margem: a conta de preço vem antes da disputa.'] }
+    ],
+    checklist: [
+      'Produto buscado no catálogo antes de cadastrar.',
+      'Oferta associada ao ASIN correto, sem duplicidade.',
+      'Atributos e variações completos na página.',
+      'Preço total com frete comparado com as outras ofertas.',
+      'Estoque disponível e prazo de entrega realista.',
+      'Plano Profissional e métricas dentro das metas.'
+    ],
+    errors: [
+      'Criar página nova para produto que já existe no catálogo.',
+      'Entrar em ASIN de produto parecido, mas diferente.',
+      'Baixar o preço abaixo do mínimo para disputar posição.',
+      'Ficar sem estoque e perder a oferta exibida na página.'
+    ]
+  },
+  {
+    id: 'amazon-saude-conta-operacao', platform: 'Amazon', theme: 'Reputação e operação',
+    title: 'Saúde da conta e operação na Amazon',
+    summary: 'Métricas de desempenho, envio, cancelamento, atendimento e devoluções: as metas que mantêm a conta vendendo.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [{ label: 'Amazon — central de ajuda para vendedores', url: 'https://venda.amazon.com.br/ajuda' }],
+    sections: [
+      { h: 'Quando isso importa', p: ['A Amazon acompanha o desempenho do vendedor na página de Saúde da Conta, no Seller Central. Métrica fora da meta pode restringir ofertas, tirar elegibilidade à Oferta em Destaque e, em caso grave ou repetido, desativar a conta. Quem começa precisa conhecer as metas antes da primeira venda.'] },
+      { h: 'As métricas principais', p: ['As metas de desempenho publicadas pela Amazon incluem:'], l: [
+        'Taxa de defeitos de pedido abaixo de 1%: pedidos com avaliação negativa, reclamação de garantia ou estorno, em janela de 60 dias.',
+        'Taxa de cancelamento abaixo de 2,5%: pedidos cancelados por você antes do envio, em janela de 7 dias. Vale para envio próprio.',
+        'Taxa de envio atrasado abaixo de 4%: pedidos confirmados como enviados depois da data esperada. Vale para envio próprio.',
+        'Rastreamento válido acima de 95% e entrega no prazo como referência de qualidade do envio próprio.',
+        'Além das métricas, a página mostra violações de política e anúncios que precisam de ação: aviso ignorado pode tirar o produto da busca.'] },
+      { h: 'Atendimento e devoluções', p: ['Mensagem de comprador respondida com rapidez e solução completa evita que o problema vire reclamação de garantia, que pesa na taxa de defeitos. Devolução tratada dentro do prazo e com reembolso correto protege a conta; devolução ignorada vira avaliação negativa e defeito de pedido. No FBA, a Amazon cuida do atendimento e da devolução dos pedidos dela; no DBA e no envio próprio, a responsabilidade é sua.'] },
+      { h: 'Rotina de controle', p: ['Confira a Saúde da Conta toda semana e os avisos de política assim que chegarem. Estoque sincronizado evita cancelamento, que é a métrica mais sensível para quem vende pouco: numa janela de 7 dias, poucos pedidos cancelados já estouram o percentual.'] }
+    ],
+    checklist: [
+      'Saúde da Conta conferida toda semana no Seller Central.',
+      'Estoque da oferta igual ao estoque real.',
+      'Envio confirmado dentro do prazo, com rastreamento válido.',
+      'Mensagens de comprador respondidas no mesmo dia.',
+      'Devoluções tratadas e reembolsadas dentro do prazo.',
+      'Avisos de política lidos e corrigidos sem esperar.'
+    ],
+    errors: [
+      'Cancelar pedido por falta de estoque em janela de poucos pedidos.',
+      'Confirmar envio sem ter despachado, só para cumprir o prazo.',
+      'Ignorar aviso de política até o anúncio sair da busca.',
+      'Deixar mensagem de comprador sem resposta até virar reclamação.'
+    ]
+  }
+,
+  {
+    id: 'operacao-formar-preco', platform: 'Operação e margem', theme: 'Preço e margem',
+    title: 'Como formar preço em marketplace',
+    summary: 'A conta resumida: custo, embalagem, imposto, comissão, taxa fixa, envio e margem — e o caminho inverso testando um preço.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'calculadora',
+    sources: [
+      { label: 'Mercado Livre — custos de envio (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' },
+      { label: 'Shopee — política de comissão (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' },
+      { label: 'Amazon — preços e comissões', url: 'https://venda.amazon.com.br/precos' }
+    ],
+    sections: [
+      { h: 'A conta em uma fórmula', p: [
+        'Preço = (custo + embalagem + taxa fixa + envio/logística) ÷ (1 − comissão − imposto − margem desejada). Valores em reais ficam no numerador; percentuais sobre o preço ficam no denominador. Preço mínimo é a mesma conta com margem zero.',
+        'Este guia é o resumo. O passo a passo completo, com a regra de cada plataforma e o mesmo produto precificado nos três canais, está no guia completo de preço, o primeiro desta base.'] },
+      { h: 'Os dois caminhos', p: ['Descobrir o preço parte do custo e da margem desejada e chega ao preço a cobrar. Testar um preço parte de um preço escolhido — do concorrente, de uma campanha, de um desconto — e mostra quanto sobra e qual margem ele entrega. A aba Calculadora faz os dois com a base inicial, sem Ads.'] },
+      { h: 'O que entra e o que fica para depois', p: ['Na base inicial: custo do produto, embalagem, imposto se você já sabe a alíquota, peso quando o canal precisa e a cobrança do canal. Para a camada de quem já vende: Ads, antecipação, devolução, desconto financiado por você e custos fixos do mês rateados. Começar simples e revisar depois é melhor que não fazer conta nenhuma.'] }
+    ],
+    checklist: [
+      'Custo completo e embalagem por unidade somados.',
+      'Comissão, taxa fixa e envio da regra do canal escolhido.',
+      'Imposto com a alíquota real da empresa.',
+      'Preço mínimo calculado antes de anunciar.',
+      'Preço de concorrente e desconto testados no caminho inverso.'
+    ],
+    errors: [
+      'Somar percentual sobre o custo e chamar de margem.',
+      'Esquecer taxa fixa e envio na fórmula.',
+      'Copiar preço do concorrente sem testar a própria sobra.',
+      'Anunciar abaixo do preço mínimo.'
+    ]
+  },
+  {
+    id: 'operacao-escolher-canal', platform: 'Operação e margem', theme: 'Começar',
+    title: 'Como escolher por onde começar: Mercado Livre, Shopee ou Amazon',
+    summary: 'Os três canais comparados por cobrança, logística, catálogo e operação — sem ranking absoluto, porque a escolha depende do produto.',
+    minutes: 7, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [
+      { label: 'Mercado Livre — custos de envio (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' },
+      { label: 'Shopee — política de comissão (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' },
+      { label: 'Amazon — preços, planos e logística', url: 'https://venda.amazon.com.br/precos' }
+    ],
+    sections: [
+      { h: 'Não existe canal melhor para todo produto', p: ['Cada plataforma cobra de um jeito, entrega de um jeito e organiza o catálogo de um jeito. A escolha certa depende do preço do produto, do peso, da categoria e da estrutura que você tem hoje. Comparar só o percentual de comissão leva à escolha errada.'] },
+      { h: 'Cobrança', p: ['No Mercado Livre, tarifa de venda por tipo de anúncio e categoria, mais custo de envio por preço, peso e reputação. Na Shopee, comissão por faixa de preço com taxa fixa por item, e frete conforme o modelo: R$ 0 com a logística da Shopee, ou frete da transportadora mais coparticipação no cupom sem ela. Na Amazon, comissão por categoria, plano de venda e tarifa de logística conforme a modalidade. Produto barato sofre mais com taxa fixa; produto pesado sofre mais com custo de envio.'] },
+      { h: 'Logística e catálogo', p: ['Mercado Livre e Shopee trabalham com o seu anúncio e a sua loja em evidência. Na Amazon, a página do produto é compartilhada entre vendedores pelo ASIN, e a disputa é pela Oferta em Destaque. Na logística, os três têm caminho de começar despachando você mesmo e caminho de delegar a entrega — Full, logística da Shopee, DBA e FBA — cada um com custo e exigência próprios.'] },
+      { h: 'Operação', p: ['Os três acompanham desempenho e punem atraso, cancelamento e reclamação, cada um com sua régua: termômetro de reputação no Mercado Livre, pontos de penalidade na Shopee e Saúde da Conta na Amazon. Quem está começando ganha mais dominando um canal com rotina completa do que abrindo três contas sem controle de estoque e prazo.'] },
+      { h: 'Como decidir na prática', p: ['Pegue o produto principal, faça a conta de preço nos três canais com as premissas reais dele e compare preço final, sobra e exigência operacional. Comece pelo canal em que a conta fecha com a estrutura que você tem, valide a rotina e só depois abra o segundo canal com o estoque sincronizado.'] }
+    ],
+    checklist: [
+      'Conta de preço do produto principal feita nos três canais.',
+      'Peso e medidas do pacote considerados em cada regra.',
+      'Estrutura de despacho avaliada: você leva, coletam ou delega.',
+      'Um canal escolhido para começar, com rotina completa.',
+      'Estoque sincronizado antes de abrir o segundo canal.'
+    ],
+    errors: [
+      'Escolher canal só pelo percentual de comissão.',
+      'Abrir três contas ao mesmo tempo sem rotina de estoque e prazo.',
+      'Transportar a regra de um canal para outro na conta de preço.',
+      'Começar pelo canal em que o produto não fecha margem.'
+    ]
+  },
+  {
+    id: 'operacao-rotina-minima', platform: 'Operação e margem', theme: 'Reputação e operação',
+    title: 'Rotina mínima de operação em marketplace',
+    summary: 'Estoque, preço, reputação, perguntas, expedição, devoluções e os indicadores para conferir toda semana.',
+    minutes: 6, checked: BLOG_CHECKED, next: 'questionario',
+    sources: [
+      { label: 'Mercado Livre — custos de envio por reputação (Ajuda)', url: 'https://www.mercadolivre.com.br/ajuda/40538' },
+      { label: 'Shopee — regras do vendedor (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/18483/como-funciona-a-politica-de-comissao-para-vendedores-shopee' },
+      { label: 'Amazon — central de ajuda para vendedores', url: 'https://venda.amazon.com.br/ajuda' }
+    ],
+    sections: [
+      { h: 'Operação é o que segura a venda', p: ['Anúncio e preço trazem o pedido; estoque, prazo e atendimento decidem se a conta continua vendendo. A rotina mínima cabe em poucos blocos fixos na semana e evita os problemas que mais derrubam quem está começando: cancelamento por falta de estoque, atraso de envio e reclamação sem resposta.'] },
+      { h: 'Todo dia', p: ['Pedidos do dia separados, embalados e despachados dentro do prazo, com horário fixo de expedição. Perguntas, mensagens e reclamações respondidas. Estoque dos anúncios conferido contra o estoque real, principalmente do produto que vendeu no dia.'] },
+      { h: 'Toda semana', p: ['Confira os indicadores da conta em cada canal: reputação no Mercado Livre, Desempenho da Conta na Shopee e Saúde da Conta na Amazon. Anote qual indicador está mais perto do limite e a causa provável. Revise preço dos produtos principais se custo, tabela ou reputação mudou. Trate devoluções pendentes dentro do prazo.'] },
+      { h: 'Todo mês', p: ['Feche a conta por canal: vendas, taxas, envio, imposto e sobra por produto principal. Produto que vende sem margem aparece aqui, não no volume. Atualize a memória de preço quando custo de compra, frete de entrada ou imposto mudar.'] }
+    ],
+    checklist: [
+      'Horário fixo de separação e expedição todos os dias de venda.',
+      'Estoque do anúncio igual ao estoque real.',
+      'Perguntas e reclamações respondidas no mesmo dia.',
+      'Indicadores de cada canal conferidos toda semana.',
+      'Devoluções tratadas dentro do prazo.',
+      'Fechamento mensal por canal, com sobra por produto.'
+    ],
+    errors: [
+      'Vender em vários canais com estoque controlado de cabeça.',
+      'Deixar pedido para despachar no dia seguinte sem conferir o prazo.',
+      'Olhar só o volume de vendas e nunca a sobra por produto.',
+      'Descobrir a queda de reputação só quando a venda para.'
+    ]
+  }
+  ];
+
+var blogPlatform="Todos",blogTheme="Todos os temas",blogQuery="";
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function blogMatches(g){
+  if(blogPlatform!=="Todos"&&g.platform!==blogPlatform)return false;
+  if(blogTheme!=="Todos os temas"&&g.theme!==blogTheme)return false;
+  var q=norm(blogQuery.trim());if(!q)return true;
+  var hay=norm(g.title+" "+g.summary+" "+g.platform+" "+g.theme+" "+g.sections.map(function(s){return s.h+" "+(s.p||[]).join(" ")+" "+(s.l||[]).join(" ")}).join(" "));
+  return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
+}
+function renderChips(elId,items,current,cb){
+  $(elId).innerHTML=items.map(function(it){return"<button class='chip"+(it===current?" on":"")+"' data-chip='"+esc(it)+"'>"+esc(it)+"</button>"}).join("");
+  $(elId).querySelectorAll("[data-chip]").forEach(function(b){b.addEventListener("click",function(){cb(b.getAttribute("data-chip"))})});
+}
+function renderBlog(){
+  renderChips("blogPlatforms",["Todos","Mercado Livre","Shopee","Amazon","Operação e margem"],blogPlatform,function(v){blogPlatform=v;renderBlog()});
+  renderChips("blogThemes",["Todos os temas","Começar","Anúncios e catálogo","Preço e margem","Frete e logística","Reputação e operação","Campanhas e Ads"],blogTheme,function(v){blogTheme=v;renderBlog()});
+  var list=BLOG_GUIDES.filter(blogMatches).slice().sort(function(a,b){return (b.featured?1:0)-(a.featured?1:0)});
+  $("blogEmpty").style.display=list.length?"none":"block";
+  $("blogGrid").innerHTML=list.map(function(g){
+    return"<a class='card post-card"+(g.featured?" featured":"")+"' href='#/blog/"+g.id+"'>"+
+      "<p class='post-meta'>"+(g.featured?"Destaque · ":"")+esc(g.platform)+" · "+esc(g.theme)+"</p>"+
+      "<h3>"+esc(g.title)+"</h3><p>"+esc(g.summary)+"</p></a>";
+  }).join("");
+}
+function showBlogList(){$("blogList").style.display="block";$("blogArticle").style.display="none";renderBlog()}
+function openArticle(id){
+  var g=null;for(var i=0;i<BLOG_GUIDES.length;i++)if(BLOG_GUIDES[i].id===id)g=BLOG_GUIDES[i];
+  if(!g){showBlogList();return}
+  $("blogList").style.display="none";
+  var el=$("blogArticle");el.style.display="block";
+  var html="<div class='article'><p><a href='#/blog'>← Todos os guias</a></p>"+
+    "<p class='post-meta'>"+esc(g.platform)+" · "+esc(g.theme)+" · conferido em 19/12/2026</p>"+
+    "<h2 style='font-size:clamp(1.6rem,3.4vw,2.3rem);margin-top:6px'>"+esc(g.title)+"</h2>"+
+    "<p class='lead' style='font-size:1.05rem'>"+esc(g.summary)+"</p>";
+  g.sections.forEach(function(s){
+    html+="<h2>"+esc(s.h)+"</h2>";
+    (s.p||[]).forEach(function(p){html+="<p>"+esc(p)+"</p>"});
+    if(s.l&&s.l.length)html+="<ul>"+s.l.map(function(li){return"<li>"+esc(li)+"</li>"}).join("")+"</ul>";
+    if(s.ex)html+="<p class='ex'>"+esc(s.ex)+"</p>";
+  });
+  if(g.checklist&&g.checklist.length)html+="<h2>Checklist</h2><ul class='check'>"+g.checklist.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+"</ul>";
+  if(g.errors&&g.errors.length)html+="<h2>Erros que custam margem</h2><ul>"+g.errors.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+"</ul>";
+  if(g.sources&&g.sources.length)html+="<h2>Fontes oficiais</h2><ul>"+g.sources.map(function(s){return"<li><a href='"+esc(s.url)+"' target='_blank' rel='noopener'>"+esc(s.label)+"</a></li>"}).join("")+"</ul>";
+  html+="<div class='note' style='margin-top:30px'><p style='margin:0'><b>Quer essa conta no seu catálogo?</b> Comece pela <a href='#/calculadora'>calculadora gratuita</a> ou responda o <a href='#/diagnostico'>diagnóstico de 8 perguntas</a>.</p></div></div>";
+  el.innerHTML=html;
+}
+$("blogSearch").addEventListener("input",function(){blogQuery=this.value;renderBlog()});
+route();
+})();
+</script>
+</body>
+</html>
