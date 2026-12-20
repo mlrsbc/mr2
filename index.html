@@ -117,7 +117,8 @@ footer a{color:var(--ink)}
 .fee-rows{display:grid;gap:5px}
 .fee-row{display:flex;justify-content:space-between;gap:12px;font-size:.93rem}
 .fee-row span{color:var(--muted);min-width:0}
-.fee-row b{text-align:right;min-width:0}
+.fee-row b{text-align:right;min-width:0;white-space:nowrap;flex:none}
+.fee-row:last-child b{white-space:normal;flex:0 1 auto}
 .fees-box .src{margin:0}
 .seq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch}
 .seq-arrow{align-self:center;color:var(--muted);font-weight:800}
@@ -159,16 +160,16 @@ footer a{color:var(--ink)}
 .dims{display:none}
 .dims.open{display:block}
 .result{background:#111111;color:#fff;border-left:1px solid #333331;padding:clamp(18px,2.6vw,26px);display:flex;flex-direction:column;min-width:0}
-.result .r-label{color:#c6c6c0;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
-.result .r-big{font-size:clamp(2rem,5vw,2.7rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--signal)}
+.result .r-label{color:var(--signal);font-size:clamp(1.7rem,4vw,2.2rem);font-weight:800;letter-spacing:-.025em;line-height:1.1}
 .result .r-sub{color:#c6c6c0}
 #rSub{white-space:pre-line;line-height:1.55;overflow-wrap:break-word}
+#rSub:empty{display:none}
 .memoria{margin-top:18px;border-top:1px solid #333331;padding-top:14px;font-size:.95rem}
 .memoria div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;color:#e8e8e2}
-.memoria div span:first-child{color:#c6c6c0}
+.memoria div span:first-child{color:#c6c6c0;min-width:0}
+.memoria div span:last-child{white-space:nowrap;flex:none}
+.memoria div:last-child span:last-child{white-space:normal;flex:0 1 auto;text-align:right}
 .memoria .total{border-top:1px solid #333331;margin-top:8px;padding-top:10px;font-weight:800;color:#fff}
-.alert{margin-top:16px;border:1px solid var(--signal);border-radius:10px;padding:14px 16px;font-size:.94rem;color:#fff}
-.alert b{color:var(--signal)}
 .err{margin-top:16px;border:1px solid #f2b8b5;color:#f2b8b5;border-radius:10px;padding:14px 16px;font-size:.94rem;display:none}
 .r-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .r-box{border:1px solid #333331;border-radius:10px;padding:12px 14px}
@@ -242,6 +243,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
 .article h2{font-size:1.35rem;margin-top:34px}
 .article p,.article li{color:var(--muted);font-size:1.03rem}
 .article .ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink)}
+
 .wa-float{position:fixed;z-index:60;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--signal);color:#111111;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 @media(max-width:700px){.wa-float{display:none}}
 </style>
@@ -260,7 +262,6 @@ html[data-theme="light"] .field-error{color:#b3261e}
       <a href="#/diagnostico" data-route="diagnostico">Diagnóstico</a>
       <a href="#/servicos" data-route="servicos">Serviços</a>
       <a href="#/precos" data-route="precos">Preços</a>
-      <a href="#/resultados" data-route="resultados">Resultados</a>
       <a href="#/blog" data-route="blog">Blog</a>
       <a href="#/sobre" data-route="sobre">Sobre</a>
       <a href="#/contato" data-route="contato">Contato</a>
@@ -316,7 +317,6 @@ html[data-theme="light"] .field-error{color:#b3261e}
       <div class="card kpi"><b>R$ 124,65</b><span>Ticket por pedido</span><small>Era R$ 76,82 · alta de 62,3%</small></div>
       <div class="card kpi"><b>+29,7%</b><span>Líquido depois das tarifas</span><small>R$ 215.218,52 → R$ 279.062,55</small></div>
     </div>
-    <div class="cta-row"><a class="btn ghost" href="#/resultados">Ver resultados e histórico de operação</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -395,7 +395,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
             <button class="chip" data-preset="30">30%</button>
           </div>
 
-          <div class="costs">
+          <div class="costs" id="costsBox">
             <div class="field has-tip"><label for="fEmb">Embalagem</label><span class="tip" id="tipEmb" role="tooltip">Custo da embalagem por unidade enviada.</span><div class="inp"><span>R$</span><input id="fEmb" inputmode="decimal" value="2,00" aria-describedby="tipEmb"></div></div>
             <div class="field has-tip"><label for="fImposto">Imposto</label><span class="tip tip-right" id="tipImposto" role="tooltip">Ajuste para a sua alíquota efetiva.</span><div class="inp"><input id="fImposto" inputmode="decimal" value="6" aria-label="Imposto sobre a venda" aria-describedby="tipImposto"><span>%</span></div></div>
             <div class="field has-tip" id="boxFrete"><label for="fFrete" id="freteLabel">Frete</label><span class="tip tip-right" id="freteTip" role="tooltip">Custo de envio assumido pelo vendedor, por unidade. Varia por peso e faixa de preço.</span><div class="inp"><span>R$</span><input id="fFrete" inputmode="decimal" value="12,95" aria-label="Frete: custo de envio assumido pelo vendedor, por unidade" aria-describedby="freteTip"></div></div>
@@ -415,16 +415,14 @@ html[data-theme="light"] .field-error{color:#b3261e}
         </div>
 
         <div class="result" aria-live="polite">
-          <div class="r-label" id="rLabel">Preço mínimo · margem zero</div>
-          <div class="r-big" id="rBig">—</div>
+          <div class="r-label" id="rLabel">Resumo</div>
           <div class="r-sub" id="rSub"></div>
           <div class="err" id="rErr"></div>
           <div class="memoria" id="rMemoria"></div>
-          <div class="alert" id="rAlert" style="display:none"></div>
           <div class="r-boxes">
             <div class="r-box has-tip tip-click" tabindex="0" aria-describedby="tipMinimo"><span>Preço mínimo (lucro zero)</span><b id="rMinimoBox">—</b><span class="tip tip-up" id="tipMinimo" role="tooltip">Cobre custo, embalagem, taxas, imposto e frete. Lucro zero.</span></div>
             <div class="r-box ideal has-tip tip-click" tabindex="0" aria-describedby="tipIdeal"><span id="rIdealLabel">Preço ideal · margem de 10%</span><b id="rIdealBox">—</b><span class="tip tip-up tip-right" id="tipIdeal" role="tooltip">Nasce com margem de 10% e acompanha a margem escolhida acima disso.</span></div>
-            <div class="r-box wide has-tip tip-click" tabindex="0" aria-describedby="tipLucro"><span>Lucro por venda</span><b id="rSobraBox">—</b><span class="tip tip-up" id="tipLucro" role="tooltip">Margem de contribuição por venda, antes das despesas fixas.</span></div>
+            <div class="r-box wide has-tip tip-click" tabindex="0" aria-describedby="tipLucro"><span>Lucro por venda · Margem</span><b id="rSobraBox">—</b><span class="tip tip-up" id="tipLucro" role="tooltip">Margem de contribuição por venda, antes das despesas fixas.</span></div>
           </div>
           <div class="cta-row">
             <a class="btn" href="#/diagnostico">Quer essa conta para o catálogo todo?</a>
@@ -436,14 +434,14 @@ html[data-theme="light"] .field-error{color:#b3261e}
 
     <div class="compare-wrap">
       <h3>O mesmo produto nos quatro canais</h3>
-      <p class="src">Mesmo custo, embalagem, imposto e margem — só as taxas mudam.</p>
+      <p class="src">Mesmo custo, embalagem, imposto e margem — as taxas e o Frete de cada canal entram na conta.</p>
       <div class="compare" id="compareBox"></div>
     </div>
 
   </div></section>
   <div class="calc-bar" aria-hidden="true">
     <div><small>Preço de venda</small><b id="barPreco">—</b></div>
-    <div class="bar-sobra"><small>Lucro por venda</small><b id="barSobra">—</b></div>
+    <div class="bar-sobra"><small>Lucro por venda · Margem</small><b id="barSobra">—</b></div>
   </div>
 </div>
 <!-- ============ DIAGNÓSTICO ============ -->
@@ -515,7 +513,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
     <h3 style="margin-top:30px">Entrada</h3>
     <div class="tbl-wrap"><table>
       <tr><th>Etapa</th><th>Preço</th><th>O que é</th><th>Regra</th></tr>
-      <tr><td>Calculadora</td><td>Grátis</td><td>Margem por produto, com o degrau de preço detectado</td><td>Sem cadastro</td></tr>
+      <tr><td>Calculadora</td><td>Grátis</td><td>Margem por produto, com preço mínimo, preço ideal e lucro</td><td>Sem cadastro</td></tr>
       <tr><td>Sessão Estratégica</td><td>R$ 290</td><td>Até 2 h, até 5 anúncios ou 1 tema, correções priorizadas</td><td>Crédito integral no Diagnóstico em até 14 dias</td></tr>
       <tr><td>Diagnóstico completo</td><td>R$ 890</td><td>Margem, anúncio, Ads, reputação e plano de 30 dias</td><td>40% (R$ 356) abatido do serviço seguinte</td></tr>
     </table></div>
@@ -561,39 +559,6 @@ html[data-theme="light"] .field-error{color:#b3261e}
       <a class="btn" href="#/diagnostico">Responder 8 perguntas</a>
       <a class="btn ghost" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20vi%20os%20pre%C3%A7os%20e%20quero%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
-  </div></section>
-</div>
-
-<!-- ============ RESULTADOS ============ -->
-<div class="view" id="view-resultados">
-  <section><div class="wrap">
-    <p class="eyebrow">Resultados</p>
-    <h2>Prova com número, contexto e limite</h2>
-    <p class="lead">Cases com nomes fictícios. O que cada um mostra — e o que não promete — está dito em cada bloco.</p>
-
-    <h3 style="margin-top:36px;font-size:1.4rem">EletroPrime Materiais — menos volume, mais valor</h3>
-    <p class="lead" style="font-size:1rem">Janeiro a julho de 2026 contra o mesmo período de 2025. A operação saiu de itens de ticket baixo, com tarifa pesada, e concentrou a receita no produto principal (quadros de distribuição montados), que passou de 10,1% para 49,0% da receita. Pedidos e unidades caíram — foi a troca: menos pedidos, ticket muito maior.</p>
-    <div class="grid g4" style="margin-top:20px">
-      <div class="card kpi"><b>+16,2%</b><span>Receita no período</span><small>R$ 327.856,33 → R$ 380.939,58</small></div>
-      <div class="card kpi"><b>R$ 124,65</b><span>Ticket por pedido</span><small>Era R$ 76,82 · alta de 62,3%</small></div>
-      <div class="card kpi"><b>+29,7%</b><span>Líquido depois das tarifas</span><small>R$ 215.218,52 → R$ 279.062,55</small></div>
-      <div class="card kpi"><b>49,0%</b><span>Da receita no produto principal</span><small>Era 10,1% em 2025</small></div>
-    </div>
-    <p class="src">Valores nominais do período, sem ajuste de inflação. O líquido é depois das tarifas registradas; a margem após custo do produto depende do custo de cada operação e é levantada no diagnóstico.</p>
-
-    <h3 style="margin-top:44px;font-size:1.4rem">Histórico de operação — escala e nível de conta</h3>
-    <p class="lead" style="font-size:1rem">Experiência anterior em operação multicanal de grande volume, em equipe. É histórico de operação, não resultado de consultoria — e o papel de Mauricio está separado do papel da equipe.</p>
-    <div class="grid g4" style="margin-top:20px">
-      <div class="card kpi"><b>5 contas</b><span>Na Shopee, gerenciadas por Mauricio</span><small>Todas com selo de vendedor indicado</small></div>
-      <div class="card kpi"><b>1 oficial</b><span>Loja oficial entre as 5 contas</span><small>As outras 4 também tinham o selo indicado</small></div>
-      <div class="card kpi"><b>3 Platinum</b><span>Lojas no Mercado Livre em nível Platinum</span><small>Atuação em equipe, não individual</small></div>
-      <div class="card kpi"><b>Multicanal</b><span>Mercado Livre, Shopee, Amazon e Magalu</span><small>Operação completa nos três primeiros canais</small></div>
-    </div>
-
-    <div class="note" style="margin-top:28px">
-      <p style="margin:0"><b>Programa Cliente-Case — 3 vagas.</b> Preço de lançamento por 6 meses em troca de depoimento e dados de antes e depois autorizados para publicação. É assim que os próximos cases nascem: com margem real e autorização por escrito.</p>
-    </div>
-    <div class="cta-row"><a class="btn" href="#/diagnostico">Começar pelo diagnóstico</a></div>
   </div></section>
 </div>
 
@@ -645,7 +610,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
         </ul>
       </div>
     </div>
-    <p class="lead" style="margin-top:26px;font-size:1rem">Trajetória em operações multicanal de grande volume e em estruturação de operação do zero — o histórico está em <a href="#/resultados">Resultados</a>. Atendimento remoto, com resposta em até 1 dia útil.</p>
+    <p class="lead" style="margin-top:26px;font-size:1rem">Trajetória em operações multicanal de grande volume e em estruturação de operação do zero. Atendimento remoto, com resposta em até 1 dia útil.</p>
     <div class="cta-row">
       <a class="btn" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
@@ -712,7 +677,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
     </div>
     <div>
       <b style="color:var(--ink)">Navegação</b>
-      <a href="#/calculadora">Calculadora</a><a href="#/diagnostico">Diagnóstico</a><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/resultados">Resultados</a><a href="#/blog">Blog</a>
+      <a href="#/calculadora">Calculadora</a><a href="#/diagnostico">Diagnóstico</a><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/blog">Blog</a>
     </div>
     <div>
       <b style="color:var(--ink)">Contato</b>
@@ -743,7 +708,80 @@ themeBtn.addEventListener("click",function(){setTheme(document.documentElement.g
 /* ---------- menu / rotas ---------- */
 var nav=$("mainNav"),menuBtn=$("menuBtn");
 menuBtn.addEventListener("click",function(){var open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open))});
-var ROUTES=["inicio","calculadora","diagnostico","servicos","precos","resultados","blog","sobre","contato","privacidade","termos"];
+var ROUTES=["inicio","calculadora","diagnostico","servicos","precos","blog","sobre","contato","privacidade","termos"];
+/* Ao entrar na calculadora, a tela encaixa nela: rolagem suave até o
+   enquadramento da calculadora e posição segurada por 1s. Depois desse
+   1s a rolagem volta ao normal — nada fica travado. */
+var calcFit={active:false,holding:false,target:0,raf:0,started:0,holdStarted:0};
+function calcFitTarget(){
+  var app=document.querySelector("#view-calculadora .calc-app");
+  if(!app)return 0;
+  var header=document.querySelector("header");
+  var sticky=header&&window.getComputedStyle(header).position==="sticky";
+  var offset=(sticky?header.offsetHeight:0)+12;
+  var y=0,el=app;
+  while(el){y+=el.offsetTop||0;el=el.offsetParent}
+  var max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  return Math.min(Math.max(0,y-offset),max);
+}
+function calcFitSnap(){
+  var de=document.documentElement,prev=de.style.scrollBehavior;
+  de.style.scrollBehavior="auto";
+  window.scrollTo(0,calcFit.target);
+  de.style.scrollBehavior=prev;
+}
+function calcFitEnd(){
+  calcFit.active=false;calcFit.holding=false;
+  if(calcFit.raf)cancelAnimationFrame(calcFit.raf);
+  calcFit.raf=0;
+}
+function calcFitStep(){
+  if(!calcFit.active)return;
+  var now=window.performance?performance.now():Date.now();
+  if(!calcFit.holding){
+    if(Math.abs(window.scrollY-calcFit.target)<=2||now-calcFit.started>1800){
+      if(Math.abs(window.scrollY-calcFit.target)>2)calcFitSnap();
+      calcFit.holding=true;calcFit.holdStarted=now;
+    }
+  }else if(now-calcFit.holdStarted>=1000){
+    calcFitEnd();return;
+  }
+  calcFit.raf=requestAnimationFrame(calcFitStep);
+}
+function fitCalculator(){
+  calcFitEnd();
+  calcFit.target=calcFitTarget();
+  calcFit.active=true;calcFit.holding=false;
+  calcFit.started=window.performance?performance.now():Date.now();
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced||Math.abs(window.scrollY-calcFit.target)<=2)calcFitSnap();
+  else window.scrollTo({top:calcFit.target,behavior:"smooth"});
+  calcFit.raf=requestAnimationFrame(calcFitStep);
+}
+/* Durante o encaixe e o 1s segurado, gesto de rolagem não desencaixa;
+   toque/clique e teclado nos campos seguem normais. */
+function calcFitBlock(e){
+  if(!calcFit.active)return;
+  if(e.type==="touchmove"&&e.touches&&e.touches.length>1)return;
+  if(e.type==="keydown"){
+    var t=e.target;
+    if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+    if(e.key===" "&&t&&t.tagName==="BUTTON")return;
+    if([" ","ArrowDown","ArrowUp","PageDown","PageUp","Home","End"].indexOf(e.key)===-1)return;
+  }
+  e.preventDefault();
+}
+window.addEventListener("wheel",calcFitBlock,{passive:false});
+window.addEventListener("touchmove",calcFitBlock,{passive:false});
+window.addEventListener("keydown",calcFitBlock);
+window.addEventListener("scroll",function(){
+  if(calcFit.active&&calcFit.holding&&Math.abs(window.scrollY-calcFit.target)>2)calcFitSnap();
+},{passive:true});
+window.addEventListener("resize",function(){
+  if(!calcFit.active)return;
+  calcFit.target=calcFitTarget();
+  if(calcFit.holding)calcFitSnap();
+});
 function showPage(page,sub){
   if(ROUTES.indexOf(page)===-1)page="inicio";
   ROUTES.forEach(function(r){$("view-"+r).classList.toggle("on",r===page)});
@@ -756,7 +794,8 @@ function showPage(page,sub){
   nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");
   var waFloat=document.querySelector(".wa-float");if(waFloat)waFloat.style.display=page==="diagnostico"?"none":"";
   if(page==="blog"){if(sub)openArticle(sub);else showBlogList()}
-  window.scrollTo(0,0);
+  if(page==="calculadora")fitCalculator();
+  else{calcFitEnd();window.scrollTo(0,0)}
 }
 function route(){
   var h=(location.hash||"#/inicio").replace(/^#\/?/,"");
@@ -779,23 +818,23 @@ document.addEventListener("click",function(e){
 
 /* ---------- calculadora ---------- */
 var chan="ml",mlTipo="classico",lastEdited="margem";
-var fretePorCanal={ml:"12,95",shopee:"7,50",amazon:"10,95",outro:"10,00"};
+var fretePorCanal={ml:"12,95",shopee:"0,00",amazon:"10,95",outro:"10,00"};
 var CHAN_NOTE={
   ml:"Sem reputação ou reputação verde, envio padrão da plataforma.",
-  shopee:"Sem a logística deles: no frete, você arca com a transportadora e coparticipa do cupom.",
+  shopee:"Programa de Frete Grátis da Shopee: a coparticipação estimada no cupom entra na conta. Se algum frete ficar com você, informe em Frete.",
   amazon:"Comissão de exemplo de 12% (categoria Casa) + tarifa de logística FBA.",
   outro:""
 };
 /* lembretes escondidos por canal, sem transportar regra entre canais */
 var FEES_TIP={
   ml:"Tarifa muda por categoria e tipo de anúncio; o envio, por peso e faixa de preço.",
-  shopee:"Comissão e taxa fixa mudam por faixa de preço.",
+  shopee:"Comissão, taxa fixa e coparticipação estimada no cupom. Frete que ficar com você entra pelo campo Frete.",
   amazon:"Comissão muda por categoria; a logística FBA, por peso e preço.",
   outro:"Comissão, taxa fixa e frete informados por você."
 };
 var FRETE_TIP={
   ml:"Custo de envio assumido pelo vendedor, por unidade. Varia por peso e faixa de preço.",
-  shopee:"Frete da transportadora assumido por você, por pedido. A coparticipação do cupom entra pelo “Não sei o frete”.",
+  shopee:"Frete que ficar com você, por unidade. A coparticipação estimada já entra à parte; deixe R$ 0,00 se não tiver esse custo.",
   amazon:"Tarifa de logística assumida por você, por unidade. No FBA, varia por peso e preço.",
   outro:"Custo de envio assumido pelo vendedor, por unidade."
 };
@@ -856,10 +895,15 @@ function fees(ch,p,v){
       band:"faixa de preço do envio: "+["até R$ 18,99","R$ 19,00 a R$ 48,99","R$ 49,00 a R$ 78,99","R$ 79,00 a R$ 99,99","R$ 100,00 a R$ 119,99","R$ 120,00 a R$ 149,99","R$ 150,00 a R$ 199,99","R$ 200,00 ou mais"][mlCol(p)]};
   }
   if(ch==="shopee"){
+    /* Padrão do exemplo: Programa de Frete Grátis da Shopee, com a
+       coparticipação estimada no cupom em linha própria. O campo
+       Frete nunca some: se algum custo de envio ficar com o
+       vendedor, ele informa ali e esse valor soma na conta. */
     var b=shopeeBand(p);
-    var env=v.naoSei?shopeeCopart(p):v.frete;
-    return{pct:b.pct,comissao:p*b.pct/100,fixa:b.fixa,envio:env,
-      envioLabel:v.naoSei?"Coparticipação estimada no cupom de frete":"Frete que fica com você",
+    var copart=shopeeCopart(p);
+    return{pct:b.pct,comissao:p*b.pct/100,fixa:b.fixa,envio:copart+v.frete,
+      envioLabel:"Coparticipação estimada no cupom de frete grátis",
+      envioRows:[["Coparticipação estimada no cupom de frete grátis",copart],["Frete informado por você",v.frete]],
       band:"faixa Shopee: "+b.label};
   }
   if(ch==="amazon"){
@@ -896,29 +940,12 @@ function solve(ch,v,margemAlvo){
   }
   return best;
 }
-function stepAlert(p,v){
-  if(chan!=="shopee")return"";
-  var bounds=[80,100,200];
-  for(var i=0;i<bounds.length;i++){
-    var b=bounds[i];
-    if(p>=b-12&&p<b+12){
-      var antes=b-0.01,fa=fees("shopee",antes,v),fb=fees("shopee",b,v);
-      var repA=antes-fa.comissao-fa.fixa,repB=b-fb.comissao-fb.fixa;
-      if(repB<repA){
-        var lo=b,hi=b*2;
-        for(var k=0;k<60;k++){var m=(lo+hi)/2,fm=fees("shopee",m,v);if(m-fm.comissao-fm.fixa<repA)lo=m;else hi=m}
-        return"<b>Degrau de preço:</b> a "+brl(antes)+" o repasse é "+brl(repA)+"; a "+brl(b)+" cai para "+brl(repB)+". Só a partir de "+brl(Math.ceil(hi*100)/100)+" volta a render o mesmo. Preço entre "+brl(b)+" e esse valor é preço-armadilha.";
-      }
-    }
-  }
-  return"";
-}
 function fmtInput(n,d){return n.toFixed(d==null?2:d).replace(".",",")}
 function renderFees(preco,v){
   var f=fees(chan,preco>0?preco:100,v);
   var rows=[["Comissão do canal ("+pct(f.pct)+")","− "+brl(f.comissao)]];
   if(f.fixa>0)rows.push(["Taxa fixa por item","− "+brl(f.fixa)]);
-  rows.push([f.envioLabel,"− "+brl(f.envio)]);
+  (f.envioRows||[[f.envioLabel,f.envio]]).forEach(function(r){rows.push([r[0],"− "+brl(r[1])])});
   rows.push(["Faixa aplicada",f.band]);
   $("feesRows").innerHTML=rows.map(function(r){return"<div class='fee-row'><span>"+esc(r[0])+"</span><b>"+esc(r[1])+"</b></div>"}).join("");
 }
@@ -926,13 +953,17 @@ function renderCompare(v,margemAtual){
   var m=Math.max(margemAtual||0,0);
   var names={ml:"Mercado Livre",shopee:"Shopee",amazon:"Amazon",outro:"Outro canal"};
   $("compareBox").innerHTML=Object.keys(names).map(function(ch){
-    var p=solve(ch,v,m);
+    /* cada canal com o seu Frete: o valor digitado num canal não
+       vira frete do outro. Na Shopee, o Frete informado soma com a
+       coparticipação estimada do Programa de Frete Grátis. */
+    var vc=Object.assign({},v,{frete:ch===chan?v.frete:(parseBR(fretePorCanal[ch])||0)});
+    var p=solve(ch,vc,m);
     var lab=m===0?"preço mínimo (margem zero)":"preço com margem de "+pct(m);
     return"<div class='compare-card'><span>"+names[ch]+"</span><b>"+(p?brl(p):"—")+"</b><span>"+lab+"</span></div>";
   }).join("");
 }
 function setBoxes(preco,sob,margemAtual,minimo,ideal,idealMargem){
-  $("rSobraBox").textContent=preco>0?brl(sob):"—";
+  $("rSobraBox").textContent=preco>0?(brl(sob)+" · "+pct(margemAtual)):"—";
   $("rMinimoBox").textContent=minimo?brl(minimo):"—";
   $("rIdealLabel").textContent="Preço ideal · margem de "+pct(idealMargem);
   $("rIdealBox").textContent=ideal?brl(ideal):"—";
@@ -954,21 +985,20 @@ function syncPresets(margemAtual){
 function calc(){
   var v=inputs();
   var err=$("rErr");err.style.display="none";
-  var alertBox=$("rAlert");alertBox.style.display="none";
   var comPct=chan==="ml"?(mlTipo==="premium"?17:12):chan==="shopee"?20:chan==="amazon"?12:v.outroPct;
   var preco,sob,margemAtual;
   if(lastEdited==="margem"){
     margemAtual=v.margem;
     if(comPct+v.imposto+margemAtual>=100){
       err.textContent="A soma de comissão, imposto e margem passa de 100%: não existe preço que feche essa conta. Reduza a margem ou revise o imposto.";
-      err.style.display="block";$("rBig").textContent="—";$("rSub").textContent="";$("rMemoria").innerHTML="";
+      err.style.display="block";$("rSub").textContent="";$("rMemoria").innerHTML="";
       var idl1=precoIdeal(v,margemAtual);
       renderFees(0,v);renderCompare(v,margemAtual);updateBar(0,0,0);setBoxes(0,0,0,solve(chan,v,0),idl1.preco,idl1.margem);syncPresets(margemAtual);return;
     }
     preco=solve(chan,v,margemAtual);
     if(preco===null){
       err.textContent="Não encontrei preço que feche essa margem com esses valores. Revise custo, frete e margem.";
-      err.style.display="block";$("rBig").textContent="—";$("rSub").textContent="";$("rMemoria").innerHTML="";
+      err.style.display="block";$("rSub").textContent="";$("rMemoria").innerHTML="";
       var idl2=precoIdeal(v,margemAtual);
       renderFees(0,v);renderCompare(v,margemAtual);updateBar(0,0,0);setBoxes(0,0,0,solve(chan,v,0),idl2.preco,idl2.margem);syncPresets(margemAtual);return;
     }
@@ -981,13 +1011,12 @@ function calc(){
     if(document.activeElement!==$("fMargem"))$("fMargem").value=fmtInput(margemAtual,1);
   }
   var minimo=solve(chan,v,0);
-  $("rLabel").textContent=Math.abs(margemAtual)<0.05?"Preço mínimo · margem zero":"Preço de venda · margem de "+pct(margemAtual);
-  $("rBig").textContent=preco>0?brl(preco):"—";
+  $("rLabel").textContent="Resumo";
+  /* Sem repetir preço mínimo, margem e lucro abaixo do título:
+     esses dados já estão nos blocos de resultado. Aqui só fica
+     o aviso quando há prejuízo ou falta o preço. */
   $("rSub").textContent=preco>0
-    ?((minimo?"preço mínimo (lucro zero): "+brl(minimo)+"\n":"")
-      +"margem de contribuição de "+pct(margemAtual)+"\n"
-      +"Lucro "+brl(sob)+" por venda"
-      +(sob<0?" — abaixo do mínimo: prejuízo antes das despesas fixas.":""))
+    ?(sob<0?"Abaixo do preço mínimo: prejuízo antes das despesas fixas.":"")
     :"Informe um preço para ver a margem.";
   if(preco>0){
     var f=fees(chan,preco,v);
@@ -998,13 +1027,12 @@ function calc(){
       ["Comissão ("+pct(f.pct)+")","− "+brl(f.comissao)]
     ];
     if(f.fixa>0)rows.push(["Taxa fixa por item","− "+brl(f.fixa)]);
-    rows.push([f.envioLabel,"− "+brl(f.envio)]);
+    (f.envioRows||[[f.envioLabel,f.envio]]).forEach(function(r){rows.push([r[0],"− "+brl(r[1])])});
     rows.push(["Imposto ("+pct(v.imposto)+")","− "+brl(preco*v.imposto/100)]);
     $("rMemoria").innerHTML=rows.map(function(r){return"<div><span>"+esc(r[0])+"</span><span>"+esc(r[1])+"</span></div>"}).join("")+
-      "<div class='total'><span>Lucro (margem de contribuição)</span><span>"+brl(sob)+"</span></div>"+
+      "<div class='total'><span>Lucro por venda</span><span>"+brl(sob)+"</span></div>"+
+      "<div><span>Margem</span><span>"+pct(margemAtual)+"</span></div>"+
       "<div><span>Faixa aplicada</span><span>"+esc(f.band)+"</span></div>";
-    var sa=stepAlert(preco,v);
-    if(sa){alertBox.innerHTML=sa;alertBox.style.display="block"}
   }else{
     $("rMemoria").innerHTML="";
   }
@@ -1021,16 +1049,19 @@ function syncCalcUI(){
   $("freteTip").textContent=FRETE_TIP[chan];
   $("mlFields").style.display=chan==="ml"?"block":"none";
   $("outroFields").style.display=chan==="outro"?"block":"none";
-  $("naoSeiLine").style.display=chan==="outro"?"none":"flex";
-  var naoSei=$("fNaoSei").checked&&chan!=="outro";
+  /* Regra fixa: o campo Frete nunca é removido, em nenhum canal
+     nem exemplo — inclusive na Shopee no Programa de Frete Grátis.
+     Só o "não sei o frete" (estimativa por tabela) não se aplica
+     à Shopee e ao Outro canal. */
+  $("boxFrete").style.display="";
+  $("naoSeiLine").style.display=(chan==="outro"||chan==="shopee")?"none":"flex";
+  var naoSei=$("fNaoSei").checked&&chan!=="outro"&&chan!=="shopee";
   $("dimsBox").classList.toggle("open",naoSei);
   $("fFrete").disabled=naoSei;
-  $("naoSeiText").textContent=chan==="shopee"
-    ?"Sem a logística da Shopee, entra a estimativa da sua coparticipação no cupom de frete (25% do desconto, teto de R$ 10,00 por pedido). O frete da transportadora você digita quando souber."
-    :"Informe as medidas e o peso do produto embalado que a estimativa da tabela entra na conta.";
-  $("dimsHint").textContent=chan==="shopee"
-    ?"Medidas e peso servem para conferir o cadastro do pacote: peso ou medida errados podem gerar cobrança adicional."
-    :"Vale o maior entre peso real e peso volumétrico (comprimento × largura × altura ÷ 6.000).";
+  $("freteLabel").textContent="Frete";
+  $("fFrete").setAttribute("aria-label","Frete: custo de envio assumido pelo vendedor, por unidade");
+  $("naoSeiText").textContent="Informe as medidas e o peso do produto embalado que a estimativa da tabela entra na conta.";
+  $("dimsHint").textContent="Vale o maior entre peso real e peso volumétrico (comprimento × largura × altura ÷ 6.000).";
 }
 document.querySelectorAll(".chan").forEach(function(b){
   b.addEventListener("click",function(){
@@ -1377,20 +1408,20 @@ var BLOG_GUIDES = [
         'Cada plataforma cobra de um jeito, com nomenclatura própria. Regra de um canal não vale para outro.'],
         l: [
         'Mercado Livre: tarifa de venda por tipo de anúncio e categoria — Clássico de 10% a 14% e Premium de 15% a 19%, com parcelamento sem juros no Premium. Na calculadora deste site, 12% e 17% aparecem como exemplos dentro da faixa; a tarifa real é a da sua categoria, conferida no simulador da conta. Além da tarifa, há o custo de envio, que depende do preço do anúncio, do peso considerado do pacote e da reputação: ele salta a partir de R$ 79,00, quando o frete grátis passa a ser oferecido pelo vendedor, e abaixo de R$ 19,00 nunca passa da metade do preço. Clássico ou Premium muda a tarifa de venda, não o custo de envio.',
-        'Shopee: comissão por faixa de preço com taxa fixa por item — abaixo de R$ 9,00, 20% mais metade do preço por item; de R$ 9,00 a R$ 79,99, 20% + R$ 4,50; 14% + R$ 16,00 de R$ 80,00 a R$ 99,99; 14% + R$ 20,00 de R$ 100,00 a R$ 199,99; 14% + R$ 26,00 a partir de R$ 200,00. A comissão incide só sobre o produto e já inclui a taxa de transação. No frete há dois modelos: com a logística da Shopee, o frete do vendedor é R$ 0 e o cupom é subsidiado pela plataforma; sem a logística deles — o modelo da calculadora básica deste site — o vendedor arca com o frete da transportadora e coparticipa com 25% do desconto do cupom de frete, com teto de R$ 10,00 por pedido. Na calculadora, marcando “Não sei”, entra a estimativa dessa coparticipação pelo teto do cupom da faixa: até R$ 5,00 (cupom até R$ 20,00, item até R$ 79,99), até R$ 7,50 (cupom até R$ 30,00, de R$ 80,00 a R$ 199,99) e até R$ 10,00 (cupom até R$ 40,00, a partir de R$ 200,00). É estimativa da coparticipação, não o frete total cotado, que depende de origem, destino e contrato. Peso ou medida cadastrados errados podem gerar cobrança adicional de frete, e vendedor CPF com mais de 450 pedidos em 90 dias paga adicional por item.',
+        'Shopee: comissão por faixa de preço com taxa fixa por item — abaixo de R$ 9,00, 20% mais metade do preço por item; de R$ 9,00 a R$ 79,99, 20% + R$ 4,50; 14% + R$ 16,00 de R$ 80,00 a R$ 99,99; 14% + R$ 20,00 de R$ 100,00 a R$ 199,99; 14% + R$ 26,00 a partir de R$ 200,00. A comissão incide só sobre o produto e já inclui a taxa de transação. Exemplo participando do Programa de Frete Grátis da Shopee: na conta entra a coparticipação estimada no cupom — 25% do desconto, teto de R$ 10,00 por pedido, estimada pelo teto da faixa. O campo Frete continua na conta: informe nele qualquer custo de envio que ficar com você (R$ 0,00 se não tiver). A estimativa da coparticipação é: até R$ 5,00 (cupom até R$ 20,00, item até R$ 79,99), até R$ 7,50 (cupom até R$ 30,00, de R$ 80,00 a R$ 199,99) e até R$ 10,00 (cupom até R$ 40,00, a partir de R$ 200,00). É estimativa da coparticipação, rotulada como estimativa. Peso ou medida cadastrados errados podem gerar cobrança adicional de frete, e vendedor CPF com mais de 450 pedidos em 90 dias paga adicional por item.',
         'Amazon: comissão por categoria, de 10% a 15%, com comissão mínima por item. A mensalidade do plano Profissional é custo fixo do mês e fica fora da margem por unidade; o plano Individual cobra R$ 2,00 por item vendido, que entra como valor em reais. A logística tem três caminhos: eu envio (você define e paga o seu frete), Delivery by Amazon (DBA) e Logística da Amazon (FBA), com tarifas por preço, peso e dimensão — e, no DBA, também pela origem. Amazon Vantagens e Mais Vantagens são camada adicional quando ativos no produto, com tarifa própria; não são obrigatórios para todo anúncio.'] },
       { h: 'Faixa de preço muda a conta', p: [
         'Como comissão, taxa fixa e envio mudam por faixa de preço, a conta se resolve faixa a faixa: calcule com a regra de uma faixa e confira se o preço final caiu mesmo dentro dela. Se caiu fora, refaça com a regra da faixa certa.',
         'Os saltos que mais pegam quem está começando: no Mercado Livre, o custo de envio a partir de R$ 79,00; na Shopee, as viradas de comissão e taxa fixa em R$ 80,00, R$ 100,00 e R$ 200,00; na Amazon, as tarifas de DBA e FBA abaixo e acima de R$ 79,00 e, no DBA, a variação por estado de origem nas faixas mais altas, a partir de R$ 200,00. Um desconto de poucos reais pode mudar a faixa e melhorar ou piorar a margem mais do que o próprio desconto.'] },
       { h: 'O mesmo produto nos três canais', p: [
-        'Premissas iguais nos três: custo de R$ 40,00, embalagem de R$ 2,00, imposto de 6% e margem desejada de 20%. Pacote de 250 g já embalado, com 15 × 10 × 10 cm (peso volumétrico de 0,25 kg) — no Mercado Livre, faixa de até 0,3 kg; na Amazon FBA, os 20 g de embalagem que a Amazon soma levam a 270 g, ainda na faixa de 200 a 300 g (um pacote de 300 g exatos já cairia na faixa seguinte). No Mercado Livre, anúncio Clássico com tarifa de exemplo de 12%, reputação verde ou sem reputação e envio padrão da plataforma, sem Full nem Flex. Na Shopee, sem a logística deles, com coparticipação estimada no cupom de frete de R$ 7,50 (teto da faixa de R$ 80,00 a R$ 199,99) e sem o frete da transportadora, que cada vendedor cota no seu contrato. Na Amazon, categoria Casa com comissão de 12%, Logística da Amazon (FBA), sem Amazon Vantagens nem Mais Vantagens ativos e com a mensalidade do plano fora da conta por unidade. É o mesmo exemplo que abre preenchido na calculadora. É um exemplo com premissas declaradas, não uma tarifa universal: categoria, peso, reputação e logística diferentes mudam o resultado.'],
+        'Premissas iguais nos três: custo de R$ 40,00, embalagem de R$ 2,00, imposto de 6% e margem desejada de 20%. Pacote de 250 g já embalado, com 15 × 10 × 10 cm (peso volumétrico de 0,25 kg) — no Mercado Livre, faixa de até 0,3 kg; na Amazon FBA, os 20 g de embalagem que a Amazon soma levam a 270 g, ainda na faixa de 200 a 300 g (um pacote de 300 g exatos já cairia na faixa seguinte). No Mercado Livre, anúncio Clássico com tarifa de exemplo de 12%, reputação verde ou sem reputação e envio padrão da plataforma, sem Full nem Flex. Na Shopee, participando do Programa de Frete Grátis, com a coparticipação estimada no cupom de R$ 7,50 (teto da faixa de R$ 80,00 a R$ 199,99). Na Amazon, categoria Casa com comissão de 12%, Logística da Amazon (FBA), sem Amazon Vantagens nem Mais Vantagens ativos e com a mensalidade do plano fora da conta por unidade. É o mesmo exemplo que abre preenchido na calculadora. É um exemplo com premissas declaradas, não uma tarifa universal: categoria, peso, reputação e logística diferentes mudam o resultado.'],
         l: [
         'Mercado Livre: preço de R$ 88,63. Memória: custo e embalagem R$ 42,00 + custo de envio R$ 12,95 (faixa de R$ 79,00 a R$ 99,99, até 300 g) + tarifa de venda de 12% (R$ 10,64) + imposto de 6% (R$ 5,32) + sobra de 20% (R$ 17,73).',
-        'Shopee: preço de R$ 115,84, arredondado para cima no centavo. Memória: custo e embalagem R$ 42,00 + taxa fixa R$ 20,00 (faixa de R$ 100,00 a R$ 199,99) + coparticipação estimada no cupom de frete R$ 7,50 + comissão de 14% (R$ 16,22) + imposto de 6% (R$ 6,95) + sobra de 20% (R$ 23,17). Sem a logística da Shopee, o frete da transportadora ainda entra por cima, conforme origem, destino e contrato.',
+        'Shopee: preço de R$ 115,84, arredondado para cima no centavo. Memória: custo e embalagem R$ 42,00 + taxa fixa R$ 20,00 (faixa de R$ 100,00 a R$ 199,99) + coparticipação estimada no cupom de frete R$ 7,50 + comissão de 14% (R$ 16,22) + imposto de 6% (R$ 6,95) + sobra de 20% (R$ 23,17).',
         'Amazon: preço de R$ 85,41, arredondado para cima no centavo. Memória: custo e embalagem R$ 42,00 + tarifa de logística FBA R$ 10,95 (faixa de R$ 79,00 a R$ 99,99, faixa de peso de 200 a 300 g já com os 20 g de embalagem) + comissão de 12% (R$ 10,25) + imposto de 6% (R$ 5,12) + sobra de 20% (R$ 17,09). Parcelas exibidas arredondadas no centavo podem somar 1 centavo a mais ou a menos que o preço.',
         'O preço muda entre canais porque a estrutura de cobrança muda: a Shopee concentra a cobrança na comissão mais taxa fixa, o Mercado Livre divide entre tarifa e custo de envio, e a Amazon entre comissão e tarifa de logística. Comparar canal só pelo percentual de comissão esconde metade da conta.'] },
       { h: 'Desconto, campanha e cupom: quem paga', p: [
-        'Antes de entrar em campanha, identifique quem paga cada desconto. Desconto do vendedor sai da sua margem. Cupom subsidiado pela plataforma não é custo seu — com uma exceção: sem a logística da Shopee, você coparticipa com 25% do desconto do cupom de frete, e essa parte entra na conta. Campanha pode misturar as duas partes no mesmo pedido.',
+        'Antes de entrar em campanha, identifique quem paga cada desconto. Desconto do vendedor sai da sua margem. No Programa de Frete Grátis da Shopee, entra a sua coparticipação estimada no cupom. Campanha pode misturar as duas partes no mesmo pedido.',
         'Preço promocional se testa no caminho inverso antes de aceitar: coloque o preço com desconto na conta e veja quanto sobra. Desconto percentual sobre preço já calculado reduz a margem mais do que parece: num preço de R$ 100,00 com sobra de R$ 20,00, um desconto de 10% leva o preço a R$ 90,00. Se nada mais mudasse, a sobra cairia para R$ 10,00 (margem de cerca de 11%); na conta real, comissão e imposto percentuais também incidem sobre os R$ 90,00 e caem junto, o que amortece parte da queda — por isso o desconto se testa refazendo a conta no preço novo, faixa a faixa, e não subtraindo o desconto da sobra.'] },
       { h: 'Ajustes de quem já vende: a camada avançada', p: [
         'A calculadora deste site é básica de propósito: canal, custo, embalagem, imposto se você já sabe, peso quando o canal precisa e os dois caminhos inversos. Tudo o que depende da sua conta, da sua categoria ou da sua operação fica nesta camada avançada do guia — entra na revisão da conta de quem já vende, não como campo obrigatório de quem está começando.'], 
@@ -1398,7 +1429,7 @@ var BLOG_GUIDES = [
         'Tarifa de venda real da categoria e custo exato do simulador (Mercado Livre): os 12% do Clássico e 17% do Premium da calculadora são exemplos dentro das faixas da categoria (Clássico de 10% a 14%, Premium de 15% a 19%). Na conta real, vale a tarifa da sua categoria, e o custo de envio exato é o do simulador da sua conta, porque ele já enxerga o seu anúncio, o peso considerado e a sua reputação.',
         'Reputação no Mercado Livre: a base inicial da calculadora usa a tabela de quem está começando, sem reputação ou verde. Conta amarela e conta laranja ou vermelha pagam custo de envio maior, em tabelas próprias da plataforma — quanto pior a reputação, mais caro o envio por unidade, principalmente a partir de R$ 79,00.',
         'Peso considerado: comprimento × largura × altura do pacote já embalado, em centímetros, dividido por 6.000 — no Mercado Livre é o peso volumétrico, na Shopee o peso cubado e na Amazon o peso dimensional. Vale o maior entre esse peso e o peso real do pacote. Cadastrar peso ou medida menores que os do pacote gera diferença cobrada depois e derruba a margem que você calculou.',
-        'Shopee além da base: vendedor CPF com mais de 450 pedidos em 90 dias paga adicional de R$ 3,00 por item na taxa fixa. Com a logística da Shopee, o frete do vendedor é R$ 0 e o cupom é subsidiado pela plataforma; sem a logística deles, como na calculadora básica, você arca com o frete da transportadora e coparticipa com 25% do desconto do cupom, teto de R$ 10,00 por pedido — a calculadora estima essa coparticipação pelo teto do cupom da faixa de preço, e o frete real você digita no campo de frete. Cobrança por peso ou medidas divergentes do cadastro e devolução por erro seu também podem virar custo seu.',
+        'Shopee além da base: vendedor CPF com mais de 450 pedidos em 90 dias paga adicional de R$ 3,00 por item na taxa fixa. No Programa de Frete Grátis da Shopee, padrão da calculadora, entra a coparticipação estimada no cupom: 25% do desconto, teto de R$ 10,00 por pedido, estimada pelo teto da faixa. O campo Frete continua na conta: informe nele qualquer custo de envio que ficar com você (R$ 0,00 se não tiver). Cobrança por peso ou medidas divergentes do cadastro e devolução por erro seu também podem virar custo seu.',
         'Amazon além da base: a comissão muda por grupo de categoria — 10% em alimentos/bebidas, pneus/rodas e TV/áudio; 11% em linha branca, celulares, câmera, games e ferramentas; 12% em casa, cozinha, pet, bebês, brinquedos, PC e automotivo; 13% em beleza, eletrônicos portáteis, papelaria e relógios; 14% em roupas, calçados/bolsas, joias e bagagem; 15% em livros/mídia e demais categorias — sempre com comissão mínima de R$ 1,00 por item. A calculadora usa 12% como base resumida. Plano Individual soma R$ 2,00 por item vendido; a mensalidade do Profissional é custo fixo do mês. Amazon Mais Vantagens, quando ativo na oferta, soma 2,5%. No DBA a partir de R$ 200,00, a tarifa também varia pela origem do envio; no FBA, a Amazon soma 20 g de embalagem ao peso, e armazenagem, coleta e remoção são custos à parte, fora da tarifa por unidade.',
         'Antecipação, devolução e desconto do vendedor: são percentuais sobre o preço, como a comissão e o imposto. Antecipação é o custo de receber antes do prazo; provisão de devolução é o percentual que você reserva para devoluções e reembolsos do seu histórico; desconto ou cupom financiado por você sai da sua margem e entra na fórmula como percentual. Só entram se existirem na sua operação.',
         'Nota de entrada e outros custos por unidade: são valores em reais por unidade, como custo e embalagem. O custo da nota de entrada é o frete e os encargos da compra rateados entre as unidades; outros custos por unidade agrupam o que só a sua operação tem. Quem já embutiu tudo isso no custo do produto não soma de novo.',
@@ -1423,7 +1454,7 @@ var BLOG_GUIDES = [
       'Esquecer a taxa fixa por item ou o custo de envio na fórmula.',
       'Usar a comissão de outra categoria ou de outro canal.',
       'Copiar o preço do concorrente sem fazer a própria conta.',
-      'Somar o cupom inteiro como custo seu, ou esquecer a coparticipação de 25% sem a logística da Shopee.',
+      'Somar o cupom inteiro como custo seu ou esquecer a coparticipação estimada.',
       'Tratar anúncio Premium como se fosse custo de frete: Premium muda a tarifa, não o envio.',
       'Ignorar o peso volumétrico e cadastrar peso ou medida menores que os do pacote.',
       'Arredondar o preço para baixo e cair abaixo do preço mínimo.',
@@ -1628,7 +1659,7 @@ var BLOG_GUIDES = [
   {
     id: 'shopee-frete-logistica', platform: 'Shopee', theme: 'Frete e logística',
     title: 'Frete e logística na Shopee',
-    summary: 'Os dois modelos de frete: com a logística da Shopee (frete do vendedor R$ 0) e sem ela (coparticipação no cupom), peso cubado e cobrança adicional.',
+    summary: 'O Programa de Frete Grátis e a coparticipação estimada no cupom, peso cubado e cobrança adicional.',
     minutes: 7, checked: BLOG_CHECKED, next: 'calculadora',
     sources: [
       { label: 'Shopee — frete e logística padrão (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/23431' },
@@ -1636,21 +1667,21 @@ var BLOG_GUIDES = [
       { label: 'Shopee — cobrança adicional de frete (Centro de Educação do Vendedor)', url: 'https://seller.shopee.com.br/edu/article/4478' }
     ],
     sections: [
-      { h: 'Quando isso importa', p: ['Na Shopee há dois modelos de frete, e a conta de preço muda conforme o modelo. Com a logística da Shopee, o frete é calculado pelo peso e pelas medidas do pacote e pelo destino, pago pelo comprador e subsidiado por cupom da plataforma: o frete do vendedor é R$ 0. Sem a logística deles, na logística do vendedor, você arca com o frete da transportadora e ainda coparticipa do cupom. A calculadora básica deste site usa o segundo modelo, sem a logística da Shopee.'] },
-      { h: 'Cupom de frete e coparticipação', p: ['O cupom de frete tem teto conforme o preço do item: até R$ 20,00 para itens até R$ 79,99, até R$ 30,00 de R$ 80,00 a R$ 199,99 e até R$ 40,00 a partir de R$ 200,00. Com a logística da Shopee, o cupom é pago pela plataforma e não é custo do vendedor; se o frete passar do teto, a diferença aparece para o comprador. Sem a logística deles, o vendedor coparticipa com 25% do desconto do cupom, com teto de R$ 10,00 por pedido: pela estimativa do teto, até R$ 5,00, R$ 7,50 ou R$ 10,00 conforme a faixa de preço acima. Essa coparticipação é custo seu e entra na conta de preço, junto com o frete da transportadora, que depende de origem, destino e contrato — por isso a calculadora a rotula como estimativa, não como frete total cotado.'] },
+      { h: 'Quando isso importa', p: ['Exemplo participando do Programa de Frete Grátis da Shopee: na conta entra a coparticipação estimada no cupom. É o padrão da calculadora. O campo Frete continua na conta: informe nele qualquer custo de envio que ficar com você (R$ 0,00 se não tiver).'] },
+      { h: 'Cupom de frete e coparticipação', p: ['O cupom de frete tem teto conforme o preço do item: até R$ 20,00 para itens até R$ 79,99, até R$ 30,00 de R$ 80,00 a R$ 199,99 e até R$ 40,00 a partir de R$ 200,00. No Programa de Frete Grátis, o vendedor coparticipa com 25% do desconto do cupom, com teto de R$ 10,00 por pedido: pela estimativa do teto, até R$ 5,00, R$ 7,50 ou R$ 10,00 conforme a faixa de preço acima. É essa coparticipação estimada que entra na conta.'] },
       { h: 'Peso bruto, peso cubado e dimensões', p: ['O frete considera o peso do pacote e o espaço que ele ocupa. Pacote leve e volumoso pode ser calculado pelo peso cubado, que vem das dimensões. Cadastre peso e medidas do pacote já embalado, com a embalagem real: cadastro menor que o real gera cobrança adicional de frete descontada depois, e cadastro maior encarece o frete mostrado ao comprador e derruba a conversão.'] },
       { h: 'Cobrança adicional', p: ['Quando o peso ou a medida conferidos no transporte são maiores que os cadastrados, a diferença de frete pode ser cobrada do vendedor. É um custo que não aparece na conta inicial e corrói a margem de produto volumoso. A prevenção é simples: pesar e medir o pacote pronto e revisar o cadastro quando a embalagem mudar.'] },
-      { h: 'Logística do vendedor e Full', p: ['Na logística do vendedor, sem a logística da Shopee, o custo de envio é seu: frete da transportadora mais a coparticipação no cupom, os dois como valor em reais na conta de preço. É esse o modelo da calculadora básica: campo de frete editável para o custo que fica com você e, marcando “Não sei”, dimensões e peso liberam a estimativa da coparticipação. O Full Shopee, com estoque na plataforma, é outra modalidade, conforme elegibilidade: só migre depois de refazer a conta com os custos dele.'] }
+      { h: 'Logística do vendedor e Full', p: ['Na calculadora, participando do Programa de Frete Grátis, a coparticipação estimada no cupom entra em linha própria — e o campo Frete permanece: se você paga transportadora ou outro custo de envio, informe ali que ele soma na conta. O Full Shopee, com estoque na plataforma, é outra modalidade, conforme elegibilidade: só migre depois de refazer a conta com os custos dele.'] }
     ],
     checklist: [
       'Peso e dimensões do pacote já embalado cadastrados.',
-      'Modelo de frete definido: com a logística da Shopee, R$ 0; sem ela, frete da transportadora mais coparticipação no cupom.',
-      'Coparticipação no cupom dentro da conta quando você está sem a logística da Shopee.',
+      'Programa de Frete Grátis: entra a coparticipação estimada no cupom.',
+      'Coparticipação estimada no cupom dentro da conta no Programa de Frete Grátis.',
       'Produto volumoso conferido pelo peso cubado.',
       'Cadastro revisado quando a embalagem muda.'
     ],
     errors: [
-      'Somar o cupom de frete inteiro como custo seu, ou esquecer a coparticipação sem a logística da Shopee.',
+      'Somar o cupom de frete inteiro como custo seu ou esquecer a coparticipação estimada.',
       'Cadastrar peso do produto sem a embalagem.',
       'Ignorar o peso cubado em produto leve e grande.',
       'Assumir logística própria sem colocar o frete na conta de preço.'
@@ -1698,9 +1729,9 @@ var BLOG_GUIDES = [
         'Desconto direto no preço e promoção da loja: financiado por você. Entra na conta como preço menor, testado no caminho inverso.',
         'Cupom da loja, criado por você na Central de Marketing: financiado por você, com valor, prazo e limite de uso definidos por você.',
         'Campanha oficial da Shopee: você indica produtos com desconto e estoque reservado; a plataforma dá exposição e pode distribuir cupons próprios. O desconto do produto indicado é seu, salvo condição expressa da campanha.',
-        'Cupom de frete do Programa de Frete Grátis: subsidiado pela Shopee, com teto por faixa de preço. Não é custo seu e não entra na conta.'] },
+        'Cupom de frete do Programa de Frete Grátis: entra a sua coparticipação estimada — 25% do desconto, teto de R$ 10,00 por pedido.'] },
       { h: 'Como decidir participar', p: ['Teste o preço final com todos os descontos seus somados e veja quanto sobra. Confira se o desconto muda a faixa de comissão, se o estoque reservado existe de verdade e se a operação aguenta o volume no prazo de envio. Campanha com produto sem estoque vira cancelamento e penalidade.'],
-        ex: 'Produto de R$ 100,00 com sobra de R$ 20,00. Desconto de campanha de 10% leva o preço a R$ 90,00 e a sobra a cerca de R$ 10,00, antes de cupom da loja. Se ainda houver cupom seu de R$ 5,00, a sobra cai para perto de R$ 5,00. Do cupom de frete da Shopee, sem a logística deles, sai do seu bolso só a coparticipação de 25% do desconto, com teto de R$ 10,00 por pedido.' }
+        ex: 'Produto de R$ 100,00 com sobra de R$ 20,00. Desconto de campanha de 10% leva o preço a R$ 90,00 e a sobra a cerca de R$ 10,00, antes de cupom da loja. Se ainda houver cupom seu de R$ 5,00, a sobra cai para perto de R$ 5,00. Do cupom de frete do Programa de Frete Grátis, sai do seu bolso só a coparticipação estimada, de 25% do desconto, com teto de R$ 10,00 por pedido.' }
     ],
     checklist: [
       'Cada desconto identificado: seu ou da plataforma.',
@@ -1952,7 +1983,7 @@ var BLOG_GUIDES = [
     ],
     sections: [
       { h: 'Não existe canal melhor para todo produto', p: ['Cada plataforma cobra de um jeito, entrega de um jeito e organiza o catálogo de um jeito. A escolha certa depende do preço do produto, do peso, da categoria e da estrutura que você tem hoje. Comparar só o percentual de comissão leva à escolha errada.'] },
-      { h: 'Cobrança', p: ['No Mercado Livre, tarifa de venda por tipo de anúncio e categoria, mais custo de envio por preço, peso e reputação. Na Shopee, comissão por faixa de preço com taxa fixa por item, e frete conforme o modelo: R$ 0 com a logística da Shopee, ou frete da transportadora mais coparticipação no cupom sem ela. Na Amazon, comissão por categoria, plano de venda e tarifa de logística conforme a modalidade. Produto barato sofre mais com taxa fixa; produto pesado sofre mais com custo de envio.'] },
+      { h: 'Cobrança', p: ['No Mercado Livre, tarifa de venda por tipo de anúncio e categoria, mais custo de envio por preço, peso e reputação. Na Shopee, comissão por faixa de preço com taxa fixa por item e, no Programa de Frete Grátis, a coparticipação estimada no cupom. Na Amazon, comissão por categoria, plano de venda e tarifa de logística conforme a modalidade. Produto barato sofre mais com taxa fixa; produto pesado sofre mais com custo de envio.'] },
       { h: 'Logística e catálogo', p: ['Mercado Livre e Shopee trabalham com o seu anúncio e a sua loja em evidência. Na Amazon, a página do produto é compartilhada entre vendedores pelo ASIN, e a disputa é pela Oferta em Destaque. Na logística, os três têm caminho de começar despachando você mesmo e caminho de delegar a entrega — Full, logística da Shopee, DBA e FBA — cada um com custo e exigência próprios.'] },
       { h: 'Operação', p: ['Os três acompanham desempenho e punem atraso, cancelamento e reclamação, cada um com sua régua: termômetro de reputação no Mercado Livre, pontos de penalidade na Shopee e Saúde da Conta na Amazon. Quem está começando ganha mais dominando um canal com rotina completa do que abrindo três contas sem controle de estoque e prazo.'] },
       { h: 'Como decidir na prática', p: ['Pegue o produto principal, faça a conta de preço nos três canais com as premissas reais dele e compare preço final, sobra e exigência operacional. Comece pelo canal em que a conta fecha com a estrutura que você tem, valide a rotina e só depois abra o segundo canal com o estoque sincronizado.'] }
