@@ -125,7 +125,6 @@ footer a{color:var(--ink)}
 .seq-field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px;line-height:1.3}
 .seq-field .inp{background:var(--bg)}
 .seq-field .inp input{font-size:1.18rem;padding:10px 6px}
-.seq-hint{color:var(--muted);font-size:.85rem;margin:-6px 0 0}
 .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .presets span{color:var(--muted);font-size:.85rem;font-weight:600}
 .presets .chip{background:var(--bg)}
@@ -135,6 +134,18 @@ footer a{color:var(--ink)}
 .field{min-width:0}
 .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
 .field .hint{color:var(--muted);font-size:.8rem;margin-top:4px}
+/* lembrete escondido do bloco: discreto e menor, aparece ao passar
+   o mouse, tocar ou focar; texto enxuto de contexto */
+.has-tip{position:relative}
+.tip{position:absolute;left:0;top:calc(100% + 6px);width:max-content;max-width:min(270px,80vw);white-space:normal;line-height:1.4;text-align:left;font-size:.75rem;font-weight:500;letter-spacing:normal;text-transform:none;color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:10px;padding:7px 10px;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease;z-index:20}
+.tip-right{left:auto;right:0}
+.tip-up{top:auto;bottom:calc(100% + 6px)}
+.has-tip:hover>.tip,.has-tip:focus-within>.tip,.has-tip:focus>.tip,.has-tip.tip-open>.tip{opacity:1;visibility:visible}
+.r-box .tip{display:block;color:var(--bg);font-size:.75rem;font-weight:500;letter-spacing:normal;text-transform:none;margin-top:0}
+.fees-box h3.has-tip{cursor:default}
+.fees-box h3.has-tip:focus{outline:1px solid var(--signal);outline-offset:3px;border-radius:6px}
+.r-box.has-tip:focus{outline:1px solid var(--signal);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
 .inp{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}
 .inp span{color:var(--muted);font-weight:600;font-size:.9rem}
 .inp input{flex:1 1 0;width:100%;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:1.05rem;padding:11px 8px;outline:none;text-align:right}
@@ -165,6 +176,7 @@ footer a{color:var(--ink)}
 .r-box b{display:block;font-size:clamp(1rem,2.4vw,1.3rem);white-space:nowrap;font-weight:800;letter-spacing:-.02em;color:var(--signal);margin-top:2px}
 .r-box.wide{grid-column:1/-1}
 .r-box.wide b{color:#fff}
+.r-box.ideal{border-color:var(--signal);background:rgba(245,196,0,.08)}
 .result .cta-row{margin-top:auto;padding-top:22px}
 .src{color:var(--muted);font-size:.85rem;margin:0}
 .compare-wrap{margin-top:26px}
@@ -351,33 +363,30 @@ html[data-theme="light"] .field-error{color:#b3261e}
           </div>
 
           <div class="fees-box" aria-label="Taxas do canal">
-            <h3>Taxas do canal <span class="lock">travadas</span></h3>
+            <h3 class="has-tip tip-click" tabindex="0" aria-describedby="feesTip">Taxas do canal <span class="lock">travadas</span><span class="tip" id="feesTip" role="tooltip">Tarifa muda por categoria e tipo de anúncio; o envio, por peso e faixa de preço.</span></h3>
             <div class="fee-rows" id="feesRows"></div>
             <div id="mlFields">
               <div class="mode-row" role="group" aria-label="Tipo de anúncio no Mercado Livre">
-                <button class="mode on" data-mltipo="classico" aria-pressed="true">Anúncio Clássico</button>
-                <button class="mode" data-mltipo="premium" aria-pressed="false">Anúncio Premium</button>
+                <button class="mode has-tip" data-mltipo="classico" aria-pressed="true" aria-describedby="tipClassico">Anúncio Clássico<span class="tip" id="tipClassico" role="tooltip">Tarifa de exemplo de 12%. A tarifa real muda por categoria.</span></button>
+                <button class="mode has-tip" data-mltipo="premium" aria-pressed="false" aria-describedby="tipPremium">Anúncio Premium<span class="tip tip-right" id="tipPremium" role="tooltip">Tarifa de exemplo de 17%. A tarifa real muda por categoria.</span></button>
               </div>
-              <p class="hint" style="color:var(--muted);font-size:.82rem;margin:8px 0 0">Tarifa de exemplo da categoria (Clássico 12% · Premium 17%). A tarifa real muda por categoria — confira na sua conta; o detalhe está no Blog.</p>
             </div>
             <div id="outroFields" style="display:none">
               <div class="fields">
                 <div class="field"><label for="fOutroPct">Comissão do canal</label><div class="inp"><input id="fOutroPct" inputmode="decimal" value="15"><span>%</span></div></div>
                 <div class="field"><label for="fOutroFixa">Taxa fixa por item</label><div class="inp"><span>R$</span><input id="fOutroFixa" inputmode="decimal" value="5,00"></div></div>
               </div>
-              <p class="hint" style="color:var(--muted);font-size:.82rem;margin:8px 0 0">Canal manual: você informa comissão, taxa fixa e frete.</p>
             </div>
             <p class="src" id="chanNote"></p>
           </div>
 
           <div class="seq" aria-label="Custo, margem e preço">
-            <div class="seq-field"><label for="fCusto">Custo do produto</label><div class="inp"><span>R$</span><input id="fCusto" inputmode="decimal" value="40,00"></div></div>
+            <div class="seq-field has-tip"><label for="fCusto">Custo</label><span class="tip" id="tipCusto" role="tooltip">Custo de aquisição por unidade, sem embalagem e frete.</span><div class="inp"><span>R$</span><input id="fCusto" inputmode="decimal" value="40,00" aria-describedby="tipCusto"></div></div>
             <span class="seq-arrow" aria-hidden="true">→</span>
-            <div class="seq-field"><label for="fMargem">Margem (lucro)</label><div class="inp"><input id="fMargem" inputmode="decimal" value="0"><span>%</span></div></div>
+            <div class="seq-field has-tip"><label for="fMargem">Margem</label><span class="tip" id="tipMargem" role="tooltip">Margem sobre o preço de venda. Mexeu na margem, o preço acompanha.</span><div class="inp"><input id="fMargem" inputmode="decimal" value="0" aria-describedby="tipMargem"><span>%</span></div></div>
             <span class="seq-arrow" aria-hidden="true">→</span>
-            <div class="seq-field"><label for="fPreco">Preço de venda</label><div class="inp"><span>R$</span><input id="fPreco" inputmode="decimal" value=""></div></div>
+            <div class="seq-field has-tip"><label for="fPreco">Preço de venda</label><span class="tip tip-right" id="tipPreco" role="tooltip">Preço testado por unidade. Mexeu no preço, a margem acompanha.</span><div class="inp"><span>R$</span><input id="fPreco" inputmode="decimal" value="" aria-describedby="tipPreco"></div></div>
           </div>
-          <p class="seq-hint">Custo, margem e preço em sequência: mexeu na margem, o preço acompanha; mexeu no preço, a margem acompanha. Margem zero é o preço mínimo.</p>
           <div class="presets" role="group" aria-label="Margens rápidas">
             <span>Margem rápida:</span>
             <button class="chip" data-preset="0">0% · mínimo</button>
@@ -387,9 +396,9 @@ html[data-theme="light"] .field-error{color:#b3261e}
           </div>
 
           <div class="costs">
-            <div class="field"><label for="fEmb">Embalagem</label><div class="inp"><span>R$</span><input id="fEmb" inputmode="decimal" value="2,00"></div></div>
-            <div class="field"><label for="fImposto">Imposto sobre a venda</label><div class="inp"><input id="fImposto" inputmode="decimal" value="6"><span>%</span></div><p class="hint">Sua alíquota efetiva, conforme o seu regime.</p></div>
-            <div class="field" id="boxFrete"><label for="fFrete" id="freteLabel">Frete que fica com você</label><div class="inp"><span>R$</span><input id="fFrete" inputmode="decimal" value="12,95"></div><p class="hint" id="freteHint"></p></div>
+            <div class="field has-tip"><label for="fEmb">Embalagem</label><span class="tip" id="tipEmb" role="tooltip">Custo da embalagem por unidade enviada.</span><div class="inp"><span>R$</span><input id="fEmb" inputmode="decimal" value="2,00" aria-describedby="tipEmb"></div></div>
+            <div class="field has-tip"><label for="fImposto">Imposto</label><span class="tip tip-right" id="tipImposto" role="tooltip">Ajuste para a sua alíquota efetiva.</span><div class="inp"><input id="fImposto" inputmode="decimal" value="6" aria-label="Imposto sobre a venda" aria-describedby="tipImposto"><span>%</span></div></div>
+            <div class="field has-tip" id="boxFrete"><label for="fFrete" id="freteLabel">Frete</label><span class="tip tip-right" id="freteTip" role="tooltip">Custo de envio assumido pelo vendedor, por unidade. Varia por peso e faixa de preço.</span><div class="inp"><span>R$</span><input id="fFrete" inputmode="decimal" value="12,95" aria-label="Frete: custo de envio assumido pelo vendedor, por unidade" aria-describedby="freteTip"></div></div>
           </div>
 
           <label class="check-line" id="naoSeiLine"><input type="checkbox" id="fNaoSei"><span><b>Não sei o frete.</b> <span id="naoSeiText">Informe as medidas e o peso do produto embalado que a estimativa entra na conta.</span></span></label>
@@ -413,14 +422,14 @@ html[data-theme="light"] .field-error{color:#b3261e}
           <div class="memoria" id="rMemoria"></div>
           <div class="alert" id="rAlert" style="display:none"></div>
           <div class="r-boxes">
-            <div class="r-box"><span>Lucro por venda</span><b id="rSobraBox">—</b></div>
-            <div class="r-box"><span>Margem de contribuição</span><b id="rMargemBox">—</b></div>
-            <div class="r-box wide"><span>Preço mínimo (lucro zero)</span><b id="rMinimoBox">—</b></div>
+            <div class="r-box has-tip tip-click" tabindex="0" aria-describedby="tipMinimo"><span>Preço mínimo (lucro zero)</span><b id="rMinimoBox">—</b><span class="tip tip-up" id="tipMinimo" role="tooltip">Cobre custo, embalagem, taxas, imposto e frete. Lucro zero.</span></div>
+            <div class="r-box ideal has-tip tip-click" tabindex="0" aria-describedby="tipIdeal"><span id="rIdealLabel">Preço ideal · margem de 10%</span><b id="rIdealBox">—</b><span class="tip tip-up tip-right" id="tipIdeal" role="tooltip">Nasce com margem de 10% e acompanha a margem escolhida acima disso.</span></div>
+            <div class="r-box wide has-tip tip-click" tabindex="0" aria-describedby="tipLucro"><span>Lucro por venda</span><b id="rSobraBox">—</b><span class="tip tip-up" id="tipLucro" role="tooltip">Margem de contribuição por venda, antes das despesas fixas.</span></div>
           </div>
           <div class="cta-row">
             <a class="btn" href="#/diagnostico">Quer essa conta para o catálogo todo?</a>
           </div>
-          <p class="r-sub" style="font-size:.88rem;margin:10px 0 0">O diagnóstico faz essa conta produto a produto e entrega o plano de 30 dias. O lucro é a margem de contribuição, antes das despesas fixas.</p>
+          <p class="r-sub" style="font-size:.88rem;margin:10px 0 0">O diagnóstico faz essa conta produto a produto e entrega o plano de 30 dias.</p>
         </div>
       </div>
     </div>
@@ -772,16 +781,23 @@ document.addEventListener("click",function(e){
 var chan="ml",mlTipo="classico",lastEdited="margem";
 var fretePorCanal={ml:"12,95",shopee:"7,50",amazon:"10,95",outro:"10,00"};
 var CHAN_NOTE={
-  ml:"Mercado Livre: tarifa de exemplo por tipo de anúncio + custo de envio. Sem reputação ou reputação verde, envio padrão da plataforma.",
-  shopee:"Shopee sem a logística deles: comissão e taxa fixa por faixa de preço. No frete, você arca com a transportadora e coparticipa do cupom — marcando “Não sei”, entra a estimativa da coparticipação.",
-  amazon:"Amazon: comissão de exemplo de 12% (categoria Casa; muda por categoria) + tarifa de logística FBA por peso e preço.",
-  outro:"Outro canal: comissão, taxa fixa e frete informados por você."
+  ml:"Sem reputação ou reputação verde, envio padrão da plataforma.",
+  shopee:"Sem a logística deles: no frete, você arca com a transportadora e coparticipa do cupom.",
+  amazon:"Comissão de exemplo de 12% (categoria Casa) + tarifa de logística FBA.",
+  outro:""
 };
-var FRETE_HINT={
-  ml:"Custo de envio que fica com você, por unidade.",
-  shopee:"Frete da transportadora que fica com você, por pedido. A coparticipação do cupom entra pelo “Não sei”.",
-  amazon:"Tarifa de logística que fica com você, por unidade.",
-  outro:"Frete que fica com você, por unidade."
+/* lembretes escondidos por canal, sem transportar regra entre canais */
+var FEES_TIP={
+  ml:"Tarifa muda por categoria e tipo de anúncio; o envio, por peso e faixa de preço.",
+  shopee:"Comissão e taxa fixa mudam por faixa de preço.",
+  amazon:"Comissão muda por categoria; a logística FBA, por peso e preço.",
+  outro:"Comissão, taxa fixa e frete informados por você."
+};
+var FRETE_TIP={
+  ml:"Custo de envio assumido pelo vendedor, por unidade. Varia por peso e faixa de preço.",
+  shopee:"Frete da transportadora assumido por você, por pedido. A coparticipação do cupom entra pelo “Não sei o frete”.",
+  amazon:"Tarifa de logística assumida por você, por unidade. No FBA, varia por peso e preço.",
+  outro:"Custo de envio assumido pelo vendedor, por unidade."
 };
 /* ML: custo de envio, reputação verde/sem reputação; linhas=peso, colunas=faixa de preço */
 var ML_PESO_LIM=[0.3,0.5,1,1.5,2,3,4,5,6,7,8,9,10,11,13,15,17,20,25,30,40,50,60,70,80,90,100,125,150,Infinity];
@@ -915,10 +931,16 @@ function renderCompare(v,margemAtual){
     return"<div class='compare-card'><span>"+names[ch]+"</span><b>"+(p?brl(p):"—")+"</b><span>"+lab+"</span></div>";
   }).join("");
 }
-function setBoxes(preco,sob,margemAtual,minimo){
+function setBoxes(preco,sob,margemAtual,minimo,ideal,idealMargem){
   $("rSobraBox").textContent=preco>0?brl(sob):"—";
-  $("rMargemBox").textContent=preco>0?pct(margemAtual):"—";
   $("rMinimoBox").textContent=minimo?brl(minimo):"—";
+  $("rIdealLabel").textContent="Preço ideal · margem de "+pct(idealMargem);
+  $("rIdealBox").textContent=ideal?brl(ideal):"—";
+}
+/* preço ideal: nasce em 10% e acompanha a margem escolhida acima disso */
+function precoIdeal(v,margemAtual){
+  var m=Math.max(10,margemAtual||0);
+  return{margem:m,preco:solve(chan,v,m)};
 }
 function updateBar(preco,sob,margemAtual){
   $("barPreco").textContent=preco>0?brl(preco):"—";
@@ -940,13 +962,15 @@ function calc(){
     if(comPct+v.imposto+margemAtual>=100){
       err.textContent="A soma de comissão, imposto e margem passa de 100%: não existe preço que feche essa conta. Reduza a margem ou revise o imposto.";
       err.style.display="block";$("rBig").textContent="—";$("rSub").textContent="";$("rMemoria").innerHTML="";
-      renderFees(0,v);renderCompare(v,margemAtual);updateBar(0,0,0);setBoxes(0,0,0,solve(chan,v,0));syncPresets(margemAtual);return;
+      var idl1=precoIdeal(v,margemAtual);
+      renderFees(0,v);renderCompare(v,margemAtual);updateBar(0,0,0);setBoxes(0,0,0,solve(chan,v,0),idl1.preco,idl1.margem);syncPresets(margemAtual);return;
     }
     preco=solve(chan,v,margemAtual);
     if(preco===null){
       err.textContent="Não encontrei preço que feche essa margem com esses valores. Revise custo, frete e margem.";
       err.style.display="block";$("rBig").textContent="—";$("rSub").textContent="";$("rMemoria").innerHTML="";
-      renderFees(0,v);renderCompare(v,margemAtual);updateBar(0,0,0);setBoxes(0,0,0,solve(chan,v,0));syncPresets(margemAtual);return;
+      var idl2=precoIdeal(v,margemAtual);
+      renderFees(0,v);renderCompare(v,margemAtual);updateBar(0,0,0);setBoxes(0,0,0,solve(chan,v,0),idl2.preco,idl2.margem);syncPresets(margemAtual);return;
     }
     sob=sobra(chan,preco,v);
     if(document.activeElement!==$("fPreco"))$("fPreco").value=fmtInput(preco);
@@ -969,7 +993,8 @@ function calc(){
     var f=fees(chan,preco,v);
     var rows=[
       ["Preço de venda",brl(preco)],
-      ["Custo + embalagem","− "+brl(v.custo+v.emb)],
+      ["Custo","− "+brl(v.custo)],
+      ["Embalagem","− "+brl(v.emb)],
       ["Comissão ("+pct(f.pct)+")","− "+brl(f.comissao)]
     ];
     if(f.fixa>0)rows.push(["Taxa fixa por item","− "+brl(f.fixa)]);
@@ -983,7 +1008,8 @@ function calc(){
   }else{
     $("rMemoria").innerHTML="";
   }
-  setBoxes(preco,sob,margemAtual,minimo);
+  var ideal=precoIdeal(v,margemAtual);
+  setBoxes(preco,sob,margemAtual,minimo,ideal.preco,ideal.margem);
   renderFees(preco,v);
   renderCompare(v,margemAtual);
   updateBar(preco,sob,margemAtual);
@@ -991,7 +1017,8 @@ function calc(){
 }
 function syncCalcUI(){
   $("chanNote").textContent=CHAN_NOTE[chan];
-  $("freteHint").textContent=FRETE_HINT[chan];
+  $("feesTip").textContent=FEES_TIP[chan];
+  $("freteTip").textContent=FRETE_TIP[chan];
   $("mlFields").style.display=chan==="ml"?"block":"none";
   $("outroFields").style.display=chan==="outro"?"block":"none";
   $("naoSeiLine").style.display=chan==="outro"?"none":"flex";
@@ -1040,6 +1067,15 @@ $("fPreco").addEventListener("input",function(){lastEdited="preco";calc()});
   $(id).addEventListener("input",calc);
 });
 $("fNaoSei").addEventListener("change",function(){syncCalcUI();calc()});
+/* toque nos blocos sem campo abre/fecha o lembrete escondido */
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest(".tip-click"):null;
+  document.querySelectorAll(".tip-click.tip-open").forEach(function(x){if(x!==t)x.classList.remove("tip-open")});
+  if(t)t.classList.toggle("tip-open");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")document.querySelectorAll(".tip-open").forEach(function(x){x.classList.remove("tip-open")});
+});
 syncCalcUI();calc();
 
 /* ---------- diagnóstico ---------- */
