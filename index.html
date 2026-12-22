@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="MR Consultoria de Marketplaces — descubra quanto sobra em cada venda no Mercado Livre, na Shopee e na Amazon. Calculadora gratuita, diagnóstico e acompanhamento direto com Mauricio Rodrigues.">
+<meta name="description" content="Descubra quanto sobra em cada venda no Mercado Livre, Shopee e Amazon. Calculadora grátis com tarifas de 2026 e diagnóstico com Mauricio Rodrigues.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111111'/%3E%3Ctext x='29' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EMR%3C/text%3E%3Ccircle cx='52' cy='38' r='4' fill='%23F5C400'/%3E%3C/svg%3E">
 <title>MR Consultoria de Marketplaces — Saiba quanto sobra em cada venda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +31,7 @@ nav.main a:hover{color:var(--ink)}
 nav.main a.on{background:var(--signal);color:#111111}
 .theme-btn,.menu-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;font-size:.85rem}
 .menu-btn{display:none}
+@media(max-width:1180px){nav.main a{padding:7px 7px;font-size:.86rem}.head-in{gap:10px}}
 @media(max-width:900px){
   /* Abas sempre visíveis no celular: sem depender do botão Menu */
   header{position:static}
@@ -244,6 +245,43 @@ html[data-theme="light"] .field-error{color:#b3261e}
 .article p,.article li{color:var(--muted);font-size:1.03rem}
 .article .ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink)}
 
+/* resultados: problema → prova → método → serviço */
+#view-resultados section{padding:44px 0 56px}
+#view-resultados h2{max-width:22ch}
+.res-case{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:clamp(22px,3.4vw,36px);margin-top:22px}
+.res-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.res-num{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--signal)}
+html[data-theme="light"] .res-num{color:#111111;background:var(--signal);padding:2px 10px;border-radius:8px}
+.res-head h3{font-size:clamp(1.3rem,2.6vw,1.8rem);margin:0 0 2px}
+.res-meta{color:var(--muted);font-weight:600;font-size:.92rem;margin:0}
+.res-problema{max-width:68ch;color:var(--muted);font-size:1.04rem;margin:18px 0 0}
+.res-problema b{color:var(--ink)}
+.res-depois{margin:22px 0 0;font-size:1rem}
+.res-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.res-kpi{padding:18px 18px 18px 0;min-width:0}
+.res-kpi+.res-kpi{border-left:1px solid var(--line);padding-left:18px}
+.res-kpi b{display:block;font-size:clamp(1.45rem,3vw,2.05rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--signal)}
+html[data-theme="light"] .res-kpi b{color:#111111}
+.res-kpi span{display:block;color:var(--muted);font-size:.9rem;margin-top:5px}
+.res-kpi small{display:block;color:var(--muted);font-size:.84rem;margin-top:3px}
+.res-bar{height:6px;border-radius:99px;background:var(--surface2);margin-top:12px;overflow:hidden}
+.res-bar i{display:block;height:100%;background:var(--signal);border-radius:99px}
+.res-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.res-cols h4{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.res-metodo{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+.res-metodo li{padding:5px 0 5px 26px;position:relative;color:var(--muted)}
+.res-metodo li::before{content:"✓";position:absolute;left:2px;color:var(--signal);font-weight:800}
+html[data-theme="light"] .res-metodo li::before{color:#8a6d00}
+.res-servico{background:#111111;color:#fff;border:1px solid #333331;border-radius:12px;padding:18px 20px}
+.res-servico small{display:block;color:#c6c6c0;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.res-servico b{display:block;color:var(--signal);font-size:1.18rem;letter-spacing:-.015em;margin-top:4px}
+.res-servico p{color:#c6c6c0;margin:6px 0 0;font-size:.93rem}
+.res-fecho{margin-top:34px;border:1px solid var(--signal);border-radius:16px;background:var(--surface);padding:clamp(24px,3.4vw,38px);text-align:left}
+.res-fecho h3{font-size:clamp(1.3rem,2.6vw,1.8rem);margin:0 0 8px;max-width:30ch}
+.res-fecho p{color:var(--muted);margin:0;max-width:62ch}
+@media(max-width:900px){.res-kpis{grid-template-columns:1fr 1fr}.res-kpi:nth-child(3){border-left:0;padding-left:0}.res-kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){.res-cols{grid-template-columns:1fr}.res-metodo{grid-template-columns:1fr}}
+@media(max-width:460px){.res-kpis{grid-template-columns:1fr}.res-kpi{padding:14px 0}.res-kpi+.res-kpi{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
 .wa-float{position:fixed;z-index:60;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--signal);color:#111111;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 @media(max-width:700px){.wa-float{display:none}}
 </style>
@@ -259,6 +297,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
     <nav class="main" id="mainNav" aria-label="Navegação principal">
       <a href="#/inicio" data-route="inicio">Início</a>
       <a href="#/calculadora" data-route="calculadora">Calculadora</a>
+      <a href="#/resultados" data-route="resultados">Resultados</a>
       <a href="#/diagnostico" data-route="diagnostico">Diagnóstico</a>
       <a href="#/servicos" data-route="servicos">Serviços</a>
       <a href="#/precos" data-route="precos">Preços</a>
@@ -274,8 +313,8 @@ html[data-theme="light"] .field-error{color:#b3261e}
 <div class="view" id="view-inicio">
   <section class="hero"><div class="wrap">
     <p class="eyebrow">Mercado Livre · Shopee · Amazon</p>
-    <h1>Descubra <span class="hl">quanto sobra</span> em cada venda — e organize a operação para crescer com margem.</h1>
-    <p class="lead">Calculadora gratuita com as tarifas vigentes, diagnóstico por produto e acompanhamento direto com quem analisa e executa. Você passa a saber quanto sobra em cada venda — e a vender só onde a conta fecha.</p>
+    <h1>Você sabe <span class="hl">quanto sobra</span> em cada venda?</h1>
+    <p class="lead">Comissão, taxa fixa, frete, imposto e Ads reduzem a sobra de cada venda. A calculadora gratuita mostra o preço mínimo, o preço ideal e o lucro por venda com as tarifas de 2026. O diagnóstico faz a mesma conta produto a produto, inclusive Ads, com quem analisa e executa.</p>
     <div class="trust">
       <span><b>✓</b> Preços públicos</span>
       <span><b>✓</b> Atendimento direto com Mauricio</span>
@@ -284,8 +323,8 @@ html[data-theme="light"] .field-error{color:#b3261e}
   </div></section>
 
   <section style="padding-top:10px"><div class="wrap">
-    <h2>O preço virou escada — e o degrau come a margem</h2>
-    <p class="lead">Na Shopee, passar de R$ 79,99 para R$ 80,00 muda a faixa de comissão e taxa fixa. O repasse <b>cai</b> mesmo vendendo mais caro — e só volta a render o mesmo por volta de R$ 87,78. Quem precifica sem enxergar o degrau vende mais e sobra menos.</p>
+    <h2>Na Shopee, R$ 80,00 rende menos que R$ 79,99</h2>
+    <p class="lead">Ao passar de R$ 79,99 para R$ 80,00, a Shopee troca de faixa: a comissão cai de 20% para 14%, mas a taxa fixa sobe de R$ 4,50 para R$ 16,00. O repasse da Shopee (antes de custo, frete e imposto) cai mesmo com o preço maior e só volta a empatar perto de R$ 87,78. Em um item vendido 500 vezes por mês, a diferença é de R$ 3.345 (exemplo).</p>
     <div class="grid g3" style="margin-top:24px">
       <div class="card kpi"><b>R$ 59,49</b><span>repasse vendendo a R$ 79,99</span><small>Comissão de 20% + taxa fixa de R$ 4,50</small></div>
       <div class="card kpi"><b>R$ 52,80</b><span>repasse vendendo a R$ 80,00</span><small>Comissão de 14% + taxa fixa de R$ 16,00 — R$ 6,69 a menos</small></div>
@@ -293,7 +332,6 @@ html[data-theme="light"] .field-error{color:#b3261e}
     </div>
     <div class="cta-row">
       <a class="btn" href="#/calculadora">Calcular minha margem (grátis)</a>
-      <a class="btn ghost" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20entender%20quanto%20sobra%20nas%20minhas%20vendas." target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
   </div></section>
 
@@ -302,20 +340,23 @@ html[data-theme="light"] .field-error{color:#b3261e}
     <h2>Quatro passos, nesta ordem</h2>
     <div class="grid g4" style="margin-top:24px">
       <div class="card"><span class="step-num">1</span><h3>Margem</h3><p>Custo, tarifa, frete, imposto, preço mínimo e preço ideal por canal, produto a produto.</p></div>
-      <div class="card"><span class="step-num">2</span><h3>Catálogo</h3><p>Padrão de anúncio e prioridade pela curva de receita: esforço onde o dinheiro está.</p></div>
-      <div class="card"><span class="step-num">3</span><h3>Ads</h3><p>ACOS e ROAS lidos contra a margem, não contra a receita. Anúncio que come a sobra, sai.</p></div>
+      <div class="card"><span class="step-num">2</span><h3>Catálogo</h3><p>Padrão de anúncio e prioridade pela curva de receita: os produtos que mais faturam são tratados primeiro.</p></div>
+      <div class="card"><span class="step-num">3</span><h3>Ads</h3><p>ACOS e ROAS lidos contra a margem, não contra a receita. Anúncio com ACOS acima da margem de contribuição é revisado ou pausado.</p></div>
       <div class="card"><span class="step-num">4</span><h3>Rotina</h3><p>Indicadores, responsável e prazo, com relatório mensal do que mudou e do que vem.</p></div>
     </div>
   </div></section>
 
   <section><div class="wrap">
     <p class="eyebrow">Prova</p>
-    <h2>Menos volume, mais valor</h2>
-    <p class="lead">Case real, nome fictício: receita +16,2%, ticket +62,3% e líquido depois das tarifas +29,7% — vendendo menos pedidos, com ticket maior.</p>
+    <h2>Materiais elétricos no Mercado Livre: receita +22,6% e ticket +58,0%</h2>
+    <p class="lead">Case real, nome reservado. Comparativo jan–jul/2025 × jan–jul/2026: a receita subiu, o ticket médio subiu e a linha principal passou de 8,8% para 48,9% da receita. É o resultado de uma operação específica, no período indicado: o seu depende de produto, preço, canal e execução.</p>
     <div class="grid g3" style="margin-top:24px">
-      <div class="card kpi"><b>+16,2%</b><span>Receita no período</span><small>R$ 327.856,33 → R$ 380.939,58</small></div>
-      <div class="card kpi"><b>R$ 124,65</b><span>Ticket por pedido</span><small>Era R$ 76,82 · alta de 62,3%</small></div>
-      <div class="card kpi"><b>+29,7%</b><span>Líquido depois das tarifas</span><small>R$ 215.218,52 → R$ 279.062,55</small></div>
+      <div class="card kpi"><b>+22,6%</b><span>Receita total, comparativo jan–jul/2025 × jan–jul/2026</span></div>
+      <div class="card kpi"><b>R$ 138,90</b><span>Ticket médio por pedido</span><small>Era R$ 87,95 · alta de 58,0%</small></div>
+      <div class="card kpi"><b>48,9%</b><span>Da receita na linha principal</span><small>Era 8,8% da receita no período anterior</small></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="#/resultados">Ver os três casos</a>
     </div>
   </div></section>
 
@@ -329,7 +370,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
       <div class="card"><h3>Gestão de canal</h3><p class="price">a partir de R$ 1.490<small>/mês</small></p><p>Eu opero o canal por você: catálogo, preço, Ads e rotina, com relatório mensal.</p></div>
     </div>
     <div class="cta-row">
-      <a class="btn" href="#/diagnostico">Responder 8 perguntas e ver meu diagnóstico</a>
+      <a class="btn" href="#/diagnostico">Responder 7 perguntas e ver meu diagnóstico</a>
       <a class="btn ghost" href="#/precos">Ver todos os preços</a>
     </div>
   </div></section>
@@ -350,7 +391,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
   <section><div class="wrap">
     <p class="eyebrow">Calculadora gratuita</p>
     <h2>Calculadora de precificação</h2>
-    <p class="lead">Direta, sem formulário e sem etapas — tudo na mesma tela. O exemplo já começa no <b>preço mínimo, com margem zero</b>: preencha a <b>margem</b> e veja o preço, ou digite um <b>preço</b> e veja a margem — um mostra o outro, na hora. Trocar de marketplace muda só as taxas.</p>
+    <p class="lead">Informe custo, embalagem, imposto e frete e veja o preço mínimo, o preço ideal e o lucro por venda, sem cadastro. Digite a margem e o preço acompanha; digite o preço e a margem acompanha. Trocar de marketplace muda só as taxas.</p>
 
     <div class="calc-app">
       <div class="calc-layout">
@@ -411,7 +452,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
             </div>
             <p class="hint" style="color:var(--muted);font-size:.85rem" id="dimsHint"></p>
           </div>
-          <p class="src">Tarifas conferidas em 19/12/2026 nas centrais oficiais de cada canal. Estimativa: confirme na central do vendedor antes de decidir o preço. Regras completas, exceções e casos específicos estão no <a href="#/blog">Blog</a>.</p>
+          <p class="src">Tarifas conferidas em 19/12/2026 nas centrais oficiais de cada canal. Estimativa: confirme na central do vendedor antes de decidir o preço. O cálculo considera uma unidade por venda e não inclui verba de Ads nem armazenagem no Full. Regras completas, exceções e casos específicos estão no <a href="#/blog">Blog</a>.</p>
         </div>
 
         <div class="result" aria-live="polite">
@@ -444,13 +485,138 @@ html[data-theme="light"] .field-error{color:#b3261e}
     <div class="bar-sobra"><small>Lucro por venda · Margem</small><b id="barSobra">—</b></div>
   </div>
 </div>
+<!-- ============ RESULTADOS ============ -->
+<div class="view" id="view-resultados">
+  <section><div class="wrap">
+    <p class="eyebrow">Resultados</p>
+    <h2>Três casos reais: antes, depois e o método aplicado.</h2>
+    <p class="lead">Cada caso está ligado a um serviço. Nomes e marcas ficam reservados. Compare o ponto de partida de cada um com o momento da sua operação. São resultados de operações específicas, nos períodos indicados, em valores nominais: não são promessa de resultado igual.</p>
+
+    <article class="res-case">
+      <div class="res-head">
+        <span class="res-num" aria-hidden="true">01</span>
+        <div>
+          <h3>Estruturação de operação</h3>
+          <p class="res-meta">Materiais elétricos · Mercado Livre · entrada no fim de julho de 2025</p>
+        </div>
+      </div>
+      <p class="res-problema"><b>Antes:</b> a operação vendia sem estrutura. Cadastro de produtos, anúncio, preço, estoque, reputação e SAC sem rotina nem controle — volume sem saber onde o dinheiro estava.</p>
+      <h4 class="res-depois">Depois</h4>
+      <div class="res-kpis">
+        <div class="res-kpi"><b>+22,6%</b><span>Receita total</span><small>Comparativo jan–jul/2025 × jan–jul/2026</small></div>
+        <div class="res-kpi"><b>+58,0%</b><span>Ticket médio</span><small>R$ 87,95 → R$ 138,90 por pedido</small></div>
+        <div class="res-kpi"><b>48,9%</b><span>Da receita na linha principal</span><small>Era 8,8% da receita</small><div class="res-bar" aria-hidden="true"><i style="width:48.9%"></i></div></div>
+        <div class="res-kpi"><b>6,8×</b><span>Receita da linha principal</span><small>Em relação ao período anterior</small></div>
+      </div>
+      <div class="res-cols">
+        <div>
+          <h4>Ponte: método aplicado</h4>
+          <ul class="res-metodo">
+            <li>Cadastro de produtos e padrão de anúncio</li>
+            <li>Preço definido por margem</li>
+            <li>Ads acompanhado contra a margem</li>
+            <li>Estoque e reputação com rotina</li>
+            <li>SAC organizado</li>
+            <li>Controle de vendas por linha</li>
+          </ul>
+        </div>
+        <div class="res-servico">
+          <small>Serviço correspondente</small>
+          <b>Diagnóstico e Implantação</b>
+          <p>Para quem já vende, mas sem estrutura de cadastro, preço e controle.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="res-case">
+      <div class="res-head">
+        <span class="res-num" aria-hidden="true">02</span>
+        <div>
+          <h3>Gestão de contas e catálogo</h3>
+          <p class="res-meta">Móveis custo-benefício · Shopee · 200 SKUs ativos</p>
+        </div>
+      </div>
+      <p class="res-problema"><b>Antes:</b> contas paradas entre R$ 1 mil e R$ 2 mil por mês, preço tabelado para todos e concorrência interna entre as próprias contas, brigando pelo mesmo produto.</p>
+      <h4 class="res-depois">Depois</h4>
+      <div class="res-kpis">
+        <div class="res-kpi"><b>R$ 30 mil+</b><span>Por mês na conta principal</span><small>Partiu de R$ 1 mil a R$ 2 mil/mês</small></div>
+        <div class="res-kpi"><b>≈ R$ 20 mil</b><span>Por mês na segunda conta</span><small>Também partiu de R$ 1 mil a R$ 2 mil/mês</small></div>
+        <div class="res-kpi"><b>3 selos</b><span>Contas com selo indicado</span><small>Reconhecimento do canal</small></div>
+        <div class="res-kpi"><b>R$ 140+</b><span>Ticket médio</span><small>Era R$ 99 nas contas com selo</small></div>
+      </div>
+      <div class="res-cols">
+        <div>
+          <h4>Ponte: método aplicado</h4>
+          <ul class="res-metodo">
+            <li>Curva B e C priorizada</li>
+            <li>Kits para subir ticket e diluir frete</li>
+            <li>Estudo de frete por produto</li>
+            <li>SEO de título</li>
+            <li>Teste A/B de anúncio</li>
+            <li>Rodízio em campanha</li>
+          </ul>
+        </div>
+        <div class="res-servico">
+          <small>Serviço correspondente</small>
+          <b>Gestão de canal</b>
+          <p>Para conta parada ou catálogo sem prioridade definida.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="res-case">
+      <div class="res-head">
+        <span class="res-num" aria-hidden="true">03</span>
+        <div>
+          <h3>Consultoria e Ads</h3>
+          <p class="res-meta">Cadeiras de escritório e premium · Mercado Livre</p>
+        </div>
+      </div>
+      <p class="res-problema"><b>Antes:</b> operação completa por estruturar, com catálogo a implantar, controle da conta a organizar e Ads sem leitura clara de retorno.</p>
+      <h4 class="res-depois">Depois</h4>
+      <div class="res-kpis">
+        <div class="res-kpi"><b>R$ 40 mil+</b><span>Vendas no mês</span><small>Na conta acompanhada</small></div>
+        <div class="res-kpi"><b>R$ 15 mil</b><span>Venda gerada por Ads</span><small>No mesmo mês</small></div>
+        <div class="res-kpi"><b>2%</b><span>ACOS</span><small>Custo de Ads sobre a venda gerada</small></div>
+        <div class="res-kpi"><b>50</b><span>ROAS</span><small>Retorno sobre o investimento em Ads</small></div>
+      </div>
+      <div class="res-cols">
+        <div>
+          <h4>Ponte: método aplicado</h4>
+          <ul class="res-metodo">
+            <li>Operação completa da conta</li>
+            <li>Implantação de catálogo</li>
+            <li>Planilha de controle da conta</li>
+            <li>Arquivos centralizados no Drive</li>
+            <li>Ponto de contato com o cliente</li>
+            <li>Ads lido por ACOS e ROAS</li>
+          </ul>
+        </div>
+        <div class="res-servico">
+          <small>Serviço correspondente</small>
+          <b>Consultoria e Gestão de Ads</b>
+          <p>Para quem investe em Ads e quer saber quanto cada real investido devolve em venda.</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="res-fecho">
+      <h3>Se a sua operação está em um desses três momentos, o primeiro passo é o Diagnóstico.</h3>
+      <p>Sete perguntas sobre o seu momento atual. Você vê o resultado e o serviço recomendado na tela, sem compromisso.</p>
+      <div class="cta-row">
+        <a class="btn" href="#/diagnostico">Fazer o Diagnóstico</a>
+      </div>
+    </div>
+  </div></section>
+</div>
+
 <!-- ============ DIAGNÓSTICO ============ -->
 <div class="view" id="view-diagnostico">
   <section><div class="wrap">
     <div class="quiz-card">
       <p class="eyebrow">Diagnóstico</p>
-      <h2>8 perguntas, cerca de 3 minutos</h2>
-      <p class="lead">Você vê o resultado e a prévia do e-mail na tela, com o serviço recomendado e o preço — e o diagnóstico introdutório é encaminhado para envio ao e-mail informado, para rever depois. Sem proposta escondida e sem compromisso.</p>
+      <h2>7 perguntas, cerca de 3 minutos</h2>
+      <p class="lead">Você vê o resultado e a prévia do e-mail na tela, com o serviço recomendado e o preço, e o mesmo texto é encaminhado para o e-mail informado, para rever depois. Sem proposta escondida e sem compromisso.</p>
       <div class="progress" aria-hidden="true"><i id="quizBar" style="width:0%"></i></div>
       <div id="quizBody"></div>
     </div>
@@ -474,7 +640,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
       <div class="card">
         <h3>2 · Diagnóstico completo — R$ 890</h3>
         <p><b>Para quem:</b> já vende e não sabe quanto sobra por produto, ou vende sem estrutura.</p>
-        <ul class="check"><li>Margem por produto e por canal, com preço mínimo e ideal</li><li>Leitura de anúncio, Ads e reputação</li><li>Plano de ação de 30 dias, com prioridades</li><li>40% (R$ 356) abatido do primeiro pagamento do serviço seguinte</li></ul>
+        <ul class="check"><li>Margem por produto e por canal, com preço mínimo e ideal: você sabe o menor preço que não dá prejuízo antes de anunciar</li><li>Leitura de anúncio, Ads e reputação: você vê o que trava a venda e o que está comendo a sobra</li><li>Plano de ação de 30 dias, com prioridades: você sabe o que fazer primeiro e quem faz</li><li>40% (R$ 356) abatido do primeiro pagamento do serviço seguinte</li></ul>
         <p><b>Garantia de achados:</b> se o diagnóstico não encontrar ao menos 1 produto vendido abaixo do custo ou da margem-alvo, devolvo o valor. Condição: você fornece o custo de pelo menos 20 produtos.</p>
       </div>
       <div class="card">
@@ -492,11 +658,11 @@ html[data-theme="light"] .field-error{color:#b3261e}
     </div>
 
     <div class="note" style="margin-top:24px">
-      <p style="margin:0"><b>Capacidade limitada, de propósito.</b> Atendo poucos clientes por vez, para falar direto com você: até 3 gestões de canal, 6 acompanhamentos, 2 implantações ativas e 4 diagnósticos ou sessões por semana.</p>
+      <p style="margin:0"><b>Capacidade limitada:</b> atendo poucos clientes por vez, para falar direto com você. Hoje, o limite é de 3 gestões de canal, 6 acompanhamentos, 2 implantações ativas e 4 diagnósticos ou sessões por semana.</p>
     </div>
 
     <h2 style="margin-top:44px">Programa Cliente-Case — 3 vagas</h2>
-    <p class="lead">Três vagas com preço de lançamento por 6 meses. Em troca: depoimento, dados de antes e depois autorizados e direito de publicar o case (nome real ou anônimo), com confidencialidade em contrato.</p>
+    <p class="lead">Três vagas com condição especial por 6 meses. Em troca: depoimento, dados de antes e depois autorizados e direito de publicar o case (nome real ou anônimo), com confidencialidade em contrato.</p>
     <div class="cta-row">
       <a class="btn" href="#/diagnostico">Ver qual serviço é o meu</a>
       <a class="btn ghost" href="#/precos">Tabela completa de preços</a>
@@ -508,7 +674,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
 <div class="view" id="view-precos">
   <section><div class="wrap">
     <p class="eyebrow">Preços</p>
-    <h2>Preço público, limite claro, próximo passo visível</h2>
+    <h2>Preços públicos, o que está incluído e o que fica de fora</h2>
 
     <h3 style="margin-top:30px">Entrada</h3>
     <div class="tbl-wrap"><table>
@@ -552,12 +718,11 @@ html[data-theme="light"] .field-error{color:#b3261e}
 
     <div class="card" style="margin-top:20px">
       <h3>A conta do acompanhamento</h3>
-      <p>R$ 590/mês, com margem de 15%, se paga com R$ 3.933 a mais de vendas por mês — ou recuperando R$ 590 em tarifa e preço errado. No diagnóstico, eu estimo esse valor recuperável na sua operação antes de você decidir.</p>
+      <p>R$ 590/mês, com margem de contribuição de 15%, se paga com R$ 3.933 a mais de vendas por mês — ou recuperando R$ 590 em tarifa e preço errado. No diagnóstico, eu estimo esse valor recuperável na sua operação antes de você decidir.</p>
     </div>
 
     <div class="cta-row">
-      <a class="btn" href="#/diagnostico">Responder 8 perguntas</a>
-      <a class="btn ghost" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20vi%20os%20pre%C3%A7os%20e%20quero%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn" href="#/diagnostico">Responder 7 perguntas</a>
     </div>
   </div></section>
 </div>
@@ -610,7 +775,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
         </ul>
       </div>
     </div>
-    <p class="lead" style="margin-top:26px;font-size:1rem">Trajetória em operações multicanal de grande volume e em estruturação de operação do zero. Atendimento remoto, com resposta em até 1 dia útil.</p>
+    <p class="lead" style="margin-top:26px;font-size:1rem">Casos desta página: estruturação de operação no Mercado Livre, gestão de contas na Shopee com 200 SKUs ativos e Ads no Mercado Livre. Atendimento remoto, com resposta em até 1 dia útil.</p>
     <div class="cta-row">
       <a class="btn" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
@@ -622,8 +787,8 @@ html[data-theme="light"] .field-error{color:#b3261e}
 <div class="view" id="view-contato">
   <section><div class="wrap">
     <p class="eyebrow">Contato</p>
-    <h2>Obrigado por chegar até aqui</h2>
-    <p class="lead">Fico aguardando seu contato. Resposta em até 1 dia útil — normalmente bem antes.</p>
+    <h2>Conte sobre a sua operação</h2>
+    <p class="lead">Escreva por WhatsApp ou e-mail com o canal, o faturamento e o que mais trava hoje. Resposta em até 1 dia útil.</p>
     <div class="grid g3" style="margin-top:26px">
       <div class="card"><h3>WhatsApp</h3><p class="price" style="font-size:1.25rem">11 96648-3718</p><p>O caminho mais rápido para conversar sobre a sua operação.</p><div class="cta-row"><a class="btn" href="https://wa.me/5511966483718?text=Oi%20Mauricio%2C%20quero%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o%20em%20marketplaces." target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div>
       <div class="card"><h3>E-mail</h3><p class="price" style="font-size:1.25rem">mlr.sbc@gmail.com</p><p>Para propostas, documentos e o que precisar ficar registrado.</p><div class="cta-row"><a class="btn ghost" href="mailto:mlr.sbc@gmail.com">Enviar e-mail</a></div></div>
@@ -677,7 +842,7 @@ html[data-theme="light"] .field-error{color:#b3261e}
     </div>
     <div>
       <b style="color:var(--ink)">Navegação</b>
-      <a href="#/calculadora">Calculadora</a><a href="#/diagnostico">Diagnóstico</a><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/blog">Blog</a>
+      <a href="#/calculadora">Calculadora</a><a href="#/resultados">Resultados</a><a href="#/diagnostico">Diagnóstico</a><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/blog">Blog</a>
     </div>
     <div>
       <b style="color:var(--ink)">Contato</b>
@@ -708,80 +873,9 @@ themeBtn.addEventListener("click",function(){setTheme(document.documentElement.g
 /* ---------- menu / rotas ---------- */
 var nav=$("mainNav"),menuBtn=$("menuBtn");
 menuBtn.addEventListener("click",function(){var open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open))});
-var ROUTES=["inicio","calculadora","diagnostico","servicos","precos","blog","sobre","contato","privacidade","termos"];
-/* Ao entrar na calculadora, a tela encaixa nela: rolagem suave até o
-   enquadramento da calculadora e posição segurada por 1s. Depois desse
-   1s a rolagem volta ao normal — nada fica travado. */
-var calcFit={active:false,holding:false,target:0,raf:0,started:0,holdStarted:0};
-function calcFitTarget(){
-  var app=document.querySelector("#view-calculadora .calc-app");
-  if(!app)return 0;
-  var header=document.querySelector("header");
-  var sticky=header&&window.getComputedStyle(header).position==="sticky";
-  var offset=(sticky?header.offsetHeight:0)+12;
-  var y=0,el=app;
-  while(el){y+=el.offsetTop||0;el=el.offsetParent}
-  var max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-  return Math.min(Math.max(0,y-offset),max);
-}
-function calcFitSnap(){
-  var de=document.documentElement,prev=de.style.scrollBehavior;
-  de.style.scrollBehavior="auto";
-  window.scrollTo(0,calcFit.target);
-  de.style.scrollBehavior=prev;
-}
-function calcFitEnd(){
-  calcFit.active=false;calcFit.holding=false;
-  if(calcFit.raf)cancelAnimationFrame(calcFit.raf);
-  calcFit.raf=0;
-}
-function calcFitStep(){
-  if(!calcFit.active)return;
-  var now=window.performance?performance.now():Date.now();
-  if(!calcFit.holding){
-    if(Math.abs(window.scrollY-calcFit.target)<=2||now-calcFit.started>1800){
-      if(Math.abs(window.scrollY-calcFit.target)>2)calcFitSnap();
-      calcFit.holding=true;calcFit.holdStarted=now;
-    }
-  }else if(now-calcFit.holdStarted>=1000){
-    calcFitEnd();return;
-  }
-  calcFit.raf=requestAnimationFrame(calcFitStep);
-}
-function fitCalculator(){
-  calcFitEnd();
-  calcFit.target=calcFitTarget();
-  calcFit.active=true;calcFit.holding=false;
-  calcFit.started=window.performance?performance.now():Date.now();
-  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced||Math.abs(window.scrollY-calcFit.target)<=2)calcFitSnap();
-  else window.scrollTo({top:calcFit.target,behavior:"smooth"});
-  calcFit.raf=requestAnimationFrame(calcFitStep);
-}
-/* Durante o encaixe e o 1s segurado, gesto de rolagem não desencaixa;
-   toque/clique e teclado nos campos seguem normais. */
-function calcFitBlock(e){
-  if(!calcFit.active)return;
-  if(e.type==="touchmove"&&e.touches&&e.touches.length>1)return;
-  if(e.type==="keydown"){
-    var t=e.target;
-    if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
-    if(e.key===" "&&t&&t.tagName==="BUTTON")return;
-    if([" ","ArrowDown","ArrowUp","PageDown","PageUp","Home","End"].indexOf(e.key)===-1)return;
-  }
-  e.preventDefault();
-}
-window.addEventListener("wheel",calcFitBlock,{passive:false});
-window.addEventListener("touchmove",calcFitBlock,{passive:false});
-window.addEventListener("keydown",calcFitBlock);
-window.addEventListener("scroll",function(){
-  if(calcFit.active&&calcFit.holding&&Math.abs(window.scrollY-calcFit.target)>2)calcFitSnap();
-},{passive:true});
-window.addEventListener("resize",function(){
-  if(!calcFit.active)return;
-  calcFit.target=calcFitTarget();
-  if(calcFit.holding)calcFitSnap();
-});
+var ROUTES=["inicio","calculadora","resultados","diagnostico","servicos","precos","blog","sobre","contato","privacidade","termos"];
+/* Toda aba abre no topo da própria página, Calculadora incluída:
+   nenhuma aba rola a tela para fora do início nem segura a rolagem. */
 function showPage(page,sub){
   if(ROUTES.indexOf(page)===-1)page="inicio";
   ROUTES.forEach(function(r){$("view-"+r).classList.toggle("on",r===page)});
@@ -792,10 +886,9 @@ function showPage(page,sub){
     if(ativa)links[i].setAttribute("aria-current","page");else links[i].removeAttribute("aria-current");
   }
   nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");
-  var waFloat=document.querySelector(".wa-float");if(waFloat)waFloat.style.display=page==="diagnostico"?"none":"";
+  var waFloat=document.querySelector(".wa-float");if(waFloat)waFloat.style.display=(page==="diagnostico"||page==="resultados")?"none":"";
   if(page==="blog"){if(sub)openArticle(sub);else showBlogList()}
-  if(page==="calculadora")fitCalculator();
-  else{calcFitEnd();window.scrollTo(0,0)}
+  window.scrollTo(0,0);
 }
 function route(){
   var h=(location.hash||"#/inicio").replace(/^#\/?/,"");
@@ -2078,7 +2171,7 @@ function openArticle(id){
   if(g.checklist&&g.checklist.length)html+="<h2>Checklist</h2><ul class='check'>"+g.checklist.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+"</ul>";
   if(g.errors&&g.errors.length)html+="<h2>Erros que custam margem</h2><ul>"+g.errors.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+"</ul>";
   if(g.sources&&g.sources.length)html+="<h2>Fontes oficiais</h2><ul>"+g.sources.map(function(s){return"<li><a href='"+esc(s.url)+"' target='_blank' rel='noopener'>"+esc(s.label)+"</a></li>"}).join("")+"</ul>";
-  html+="<div class='note' style='margin-top:30px'><p style='margin:0'><b>Quer essa conta no seu catálogo?</b> Comece pela <a href='#/calculadora'>calculadora gratuita</a> ou responda o <a href='#/diagnostico'>diagnóstico de 8 perguntas</a>.</p></div></div>";
+  html+="<div class='note' style='margin-top:30px'><p style='margin:0'><b>Quer essa conta no seu catálogo?</b> Comece pela <a href='#/calculadora'>calculadora gratuita</a> ou responda o <a href='#/diagnostico'>diagnóstico de 7 perguntas</a>.</p></div></div>";
   el.innerHTML=html;
 }
 $("blogSearch").addEventListener("input",function(){blogQuery=this.value;renderBlog()});
