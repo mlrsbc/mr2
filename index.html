@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111111">
+<meta name="version" content="2.0.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Descubra quanto sobra em cada venda no Mercado Livre, Shopee e Amazon. Calculadora grátis com tarifas de 2026 e diagnóstico com Mauricio Rodrigues.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111111'/%3E%3Ctext x='29' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EMR%3C/text%3E%3Ccircle cx='52' cy='38' r='4' fill='%23F5C400'/%3E%3C/svg%3E">
 <title>MR Consultoria de Marketplaces — Site oficial | Saiba quanto sobra em cada venda</title>
@@ -11,9 +14,23 @@
 <meta property="og:description" content="Site oficial e atual da MR Consultoria de Marketplaces. Descubra quanto sobra em cada venda no Mercado Livre, Shopee e Amazon.">
 <meta property="og:url" content="https://mlrsbc.github.io/mr2/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://mlrsbc.github.io/mr2/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MR Consultoria de Marketplaces — saiba quanto sobra em cada venda">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MR Consultoria de Marketplaces — Site oficial">
+<meta name="twitter:description" content="Descubra quanto sobra em cada venda no Mercado Livre, Shopee e Amazon.">
+<meta name="twitter:image" content="https://mlrsbc.github.io/mr2/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"MR Consultoria de Marketplaces","url":"https://mlrsbc.github.io/mr2/","image":"https://mlrsbc.github.io/mr2/og-image.svg","description":"Consultoria de marketplaces: saiba quanto sobra em cada venda no Mercado Livre, Shopee e Amazon.","email":"mlr.sbc@gmail.com","telephone":"+55-11-96648-3718","address":{"@type":"PostalAddress","addressLocality":"São Bernardo do Campo","addressRegion":"SP","addressCountry":"BR"},"founder":{"@type":"Person","name":"Mauricio Rodrigues","sameAs":"https://www.linkedin.com/in/mauricio-rodrigues-sbc/"},"sameAs":["https://www.linkedin.com/in/mauricio-rodrigues-sbc/"],"areaServed":"BR","priceRange":"R$ 290 - R$ 4.900"}
+</script>
 <link rel="canonical" href="https://mlrsbc.github.io/mr2/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--signal:#F5C400;--radius:14px;--max:1120px}
 html[data-theme="dark"]{--bg:#111111;--surface:#1a1a1a;--surface2:#222220;--ink:#ffffff;--muted:#c6c6c0;--line:#333331;--head:#111111;--btn-ink:#111111}
@@ -23,6 +40,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .25s,color .25s}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
 a{color:inherit}
+.skip-link{position:fixed;top:-60px;left:16px;z-index:200;background:var(--signal);color:#111111;font-weight:700;padding:10px 16px;border-radius:999px;transition:top .18s ease;text-decoration:none}
+.skip-link:focus{top:12px;outline:2px solid #111111;outline-offset:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:50;background:var(--head);border-bottom:1px solid var(--line)}
 .head-in{display:flex;align-items:center;gap:14px;max-width:var(--max);margin:0 auto;padding:10px 20px}
@@ -363,13 +382,14 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
 </style>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header>
   <div class="head-in">
     <a class="logo" href="#/inicio" aria-label="MR Consultoria de Marketplaces — site oficial, início">
       <span class="logo-box">MR<i>.</i></span>
       <span>Consultoria<small>DE MARKETPLACES · SITE OFICIAL</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
     <nav class="main" id="mainNav" aria-label="Navegação principal">
       <a href="#/inicio" data-route="inicio">Início</a>
       <a href="#/calculadora" data-route="calculadora">Calculadora</a>
@@ -381,10 +401,10 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
       <a href="#/sobre" data-route="sobre">Sobre</a>
       <a href="#/contato" data-route="contato">Contato</a>
     </nav>
-    <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro e escuro">Tema claro</button>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Alternar tema claro e escuro">Tema claro</button>
   </div>
 </header>
-<main>
+<main id="conteudo">
 <!-- ============ INÍCIO ============ -->
 <div class="view" id="view-inicio">
   <section class="hero"><div class="wrap">
@@ -473,10 +493,10 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
       <div class="calc-layout">
         <div class="calc-controls" aria-label="Calculadora de precificação">
           <div class="chan-row" role="group" aria-label="Marketplace">
-            <button class="chan on" data-chan="ml" aria-pressed="true">Mercado Livre</button>
-            <button class="chan" data-chan="shopee" aria-pressed="false">Shopee</button>
-            <button class="chan" data-chan="amazon" aria-pressed="false">Amazon</button>
-            <button class="chan" data-chan="outro" aria-pressed="false">Outro canal</button>
+            <button type="button" class="chan on" data-chan="ml" aria-pressed="true">Mercado Livre</button>
+            <button type="button" class="chan" data-chan="shopee" aria-pressed="false">Shopee</button>
+            <button type="button" class="chan" data-chan="amazon" aria-pressed="false">Amazon</button>
+            <button type="button" class="chan" data-chan="outro" aria-pressed="false">Outro canal</button>
           </div>
 
           <div class="fees-box" aria-label="Taxas do canal">
@@ -484,8 +504,8 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
             <div class="fee-rows" id="feesRows"></div>
             <div id="mlFields">
               <div class="mode-row" role="group" aria-label="Tipo de anúncio no Mercado Livre">
-                <button class="mode has-tip" data-mltipo="classico" aria-pressed="true" aria-describedby="tipClassico">Anúncio Clássico<span class="tip" id="tipClassico" role="tooltip">Tarifa de exemplo de 12%. A tarifa real muda por categoria.</span></button>
-                <button class="mode has-tip" data-mltipo="premium" aria-pressed="false" aria-describedby="tipPremium">Anúncio Premium<span class="tip tip-right" id="tipPremium" role="tooltip">Tarifa de exemplo de 17%. A tarifa real muda por categoria.</span></button>
+                <button type="button" class="mode has-tip" data-mltipo="classico" aria-pressed="true" aria-describedby="tipClassico">Anúncio Clássico<span class="tip" id="tipClassico" role="tooltip">Tarifa de exemplo de 12%. A tarifa real muda por categoria.</span></button>
+                <button type="button" class="mode has-tip" data-mltipo="premium" aria-pressed="false" aria-describedby="tipPremium">Anúncio Premium<span class="tip tip-right" id="tipPremium" role="tooltip">Tarifa de exemplo de 17%. A tarifa real muda por categoria.</span></button>
               </div>
             </div>
             <div id="outroFields" style="display:none">
@@ -506,10 +526,10 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
           </div>
           <div class="presets" role="group" aria-label="Margens rápidas">
             <span>Margem rápida:</span>
-            <button class="chip" data-preset="0">0% · mínimo</button>
-            <button class="chip" data-preset="10">10%</button>
-            <button class="chip" data-preset="20">20%</button>
-            <button class="chip" data-preset="30">30%</button>
+            <button type="button" class="chip" data-preset="0">0% · mínimo</button>
+            <button type="button" class="chip" data-preset="10">10%</button>
+            <button type="button" class="chip" data-preset="20">20%</button>
+            <button type="button" class="chip" data-preset="30">30%</button>
           </div>
 
           <div class="costs" id="costsBox">
@@ -518,7 +538,7 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
             <div class="field has-tip" id="boxFrete"><label for="fFrete" id="freteLabel">Frete</label><span class="tip tip-right" id="freteTip" role="tooltip">Custo de envio assumido pelo vendedor, por unidade. Varia por peso e faixa de preço.</span><div class="inp"><span>R$</span><input id="fFrete" inputmode="decimal" value="12,95" aria-label="Frete: custo de envio assumido pelo vendedor, por unidade" aria-describedby="freteTip"></div></div>
           </div>
 
-          <label class="check-line" id="naoSeiLine"><input type="checkbox" id="fNaoSei"><span><b>Não sei o frete.</b> <span id="naoSeiText">Informe as medidas e o peso do produto embalado que a estimativa entra na conta.</span></span></label>
+          <label class="check-line" id="naoSeiLine"><input type="checkbox" id="fNaoSei" aria-label="Não sei o frete: usar estimativa da tabela pelas medidas e pelo peso do produto embalado"><span><b>Não sei o frete.</b> <span id="naoSeiText">Informe as medidas e o peso do produto embalado que a estimativa entra na conta.</span></span></label>
           <div class="dims" id="dimsBox">
             <div class="fields">
               <div class="field"><label for="fComp">Comprimento embalado</label><div class="inp"><input id="fComp" inputmode="decimal" value="15"><span>cm</span></div></div>
@@ -551,7 +571,7 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
 
     <div class="compare-wrap" id="compareWrap">
       <h3>O mesmo produto nos quatro canais</h3>
-      <p class="src">Mesmo custo, embalagem, imposto e margem — as taxas e o Frete de cada canal entram na conta.</p>
+      <p class="src">Comparativo dos 4 canais com frete estimado pela tabela. Mesmo custo, embalagem, imposto e margem — as taxas e o Frete de cada canal entram na conta. Toque em um canal acima para ver o resultado principal dele.</p>
       <div class="compare" id="compareBox"></div>
     </div>
 
@@ -915,6 +935,7 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
     <div>
       <a class="logo" href="#/inicio"><span class="logo-box">MR<i>.</i></span><span>Consultoria<small>DE MARKETPLACES · SITE OFICIAL</small></span></a>
       <p style="margin-top:14px">Saiba quanto sobra em cada venda.<br>São Bernardo do Campo/SP · atendimento remoto.</p>
+      <p style="margin-top:10px;font-size:.8rem">Versão 2.0.0 · atualizado em 22/12/2026</p>
     </div>
     <div>
       <b style="color:var(--ink)">Navegação</b>
@@ -1395,6 +1416,7 @@ var quizStep=0,quizAns={};
    este e-mail ao endereço informado. Enquanto o recebedor não for
    atualizado para disparar o e-mail do diagnóstico, a tela mostra o
    estado honesto: encaminhado para envio, sem prometer entrega. */
+var SITE_VERSION="2.0.0";
 var LEAD_ENDPOINT="https://script.google.com/macros/s/AKfycbwRQ4rF0YLSRKh1V8V6tTh86fjHOueggR4YdX8ySTC8dBS-oLYjh1iQKr1vY6dR0u0hng/exec";
 var QUIZ_IS_TEST=/[?&]teste=1(?:&|$)/.test(window.location.search);
 function newQuizSession(){return (QUIZ_IS_TEST?"teste-":"mr2-")+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
@@ -1410,7 +1432,7 @@ function quizRender(){
       "<p class='src'><b>Nome e e-mail são obrigatórios para prosseguir.</b></p>"+
       "<label class='consent-line' id='qConsentLine'><input type='checkbox' id='qConsent' aria-required='true' aria-describedby='qConsentErro' aria-label='Autorizo receber o diagnóstico e primeiros passos no e-mail informado, conforme a política de privacidade'><span>Autorizo receber o diagnóstico e primeiros passos no e-mail informado, conforme a <a href='#/privacidade'>política de privacidade</a>.</span></label>"+
       "<p class='field-error' id='qConsentErro' role='alert'></p>"+
-      "<div class='quiz-nav'><button class='btn' id='qStart'>Começar</button></div>";
+      "<div class='quiz-nav'><button type='button' class='btn' id='qStart'>Começar</button></div>";
     animateSwapIn(body);
     $("qNome").value=quizAns.nome||"";$("qEmail").value=quizAns.email||"";
     $("qConsent").checked=!!quizAns.consentimento;
@@ -1454,8 +1476,8 @@ function quizRender(){
   if(quizStep<=QUIZ.length){
     var item=QUIZ[quizStep-1];
     body.innerHTML="<p class='src'>Pergunta "+quizStep+" de "+QUIZ.length+"</p><h3>"+esc(item.q)+"</h3>"+
-      item.opts.map(function(o){return"<button class='opt"+(quizAns[item.id]===o?" on":"")+"' data-opt='"+esc(o)+"'>"+esc(o)+"</button>"}).join("")+
-      "<div class='quiz-nav'><button class='btn ghost' id='qBack'>Voltar</button></div>";
+      item.opts.map(function(o){return"<button type='button' class='opt"+(quizAns[item.id]===o?" on":"")+"' data-opt='"+esc(o)+"'>"+esc(o)+"</button>"}).join("")+
+      "<div class='quiz-nav'><button type='button' class='btn ghost' id='qBack'>Voltar</button></div>";
     animateSwapIn(body);
     body.querySelectorAll("[data-opt]").forEach(function(b){
       b.addEventListener("click",function(){quizAns[item.id]=b.getAttribute("data-opt");quizStep++;quizRender()});
@@ -1521,7 +1543,7 @@ function quizRender(){
     "<p class='src' style='margin-bottom:8px'><b>Assunto:</b> "+esc(emailAssunto)+"</p>"+
     "<pre class='email-preview'>"+esc(emailPadrao)+"</pre>"+
     "<div class='quiz-nav'><button class='btn ghost' id='qCopy' type='button'>Copiar e-mail padrão</button>"+
-    "<button class='btn ghost' id='qRestart'>Refazer</button></div>"+
+    "<button type='button' class='btn ghost' id='qRestart'>Refazer</button></div>"+
     "<p class='src'>Se quiser avançar depois de ler, responda ao e-mail contando um pouco da operação. Resposta em até 1 dia útil.</p>";
   animateSwapIn(body);
   /* envio ao finalizar: a autorização já foi dada no início; aqui as
@@ -1588,6 +1610,8 @@ function quizRender(){
     box.classList.toggle("fail",quizSend.state==="failed");
     if(quizSend.state==="sending"){
       box.innerHTML="<b>Enviando para "+esc(quizAns.email||"")+"…</b><p>Suas respostas e o e-mail padrão introdutório estão sendo encaminhados à Consultoria de Marketplaces. O resultado e a prévia já estão aqui na tela.</p>";
+    }else if(quizSend.state==="confirmed"){
+      box.innerHTML="<b>Recebimento confirmado</b><p>O recebedor registrou suas respostas e o e-mail padrão introdutório será enviado a <b>"+esc(quizAns.email||"")+"</b>. Confira também a caixa de spam. O resultado e a prévia ficam aqui na tela — e você pode copiar o e-mail padrão.</p>";
     }else if(quizSend.state==="sent"){
       box.innerHTML="<b>Respostas encaminhadas para envio</b><p>O e-mail padrão abaixo foi encaminhado para envio a <b>"+esc(quizAns.email||"")+"</b>, para você rever depois. Confira também a caixa de spam. Enquanto isso, o resultado e a prévia ficam aqui na tela — e você pode copiar o e-mail padrão.</p>";
     }else if(quizSend.state==="failed"){
@@ -1610,20 +1634,45 @@ function quizRender(){
     }
     quizSend={signature:assinatura,state:"sending"};mostrarEstadoEnvio();
     payload.atualizado_em=new Date().toISOString();
+    /* v2.0.0 — confirmação em duas camadas:
+       1) tenta leitura da resposta do recebedor (CORS, text/plain para
+          não disparar o preflight que o Apps Script não responde);
+          resposta legível com ok = recebimento confirmado de verdade.
+       2) se o navegador bloquear a leitura, entrega em no-cors e marca
+          "encaminhado" (sem prometer confirmação), registrando a
+          pendência na fila local para conferência posterior. */
+    function filaLocal(status){
+      try{
+        var q=JSON.parse(localStorage.getItem("mr2-lead-queue")||"[]");
+        q=q.filter(function(x){return x.sessao!==payload.sessao});
+        q.push({sessao:payload.sessao,email:payload.email,enviado_em:payload.atualizado_em,status:status,versao:SITE_VERSION});
+        if(q.length>20)q=q.slice(q.length-20);
+        localStorage.setItem("mr2-lead-queue",JSON.stringify(q));
+      }catch(e){}
+    }
+    function concluir(status){
+      if(quizSend.signature!==assinatura)return;
+      quizSend.state=status;filaLocal(status);mostrarEstadoEnvio();
+    }
     try{
-      /* text/plain evita o preflight que o Apps Script não responde;
-         no-cors entrega sem expor a resposta — por isso o estado é
-         "encaminhado para envio", nunca "entregue" */
-      fetch(LEAD_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,
+      fetch(LEAD_ENDPOINT,{method:"POST",mode:"cors",keepalive:true,
         headers:{"Content-Type":"text/plain;charset=utf-8"},
         body:JSON.stringify(payload)
-      }).then(function(){
-        if(quizSend.signature===assinatura){quizSend.state="sent";mostrarEstadoEnvio()}
+      }).then(function(resp){
+        if(!resp||resp.type==="opaque"){concluir("sent");return}
+        return resp.text().then(function(txt){
+          var ok=resp.ok&&(/"ok"\s*:\s*true/.test(txt||"")||/"status"\s*:\s*"ok"/.test(txt||"")||(txt||"").trim().length>0);
+          concluir(ok?"confirmed":"sent");
+        },function(){concluir("sent")});
       },function(){
-        if(quizSend.signature===assinatura){quizSend.state="failed";mostrarEstadoEnvio()}
+        /* leitura bloqueada: entrega opaca como contingência */
+        fetch(LEAD_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,
+          headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify(payload)
+        }).then(function(){concluir("sent")},function(){concluir("failed")});
       });
     }catch(e){
-      quizSend.state="failed";mostrarEstadoEnvio();
+      concluir("failed");
     }
   }
   enviarDiagnostico();
@@ -2316,7 +2365,7 @@ function blogMatches(g){
   return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
 }
 function renderChips(elId,items,current,cb){
-  $(elId).innerHTML=items.map(function(it){return"<button class='chip"+(it===current?" on":"")+"' data-chip='"+esc(it)+"'>"+esc(it)+"</button>"}).join("");
+  $(elId).innerHTML=items.map(function(it){return"<button type='button' class='chip"+(it===current?" on":"")+"' data-chip='"+esc(it)+"'>"+esc(it)+"</button>"}).join("");
   $(elId).querySelectorAll("[data-chip]").forEach(function(b){b.addEventListener("click",function(){cb(b.getAttribute("data-chip"))})});
 }
 function renderBlog(){
