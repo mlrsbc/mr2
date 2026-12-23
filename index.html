@@ -330,6 +330,29 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
   .card:hover .step-num{box-shadow:none}
   .step-num,.kpi b,.res-kpi b{transition:none}
 }
+/* ===== CTAs amarelos (#F5C400) mais interativos — padrão sutil =====
+   Só os botões/CTAs de fundo amarelo: .btn sem .ghost, .wa-float e os
+   estados .on amarelos (nav, chan, mode, chip, opt). Cor, tamanho,
+   layout e textos intactos: só brilho, elevação mínima, sombra,
+   foco visível e o retorno do press mudam. */
+.btn:not(.ghost),.wa-float,nav.main a.on,.chan.on,.mode.on,.chip.on,.opt.on{transition:transform .2s cubic-bezier(.22,.9,.26,1),box-shadow .18s ease,filter .18s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
+@media(hover:hover) and (pointer:fine){
+  .btn:not(.ghost):hover,.wa-float:hover,nav.main a.on:hover,.chan.on:hover,.mode.on:hover,.chip.on:hover,.opt.on:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  html[data-theme="light"] .btn:not(.ghost):hover,html[data-theme="light"] .wa-float:hover,html[data-theme="light"] nav.main a.on:hover,html[data-theme="light"] .chan.on:hover,html[data-theme="light"] .mode.on:hover,html[data-theme="light"] .chip.on:hover,html[data-theme="light"] .opt.on:hover{box-shadow:0 4px 14px rgba(17,17,17,.14)}
+}
+/* Press: toque escala na hora (transição curta de entrada); ao soltar,
+   quem manda é a transição da base — spring curto de ~200ms,
+   criticamente amortecido, sem overshoot. */
+.btn:not(.ghost):active,.wa-float:active,nav.main a.on:active,.chan.on:active,.mode.on:active,.chip.on:active,.opt.on:active{transform:scale(.97);filter:brightness(1.03);transition:transform .09s ease-out,filter .09s ease-out,box-shadow .09s ease-out}
+/* Foco de teclado claro nos dois temas: anel escuro/claro de alto
+   contraste (--ink inverte com o tema) + halo amarelo ao redor. */
+.btn:not(.ghost):focus-visible,.wa-float:focus-visible,nav.main a.on:focus-visible,.chan.on:focus-visible,.mode.on:focus-visible,.chip.on:focus-visible,.opt.on:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px rgba(245,196,0,.45)}
+@media(prefers-reduced-motion:reduce){
+  /* Sem elevação, sem escala e sem brilho animado: só o foco permanece. */
+  .btn:not(.ghost),.wa-float,nav.main a.on,.chan.on,.mode.on,.chip.on,.opt.on{transition:none}
+  .btn:not(.ghost):hover,.wa-float:hover,nav.main a.on:hover,.chan.on:hover,.mode.on:hover,.chip.on:hover,.opt.on:hover{transform:none;filter:none;box-shadow:none}
+  .btn:not(.ghost):active,.wa-float:active,nav.main a.on:active,.chan.on:active,.mode.on:active,.chip.on:active,.opt.on:active{transform:none;filter:none;transition:none}
+}
 </style>
 </head>
 <body>
