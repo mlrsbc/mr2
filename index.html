@@ -49,9 +49,19 @@ nav.main a.on{background:var(--signal);color:#111111}
   .logo small{display:none}
 }
 .view{display:none}
-.view.on{display:block;animation:fade .28s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.view.on{animation:none}html{scroll-behavior:auto}}
+.view.on{display:block}
+@keyframes mrCross{from{opacity:0}to{opacity:1}}
+/* Resposta no pointer-down (apple-design §1): escala imediata ao tocar/clicar,
+   retorno suave ao soltar. O JS adiciona .is-press já no pointerdown. */
+.btn,nav.main a,.theme-btn,.menu-btn,.chan,.mode,.chip,.opt,.post-card,.wa-float,.logo,summary{transition:transform .2s cubic-bezier(.22,.9,.26,1)}
+.btn:active,nav.main a:active,.theme-btn:active,.menu-btn:active,.chan:active,.mode:active,.chip:active,.opt:active,.post-card:active,.wa-float:active,.logo:active,summary:active,.is-press{transform:scale(.97);transition:transform .09s ease-out}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  /* reduced motion: cross-fade curto, sem deslocamento nem escala */
+  .view.on{animation:mrCross .15s ease}
+  .btn,nav.main a,.theme-btn,.menu-btn,.chan,.mode,.chip,.opt,.post-card,.wa-float,.logo,summary{transition:none}
+  .btn:active,nav.main a:active,.theme-btn:active,.menu-btn:active,.chan:active,.mode:active,.chip:active,.opt:active,.post-card:active,.wa-float:active,.logo:active,summary:active,.is-press{transform:none}
+}
 section{padding:52px 0}
 .hero{padding:64px 0 44px}
 .eyebrow{color:var(--muted);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
@@ -215,7 +225,7 @@ footer a{color:var(--ink)}
 /* diagnóstico */
 .quiz-card{max-width:680px;margin:0 auto}
 .progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:22px}
-.progress i{display:block;height:100%;background:var(--signal);transition:width .3s}
+.progress i{display:block;height:100%;background:var(--signal)}
 .opt{display:block;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:15px 18px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:10px}
 .opt:hover,.opt.on{border-color:var(--signal)}
 .opt.on{background:var(--signal);color:#111111}
@@ -289,6 +299,37 @@ html[data-theme="light"] .res-metodo li::before{color:#8a6d00}
 @media(max-width:460px){.res-kpis{grid-template-columns:1fr}.res-kpi{padding:14px 0}.res-kpi+.res-kpi{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
 .wa-float{position:fixed;z-index:60;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--signal);color:#111111;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 @media(max-width:700px){.wa-float{display:none}}
+/* ===== vida sutil nos blocos: respiro, hover discreto e reveal na rolagem =====
+   Layout, tamanhos e identidade intactos: só sombra, borda, transform e
+   opacidade mudam. Transform/sombra não deslocam o layout. */
+html[data-theme="dark"]{--shadow-rest:0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.16);--shadow-hover:0 5px 20px rgba(0,0,0,.40),0 2px 6px rgba(0,0,0,.22);--hover-line:#4c4c47}
+html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px rgba(17,17,17,.045);--shadow-hover:0 6px 20px rgba(17,17,17,.09),0 2px 6px rgba(17,17,17,.06);--hover-line:#b9b9b0}
+.card,.res-case,.res-fecho,.note,details,.tbl-wrap,.compare-card,.calc-app{box-shadow:var(--shadow-rest)}
+.card,.res-case,.compare-card,.res-fecho{transition:transform .18s cubic-bezier(.22,.9,.26,1),box-shadow .18s cubic-bezier(.22,.9,.26,1),border-color .18s ease}
+.note,details,.tbl-wrap,.calc-app{transition:box-shadow .18s cubic-bezier(.22,.9,.26,1),border-color .18s ease}
+.step-num{transition:box-shadow .18s ease}
+.kpi b,.res-kpi b{transition:opacity .35s ease}
+.btn,.chip,.chan,.mode,.opt{transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .18s ease,transform .2s cubic-bezier(.22,.9,.26,1)}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.res-case:hover,.compare-card:hover,.res-fecho:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--hover-line)}
+  .card.post-card:hover,.card.featured:hover{border-color:var(--signal)}
+  .note:hover,details:hover{box-shadow:var(--shadow-hover)}
+  .card:hover .step-num{box-shadow:0 0 0 5px rgba(245,196,0,.16)}
+  .btn:hover{box-shadow:0 3px 12px rgba(0,0,0,.16)}
+  .chip:hover,.chan:hover,.mode:hover,.opt:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+}
+/* Reveal: não existe estado escondido em CSS. Nenhum elemento começa
+   invisível — a entrada é feita só pela Web Animations API
+   (element.animate) no script ao fim da página, quando o bloco entra
+   na viewport, e não deixa classe nem estilo para trás. */
+@media(prefers-reduced-motion:reduce){
+  .card,.res-case,.compare-card,.res-fecho,.note,details,.tbl-wrap,.calc-app{transition:none}
+  .card:hover,.res-case:hover,.compare-card:hover,.res-fecho:hover{transform:none;box-shadow:var(--shadow-rest)}
+  .note:hover,details:hover{box-shadow:var(--shadow-rest)}
+  .btn:hover,.chip:hover,.chan:hover,.mode:hover,.opt:hover{box-shadow:none}
+  .card:hover .step-num{box-shadow:none}
+  .step-num,.kpi b,.res-kpi b{transition:none}
+}
 </style>
 </head>
 <body>
@@ -879,10 +920,86 @@ themeBtn.addEventListener("click",function(){setTheme(document.documentElement.g
 var nav=$("mainNav"),menuBtn=$("menuBtn");
 menuBtn.addEventListener("click",function(){var open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open))});
 var ROUTES=["inicio","calculadora","resultados","diagnostico","servicos","precos","blog","sobre","contato","privacidade","termos"];
+/* ---------- motion (apple-design, WWDC 2018): springs response/damping ----------
+   Física de mola em vez de easing fixo: k=(2π/response)², c=2·ζ·√k (massa 1).
+   Padrão da casa: ζ=1.0 (criticamente amortecido, sem overshoot), response 0.3–0.4.
+   Toda animação parte do valor de apresentação (o que está na tela) e carrega a
+   velocidade ao ser interrompida ou redirecionada — sem salto, sem "parede de tijolo". */
+function reducedMotion(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function makeSpring(response,damping,eps){
+  var w=2*Math.PI/response;
+  return{x:0,v:0,target:0,k:w*w,c:2*damping*w,eps:eps||0.002,raf:0,last:0,apply:null,done:null};
+}
+function springTo(s,target,apply,done){
+  s.target=target;if(apply)s.apply=apply;if(done!==undefined)s.done=done;
+  if(s.raf)return; /* já em voo: só muda o alvo, herda posição e velocidade atuais */
+  s.last=performance.now();
+  s.raf=requestAnimationFrame(function(t){stepSpring(s,t)});
+}
+function stepSpring(s,t){
+  var dt=Math.min(Math.max((t-s.last)/1000,0),0.05);s.last=t;
+  var steps=Math.max(1,Math.ceil(dt/(1/240))),h=dt/steps,i,a;
+  for(i=0;i<steps;i++){a=-s.k*(s.x-s.target)-s.c*s.v;s.v+=a*h;s.x+=s.v*h}
+  if(s.apply)s.apply(s.x);
+  if(Math.abs(s.x-s.target)<=s.eps&&Math.abs(s.v)<=s.eps*8){
+    s.x=s.target;if(s.apply)s.apply(s.x);s.raf=0;var d=s.done;s.done=null;if(d)d();return;
+  }
+  s.raf=requestAnimationFrame(function(nt){stepSpring(s,nt)});
+}
+function springStop(s){if(s.raf)cancelAnimationFrame(s.raf);s.raf=0}
+var viewSprings=new WeakMap(),cardSprings=new WeakMap();
+function elSpring(map,el,response){var s=map.get(el);if(!s){s=makeSpring(response,1.0);map.set(el,s)}return s}
+function applyView(el,p){el.style.opacity=p.toFixed(3);el.style.transform="translate3d(0,"+((1-p)*8).toFixed(2)+"px,0)"}
+function clearView(el){el.style.opacity="";el.style.transform=""}
+function applyCard(el,p){el.style.opacity=p.toFixed(3);el.style.transform="translate3d(0,"+((1-p)*8).toFixed(2)+"px,0)"}
+function animateViewIn(el){
+  if(reducedMotion()){clearView(el);return}
+  var s=elSpring(viewSprings,el,0.35);
+  if(s.x>=0.999&&!s.raf){s.x=0;s.v=0} /* assentada: nova troca de aba roda a transição de novo */
+  applyView(el,s.x); /* interrompida no meio do voo: parte do valor de apresentação atual */
+  springTo(s,1,function(p){applyView(el,p)},function(){clearView(el)});
+  animateCards(el);
+}
+function animateCards(view){
+  if(reducedMotion())return;
+  var cards=view.querySelectorAll(".card,.res-case");
+  for(var i=0;i<cards.length;i++){(function(card,idx){
+    var st=cardSprings.get(card);
+    if(!st){st={s:makeSpring(0.38,1.0),timer:0};cardSprings.set(card,st)}
+    if(st.s.x>=0.999&&!st.s.raf){st.s.x=0;st.s.v=0} /* assentado: reinicia nesta visita; em voo: retoma de onde está */
+    applyCard(card,st.s.x);
+    clearTimeout(st.timer);
+    st.timer=setTimeout(function(){
+      springTo(st.s,1,function(p){applyCard(card,p)},function(){card.style.opacity="";card.style.transform=""});
+    },st.s.x>0?0:Math.min(idx*25,125)); /* retomada no meio do voo: sem espera; cascata curta e contida */
+  })(cards[i],i)}
+}
+function freezeView(el){ /* congela no valor de apresentação, guardando posição e velocidade */
+  var s=viewSprings.get(el);if(s)springStop(s);
+  var cards=el.querySelectorAll(".card,.res-case");
+  for(var i=0;i<cards.length;i++){var st=cardSprings.get(cards[i]);if(st){clearTimeout(st.timer);springStop(st.s)}}
+}
+function animateSwapIn(el){ /* troca de conteúdo dentro da mesma aba (blog, etapas do quiz) */
+  if(!el||reducedMotion())return;
+  var s=elSpring(viewSprings,el,0.32);
+  springStop(s);s.x=0;s.v=0;applyView(el,0);
+  springTo(s,1,function(p){applyView(el,p)},function(){clearView(el)});
+}
+/* progresso do diagnóstico: spring com momentum — cliques rápidos redirecionam
+   a barra a partir da posição e da velocidade atuais */
+var progressSpring=makeSpring(0.4,1.0,0.05);
+function setProgress(pct){
+  var bar=$("quizBar");if(!bar)return;
+  if(reducedMotion()){springStop(progressSpring);progressSpring.x=pct;progressSpring.v=0;bar.style.width=pct+"%";return}
+  springTo(progressSpring,pct,function(x){bar.style.width=x.toFixed(2)+"%"});
+}
+
 /* Toda aba abre no topo da própria página, Calculadora incluída:
    nenhuma aba rola a tela para fora do início nem segura a rolagem. */
 function showPage(page,sub){
   if(ROUTES.indexOf(page)===-1)page="inicio";
+  var prev=document.querySelector(".view.on");
+  if(prev&&prev.id!=="view-"+page)freezeView(prev);
   ROUTES.forEach(function(r){$("view-"+r).classList.toggle("on",r===page)});
   var links=nav.querySelectorAll("a");
   for(var i=0;i<links.length;i++){
@@ -894,6 +1011,7 @@ function showPage(page,sub){
   var waFloat=document.querySelector(".wa-float");if(waFloat)waFloat.style.display=(page==="diagnostico"||page==="resultados")?"none":"";
   if(page==="blog"){if(sub)openArticle(sub);else showBlogList()}
   window.scrollTo(0,0);
+  animateViewIn($("view-"+page));
 }
 function route(){
   var h=(location.hash||"#/inicio").replace(/^#\/?/,"");
@@ -913,6 +1031,17 @@ document.addEventListener("click",function(e){
   showPage(page,parts[1]);
   try{history.pushState(null,"","#/"+parts.join("/"))}catch(err){/* prévia sem histórico: a aba já trocou */}
 });
+/* Resposta imediata no pointer-down: o feedback visual entra no toque,
+   não espera o click (apple-design §1). A escala em si está no CSS (.is-press). */
+var PRESS_SEL=".btn,nav.main a,.theme-btn,.menu-btn,.chan,.mode,.chip,.opt,.post-card,.wa-float,.logo,summary";
+document.addEventListener("pointerdown",function(e){
+  if(reducedMotion())return;
+  var t=e.target&&e.target.closest?e.target.closest(PRESS_SEL):null;
+  if(t)t.classList.add("is-press");
+});
+function clearPress(){var els=document.querySelectorAll(".is-press");for(var i=0;i<els.length;i++)els[i].classList.remove("is-press")}
+document.addEventListener("pointerup",clearPress);
+document.addEventListener("pointercancel",clearPress);
 
 /* ---------- calculadora ---------- */
 var chan="ml",mlTipo="classico",lastEdited="margem";
@@ -1232,7 +1361,7 @@ var quizSessionId=newQuizSession();
 var quizSend={signature:"",state:"idle"};
 function quizRender(){
   var body=$("quizBody");
-  $("quizBar").style.width=(quizStep/(QUIZ.length+1)*100)+"%";
+  setProgress(quizStep/(QUIZ.length+1)*100);
   if(quizStep===0){
     body.innerHTML="<h3>Para começar, como te chamo?</h3>"+
       "<div class='fields'><div class='field'><label for='qNome'>Seu nome <span class='req' aria-hidden='true'>*</span></label><div class='inp' id='qNomeBox'><input id='qNome' style='text-align:left' autocomplete='name' placeholder='Nome' required aria-required='true' aria-describedby='qNomeErro'></div><p class='field-error' id='qNomeErro' role='alert'></p></div>"+
@@ -1241,6 +1370,7 @@ function quizRender(){
       "<label class='consent-line' id='qConsentLine'><input type='checkbox' id='qConsent' aria-required='true' aria-describedby='qConsentErro' aria-label='Autorizo receber o diagnóstico e primeiros passos no e-mail informado, conforme a política de privacidade'><span>Autorizo receber o diagnóstico e primeiros passos no e-mail informado, conforme a <a href='#/privacidade'>política de privacidade</a>.</span></label>"+
       "<p class='field-error' id='qConsentErro' role='alert'></p>"+
       "<div class='quiz-nav'><button class='btn' id='qStart'>Começar</button></div>";
+    animateSwapIn(body);
     $("qNome").value=quizAns.nome||"";$("qEmail").value=quizAns.email||"";
     $("qConsent").checked=!!quizAns.consentimento;
     var tentou=false;
@@ -1285,6 +1415,7 @@ function quizRender(){
     body.innerHTML="<p class='src'>Pergunta "+quizStep+" de "+QUIZ.length+"</p><h3>"+esc(item.q)+"</h3>"+
       item.opts.map(function(o){return"<button class='opt"+(quizAns[item.id]===o?" on":"")+"' data-opt='"+esc(o)+"'>"+esc(o)+"</button>"}).join("")+
       "<div class='quiz-nav'><button class='btn ghost' id='qBack'>Voltar</button></div>";
+    animateSwapIn(body);
     body.querySelectorAll("[data-opt]").forEach(function(b){
       b.addEventListener("click",function(){quizAns[item.id]=b.getAttribute("data-opt");quizStep++;quizRender()});
     });
@@ -1292,7 +1423,7 @@ function quizRender(){
     return;
   }
   /* resultado */
-  $("quizBar").style.width="100%";
+  setProgress(100);
   var fat=quizAns.faturamento,prod=quizAns.produtos,exec=quizAns.executa;
   var rec,prioridades=[];
   if(fat==="Ainda não vendo"||fat==="Até R$ 3.000"){
@@ -1351,6 +1482,7 @@ function quizRender(){
     "<div class='quiz-nav'><button class='btn ghost' id='qCopy' type='button'>Copiar e-mail padrão</button>"+
     "<button class='btn ghost' id='qRestart'>Refazer</button></div>"+
     "<p class='src'>Se quiser avançar depois de ler, responda ao e-mail contando um pouco da operação. Resposta em até 1 dia útil.</p>";
+  animateSwapIn(body);
   /* envio ao finalizar: a autorização já foi dada no início; aqui as
      respostas e o e-mail padrão seguem para o recebedor uma única vez
      por conclusão (assinatura evita duplicar ao redesenhar a tela) */
@@ -2157,7 +2289,7 @@ function renderBlog(){
       "<h3>"+esc(g.title)+"</h3><p>"+esc(g.summary)+"</p></a>";
   }).join("");
 }
-function showBlogList(){$("blogList").style.display="block";$("blogArticle").style.display="none";renderBlog()}
+function showBlogList(){$("blogList").style.display="block";$("blogArticle").style.display="none";renderBlog();animateSwapIn($("blogList"))}
 function openArticle(id){
   var g=null;for(var i=0;i<BLOG_GUIDES.length;i++)if(BLOG_GUIDES[i].id===id)g=BLOG_GUIDES[i];
   if(!g){showBlogList();return}
@@ -2178,9 +2310,77 @@ function openArticle(id){
   if(g.sources&&g.sources.length)html+="<h2>Fontes oficiais</h2><ul>"+g.sources.map(function(s){return"<li><a href='"+esc(s.url)+"' target='_blank' rel='noopener'>"+esc(s.label)+"</a></li>"}).join("")+"</ul>";
   html+="<div class='note' style='margin-top:30px'><p style='margin:0'><b>Quer essa conta no seu catálogo?</b> Comece pela <a href='#/calculadora'>calculadora gratuita</a> ou responda o <a href='#/diagnostico'>diagnóstico de 7 perguntas</a>.</p></div></div>";
   el.innerHTML=html;
+  animateSwapIn(el);
 }
 $("blogSearch").addEventListener("input",function(){blogQuery=this.value;renderBlog()});
 route();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* Reveal suave na rolagem — só Web Animations API (element.animate).
+   Nenhum elemento nasce escondido: não há classe, estilo inline nem
+   regra CSS de ocultação. Todo bloco está no seu estado natural
+   visível; quando entra na viewport pela primeira vez, roda uma
+   animação curta (opacidade 0→1, translateY 10px→0, 450ms, easing
+   suave) e, ao terminar, a animação não deixa nenhum resíduo — sem
+   fill permanente, sem classe, sem estilo inline.
+   Se o JavaScript falhar, se o bloco nunca entrar na viewport ou
+   numa captura de documento completo sem rolagem, todo o conteúdo
+   aparece normalmente, porque nada foi escondido.
+   Com prefers-reduced-motion, nenhuma animação de reveal roda.
+   Sem trava de rolagem e sem tocar na Calculadora. */
+if(!("IntersectionObserver" in window))return;
+function reducedMotion(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
+if(reducedMotion())return;
+var SEL=".card,.res-case,.res-fecho,.note,details,.tbl-wrap,.compare-card,.calc-app";
+function delayFor(el){
+  var parent=el.parentElement;if(!parent)return 0;
+  var sibs=parent.querySelectorAll(SEL),idx=0;
+  for(var i=0;i<sibs.length;i++){if(sibs[i]===el){idx=i;break}}
+  return Math.min(idx*40,150); /* cascata curta entre blocos do mesmo grupo, teto ~150ms */
+}
+function animateEl(el){
+  if(!el||typeof el.animate!=="function"||reducedMotion())return;
+  try{
+    el.animate([
+      {opacity:0,transform:"translate3d(0,10px,0)"},
+      {opacity:1,transform:"translate3d(0,0,0)"}
+    ],{duration:450,easing:"cubic-bezier(.22,.9,.26,1)",delay:delayFor(el),fill:"backwards"});
+  }catch(e){/* sem animação, o bloco segue no estado natural visível */}
+}
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting)return;
+    io.unobserve(en.target); /* uma vez por elemento */
+    animateEl(en.target);
+  });
+},{threshold:0.12,rootMargin:"0px 0px -6% 0px"});
+function scan(){
+  var view=document.querySelector(".view.on");if(!view)return;
+  var els=view.querySelectorAll(SEL);
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(el.getAttribute("data-rv"))continue;
+    if(!el.getClientRects().length)continue; /* aba ou bloco oculto: decide quando aparecer */
+    el.setAttribute("data-rv","seen"); /* só marca de varredura: não esconde nem estiliza */
+    io.observe(el);
+  }
+}
+var scanTimer=0;
+function scanSoon(){clearTimeout(scanTimer);scanTimer=setTimeout(scan,90)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){scan()});
+requestAnimationFrame(function(){scan()});
+setTimeout(scan,350);
+window.addEventListener("hashchange",scanSoon);
+document.addEventListener("click",function(){scanSoon()});
+/* Conteúdo gerado depois (cards do blog, comparação da calculadora,
+   etapas do diagnóstico) entra na varredura sem reobservar o que já animou. */
+if("MutationObserver" in window){
+  var mo=new MutationObserver(function(){scanSoon()});
+  mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style"]});
+}
 })();
 </script>
 </body>
