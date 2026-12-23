@@ -203,6 +203,13 @@ footer a{color:var(--ink)}
 .compare-card span{display:block;color:var(--muted);font-size:.85rem;font-weight:600}
 .compare-card b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:2px 0;white-space:nowrap}
 @media(max-width:900px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* faixa do comparativo: largura total da calculadora (área branca
+   + área preta), em faixa própria abaixo da moldura principal,
+   exibida só com o "Não sei o frete" marcado. No desktop, os 4
+   blocos ficam lado a lado; no celular, em 2 colunas (regra da
+   grade acima), sem corte e sem overflow. */
+.compare-wrap{display:none}
+.compare-wrap.show{display:block}
 .calc-bar{display:none}
 @media(max-width:900px){
   .calc-layout{grid-template-columns:1fr}
@@ -542,7 +549,7 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
       </div>
     </div>
 
-    <div class="compare-wrap">
+    <div class="compare-wrap" id="compareWrap">
       <h3>O mesmo produto nos quatro canais</h3>
       <p class="src">Mesmo custo, embalagem, imposto e margem — as taxas e o Frete de cada canal entram na conta.</p>
       <div class="compare" id="compareBox"></div>
@@ -1293,7 +1300,18 @@ function calc(){
   updateBar(preco,sob,margemAtual);
   syncPresets(margemAtual);
 }
+/* Comparativo "O mesmo produto nos quatro canais": com o "Não sei
+   o frete" marcado, os quatro blocos aparecem em faixa própria de
+   largura total da calculadora (área branca + área preta), logo
+   abaixo da moldura principal — a grade de duas colunas acima não
+   muda. Desmarcado, a faixa some e a calculadora volta ao
+   comportamento atual, sem o comparativo. */
+var compareWrap=$("compareWrap");
+function placeCompare(){
+  compareWrap.classList.toggle("show",$("fNaoSei").checked);
+}
 function syncCalcUI(){
+  placeCompare();
   $("chanNote").textContent=CHAN_NOTE[chan];
   $("feesTip").textContent=FEES_TIP[chan];
   $("freteTip").textContent=FRETE_TIP[chan];
