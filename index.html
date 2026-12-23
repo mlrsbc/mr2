@@ -500,7 +500,7 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
           <div class="seq" aria-label="Custo, margem e preço">
             <div class="seq-field has-tip"><label for="fCusto">Custo</label><span class="tip" id="tipCusto" role="tooltip">Custo de aquisição por unidade, sem embalagem e frete.</span><div class="inp"><span>R$</span><input id="fCusto" inputmode="decimal" value="40,00" aria-describedby="tipCusto"></div></div>
             <span class="seq-arrow" aria-hidden="true">→</span>
-            <div class="seq-field has-tip"><label for="fMargem">Margem</label><span class="tip" id="tipMargem" role="tooltip">Margem sobre o preço de venda. Mexeu na margem, o preço acompanha.</span><div class="inp"><input id="fMargem" inputmode="decimal" value="0" aria-describedby="tipMargem"><span>%</span></div></div>
+            <div class="seq-field has-tip"><label for="fMargem">Margem</label><span class="tip" id="tipMargem" role="tooltip">Margem sobre o preço de venda. Mexeu na margem, o preço acompanha.</span><div class="inp"><input id="fMargem" inputmode="decimal" value="20" aria-describedby="tipMargem"><span>%</span></div></div>
             <span class="seq-arrow" aria-hidden="true">→</span>
             <div class="seq-field has-tip"><label for="fPreco">Preço de venda</label><span class="tip tip-right" id="tipPreco" role="tooltip">Preço testado por unidade. Mexeu no preço, a margem acompanha.</span><div class="inp"><span>R$</span><input id="fPreco" inputmode="decimal" value="" aria-describedby="tipPreco"></div></div>
           </div>
@@ -538,8 +538,8 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
           <div class="memoria" id="rMemoria"></div>
           <div class="r-boxes">
             <div class="r-box has-tip tip-click" tabindex="0" aria-describedby="tipMinimo"><span>Preço mínimo (lucro zero)</span><b id="rMinimoBox">—</b><span class="tip tip-up" id="tipMinimo" role="tooltip">Cobre custo, embalagem, taxas, imposto e frete. Lucro zero.</span></div>
-            <div class="r-box ideal has-tip tip-click" tabindex="0" aria-describedby="tipIdeal"><span id="rIdealLabel">Preço ideal · margem de 10%</span><b id="rIdealBox">—</b><span class="tip tip-up tip-right" id="tipIdeal" role="tooltip">Nasce com margem de 10% e acompanha a margem escolhida acima disso.</span></div>
-            <div class="r-box wide has-tip tip-click" tabindex="0" aria-describedby="tipLucro"><span>Lucro por venda · Margem</span><b id="rSobraBox">—</b><span class="tip tip-up" id="tipLucro" role="tooltip">Margem de contribuição por venda, antes das despesas fixas.</span></div>
+            <div class="r-box ideal has-tip tip-click" tabindex="0" aria-describedby="tipIdeal"><span id="rIdealLabel">Preço ideal · margem de 20%</span><b id="rIdealBox">—</b><span class="tip tip-up tip-right" id="tipIdeal" role="tooltip">Nasce com margem de 20% e acompanha a margem escolhida acima disso.</span></div>
+            <div class="r-box wide has-tip tip-click" tabindex="0" aria-describedby="tipLucro"><span>Lucro por venda</span><b id="rSobraBox">—</b><span class="tip tip-up" id="tipLucro" role="tooltip">Margem de contribuição por venda, antes das despesas fixas.</span></div>
           </div>
           <div class="cta-row">
             <a class="btn" href="#/diagnostico">Quer essa conta para o catálogo todo?</a>
@@ -558,7 +558,7 @@ html[data-theme="light"]{--shadow-rest:0 1px 3px rgba(17,17,17,.05),0 4px 14px r
   </div></section>
   <div class="calc-bar" aria-hidden="true">
     <div><small>Preço de venda</small><b id="barPreco">—</b></div>
-    <div class="bar-sobra"><small>Lucro por venda · Margem</small><b id="barSobra">—</b></div>
+    <div class="bar-sobra"><small>Lucro por venda</small><b id="barSobra">—</b></div>
   </div>
 </div>
 <!-- ============ RESULTADOS ============ -->
@@ -1220,19 +1220,19 @@ function renderCompare(v,margemAtual){
   }).join("");
 }
 function setBoxes(preco,sob,margemAtual,minimo,ideal,idealMargem){
-  $("rSobraBox").textContent=preco>0?(brl(sob)+" · "+pct(margemAtual)):"—";
+  $("rSobraBox").textContent=preco>0?brl(sob):"—";
   $("rMinimoBox").textContent=minimo?brl(minimo):"—";
   $("rIdealLabel").textContent="Preço ideal · margem de "+pct(idealMargem);
   $("rIdealBox").textContent=ideal?brl(ideal):"—";
 }
-/* preço ideal: nasce em 10% e acompanha a margem escolhida acima disso */
+/* preço ideal: nasce em 20% e acompanha a margem escolhida acima disso */
 function precoIdeal(v,margemAtual){
-  var m=Math.max(10,margemAtual||0);
+  var m=Math.max(20,margemAtual||0);
   return{margem:m,preco:solve(chan,v,m)};
 }
 function updateBar(preco,sob,margemAtual){
   $("barPreco").textContent=preco>0?brl(preco):"—";
-  $("barSobra").textContent=preco>0?(brl(sob)+" · "+pct(margemAtual)):"—";
+  $("barSobra").textContent=preco>0?brl(sob):"—";
 }
 function syncPresets(margemAtual){
   document.querySelectorAll("[data-preset]").forEach(function(b){
